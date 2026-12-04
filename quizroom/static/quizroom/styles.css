@@ -347,7 +347,7 @@ button { font: inherit; }
 .practice-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; }
 .quiz-title, .result-title { font-size: clamp(2.85rem, 4.8vw, 4.1rem); }
 .quiz-course { margin: 0 0 5px; color: var(--green); font-size: 13px; font-weight: 620; }
-.question-count { margin: 23px 0 9px; color: var(--muted); font-size: 14px; font-weight: 600; }
+.question-count { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; margin: 23px 0 9px; color: var(--muted); font-size: 14px; font-weight: 600; }
 .progress { display: block; width: 100%; height: 8px; margin-bottom: 19px; overflow: hidden; appearance: none; border: 0; border-radius: 20px; background: #dde4d8; }
 .progress::-webkit-progress-bar { border-radius: 20px; background: #dde4d8; }
 .progress::-webkit-progress-value { border-radius: 20px; background: #648767; }
@@ -384,7 +384,10 @@ button { font: inherit; }
 .feedback p { color: var(--muted); }
 .explanation { white-space: pre-line; }
 .feedback .explanation, .review .explanation { margin-top: 8px; }
-.quiz-actions { display: flex; justify-content: flex-end; margin-top: 17px; }
+.check-action { display: flex; justify-content: flex-end; margin-top: 17px; }
+.quiz-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 12px; }
+.finish-note { margin-top: 9px; color: var(--muted); text-align: right; font-size: 13px; line-height: 1.5; }
+.text-button { padding: 6px 0; border: 0; background: transparent; color: var(--green); cursor: pointer; font-weight: 600; text-decoration: underline; }
 
 .result-summary { display: flex; align-items: center; gap: 20px; margin: 22px 0; border-color: #d6e5a7; background: var(--lime); }
 .score {

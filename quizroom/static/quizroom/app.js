@@ -69,8 +69,8 @@ function loadAttempts() {
       && Array.isArray(attempt.answers) && attempt.answers.length > 0
       && attempt.answers.every((answer) => {
         const question = questionsById.get(answer?.id);
-        return question && Number.isInteger(answer.choice)
-          && answer.choice >= 0 && answer.choice < question.choices.length;
+        return question && (answer.choice === null || (Number.isInteger(answer.choice)
+          && answer.choice >= 0 && answer.choice < question.choices.length));
       })
     ));
   } catch {
@@ -168,7 +168,7 @@ function practiceLink() {
 function renderOverview() {
   const course = activeCourse;
   const courseAttempts = attempts.filter((attempt) => quizzesById.get(attempt.topic).course === course);
-  const answers = courseAttempts.flatMap((attempt) => attempt.answers);
+  const answers = courseAttempts.flatMap((attempt) => attempt.answers).filter(({ choice }) => choice !== null);
   const accuracy = answers.length ? `${percentage(score(answers), answers.length)}%` : "—";
 
   screen.innerHTML = `
@@ -228,9 +228,10 @@ function renderHistory() {
 function renderQuiz(focusSelector) {
   const index = session.index;
   const question = session.questions[index];
-  const answer = session.answers[index];
-  const checked = answer !== undefined;
+  const answer = session.responses.get(question.id);
+  const checked = answer?.checked;
   const total = session.questions.length;
+  const lastQuestion = index === total - 1;
   const right = answer?.choice === question.correct;
   const choiceRows = question.choices.map((choice, choiceIndex) => {
     const chosen = answer?.choice === choiceIndex;
@@ -239,7 +240,7 @@ function renderQuiz(focusSelector) {
     if (checked && choiceIndex === question.correct) {
       status = "Correct";
       className += " choice-correct";
-    } else if (chosen) {
+    } else if (checked && chosen) {
       status = "Your answer";
       className += " choice-missed";
     }
@@ -256,8 +257,11 @@ function renderQuiz(focusSelector) {
     ${backLink(practiceLink(), "Practice topics")}
     <p class="quiz-course">${quizCourse(session.topic)}</p>
     <h1 class="quiz-title">${quizName(session.topic)}</h1>
-    <p class="question-count" id="question-progress">Question ${index + 1} of ${total}</p>
-    <progress class="progress" aria-labelledby="question-progress" value="${session.answers.length}" max="${total}"></progress>
+    <div class="question-count">
+      <span>Question ${index + 1} of ${total}</span>
+      <span id="answer-progress">${session.responses.size} answered</span>
+    </div>
+    <progress class="progress" aria-label="Questions answered" value="${session.responses.size}" max="${total}"></progress>
     <form class="panel" id="question-form">
       <h2 class="question-title" id="question-title" tabindex="-1">${escapeHtml(question.prompt)}</h2>
       <fieldset class="choices" aria-labelledby="question-title" ${checked ? "disabled" : ""}>
@@ -267,25 +271,53 @@ function renderQuiz(focusSelector) {
         <span class="feedback-icon">${icon(right ? "check" : "missed")}</span>
         <div><strong>${right ? "Correct" : "Incorrect"}</strong><p class="explanation">${escapeHtml(question.explanation)}</p></div>
       </div>` : ""}
-      <div class="quiz-actions">
-        ${checked
-          ? `<button class="button" type="button" id="next-question">${index + 1 === total ? "See results" : "Next question"}${icon("arrow")}</button>`
-          : `<button class="button" type="submit" id="check-answer" disabled>Check answer${icon("check")}</button>`}
-      </div>
+      ${checked ? "" : `<div class="check-action">
+        <button class="button" type="submit" id="check-answer" ${answer ? "" : "disabled"}>Check answer${icon("check")}</button>
+      </div>`}
     </form>
+    <div class="quiz-actions">
+      <button class="button button-secondary" type="button" id="previous-question" ${index === 0 ? "disabled" : ""}>${icon("back")}Previous</button>
+      <button class="button ${lastQuestion || checked ? "" : "button-secondary"}" type="button" id="next-question">${lastQuestion ? "See results" : "Next"}${icon("arrow")}</button>
+    </div>
+    ${lastQuestion ? `<div class="finish-note">
+      <p id="unanswered-summary" role="status"></p>
+      <button class="text-button" type="button" id="first-unanswered" hidden>Go to first unanswered question</button>
+    </div>` : ""}
   </div>`;
 
   const form = document.querySelector("#question-form");
-  if (checked) {
-    document.querySelector("#next-question").addEventListener("click", nextQuestion);
-  } else {
+  const progress = document.querySelector(".progress");
+  const answerProgress = document.querySelector("#answer-progress");
+  const unansweredSummary = document.querySelector("#unanswered-summary");
+  const firstUnanswered = document.querySelector("#first-unanswered");
+  function showUnanswered() {
+    const remaining = total - session.responses.size;
+    unansweredSummary.textContent = remaining ? `${remaining} unanswered. Each is worth zero points.` : "";
+    firstUnanswered.hidden = !session.questions.slice(0, index).some(({ id }) => !session.responses.has(id));
+  }
+
+  document.querySelector("#previous-question").addEventListener("click", () => goToQuestion(index - 1));
+  document.querySelector("#next-question").addEventListener("click", lastQuestion ? finishQuiz : () => goToQuestion(index + 1));
+  if (lastQuestion) {
+    firstUnanswered.addEventListener("click", () => {
+      goToQuestion(session.questions.findIndex(({ id }) => !session.responses.has(id)));
+    });
+    showUnanswered();
+  }
+  if (!checked) {
     const checkButton = document.querySelector("#check-answer");
-    form.addEventListener("change", () => { checkButton.disabled = false; });
+    form.addEventListener("change", (event) => {
+      session.responses.set(question.id, { choice: Number(event.target.value), checked: false });
+      checkButton.disabled = false;
+      progress.value = session.responses.size;
+      answerProgress.textContent = `${session.responses.size} answered`;
+      if (lastQuestion) showUnanswered();
+    });
     form.addEventListener("submit", (event) => {
       event.preventDefault();
-      const choice = new FormData(form).get("choice");
-      if (choice === null) return;
-      session.answers.push({ id: question.id, choice: Number(choice) });
+      const response = session.responses.get(question.id);
+      if (!response) return;
+      response.checked = true;
       renderQuiz("#answer-feedback");
     });
   }
@@ -293,17 +325,19 @@ function renderQuiz(focusSelector) {
   if (focusSelector) document.querySelector(focusSelector).focus();
 }
 
-function nextQuestion() {
-  if (session.index + 1 < session.questions.length) {
-    session.index += 1;
-    renderQuiz("#question-title");
-    window.scrollTo(0, 0);
-    return;
-  }
+function goToQuestion(index) {
+  session.index = index;
+  renderQuiz("#question-title");
+  window.scrollTo(0, 0);
+}
+
+function finishQuiz() {
+  if (!session) return;
 
   const date = Date.now();
   const id = `${date}-${crypto.randomUUID().replaceAll("-", "")}`;
-  const attempt = { id, date, topic: session.topic, retry: session.retry, answers: session.answers };
+  const answers = session.questions.map(({ id }) => ({ id, choice: session.responses.get(id)?.choice ?? null }));
+  const attempt = { id, date, topic: session.topic, retry: session.retry, answers };
   attempts = [attempt, ...attempts];
   try {
     localStorage.setItem(historyKey, JSON.stringify(attempts));
@@ -322,11 +356,12 @@ function renderResult(attempt) {
   const total = attempt.answers.length;
   const correct = score(attempt.answers);
   const mistakes = missedAnswers(attempt);
+  const skipped = mistakes.filter(({ choice }) => choice === null).length;
   const reviewCards = mistakes.map(({ id, choice }) => {
     const question = questionsById.get(id);
     return `<article class="panel">
       <h3>${escapeHtml(question.prompt)}</h3>
-      <p><strong>Your answer:</strong> ${escapeHtml(question.choices[choice])}</p>
+      <p><strong>Your answer:</strong> ${choice === null ? "Unanswered" : escapeHtml(question.choices[choice])}</p>
       <p><strong>Correct answer:</strong> ${escapeHtml(question.choices[question.correct])}</p>
       <p class="explanation">${escapeHtml(question.explanation)}</p>
     </article>`;
@@ -339,7 +374,7 @@ function renderResult(attempt) {
     <section class="panel result-summary" aria-label="Your score">
       <div class="score">${percentage(correct, total)}%</div>
       <div><h2>${correct} of ${total} correct</h2>
-        <p>${mistakes.length ? `${mistakes.length} ${mistakes.length === 1 ? "question" : "questions"} to review` : "You answered every question correctly."}</p></div>
+        <p>${mistakes.length ? `${mistakes.length - skipped} incorrect · ${skipped} unanswered` : "You answered every question correctly."}</p></div>
     </section>
     ${mistakes.length ? `<section aria-labelledby="review-heading">
       <div class="section-heading"><h2 id="review-heading">Review missed questions</h2></div>
@@ -354,7 +389,7 @@ function renderResult(attempt) {
 
 function startQuiz(route, topic, questions, retry = false) {
   if (session?.route !== route) {
-    session = { route, topic, questions, retry, index: 0, answers: [] };
+    session = { route, topic, questions, retry, index: 0, responses: new Map() };
   }
   renderQuiz();
 }
