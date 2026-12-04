@@ -1,0 +1,50 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#19261f">
+  <title>Quizroom — Study dashboard</title>
+  <link rel="stylesheet" href="{% static 'quizroom/styles.css' %}">
+  <script src="{% static 'quizroom/sample-questions.js' %}" defer></script>
+  <script src="{% static 'quizroom/app.js' %}" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#screen">Skip to content</a>
+
+  <aside class="sidebar">
+    <a class="brand" href="#" aria-label="Quizroom home">
+      <span class="brand-mark" aria-hidden="true"><i class="icon icon-cards"></i></span>
+      <span>quizroom<span class="brand-period">.</span></span>
+    </a>
+
+    <nav class="navigation" aria-label="Main navigation">
+      <a href="#" data-section="overview"><i class="icon icon-grid" aria-hidden="true"></i>Overview</a>
+      <a href="#practice" data-section="practice"><i class="icon icon-book" aria-hidden="true"></i>Practice</a>
+      <a href="#history" data-section="history"><i class="icon icon-history" aria-hidden="true"></i>History</a>
+    </nav>
+  </aside>
+
+  <main class="main" id="screen" tabindex="-1"></main>
+  {{ question_banks|json_script:"question-banks" }}
+
+  <template id="hero-art">
+    <div class="hero-art" aria-hidden="true">
+      <span class="art-orbit art-orbit-outer"></span>
+      <span class="art-orbit art-orbit-inner"></span>
+      <span class="art-star art-star-top">✦</span>
+      <span class="art-star art-star-bottom">✧</span>
+      <span class="art-dot"></span>
+      <div class="art-card art-card-back"></div>
+      <div class="art-card art-card-middle"></div>
+      <div class="art-card art-card-front">
+        <span class="art-card-line"></span>
+        <span class="art-question">?</span>
+        <span class="art-card-options"><span></span><span></span><span></span></span>
+      </div>
+    </div>
+  </template>
+
+  <noscript><p class="noscript">Enable JavaScript to use Quizroom.</p></noscript>
+</body>
+</html>

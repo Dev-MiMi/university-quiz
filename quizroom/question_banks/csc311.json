@@ -1,0 +1,2932 @@
+{
+  "course_code": "CSC 311",
+  "course_name": "Introduction to Information Systems",
+  "choice_index_base": 0,
+  "sources": [
+    {
+      "file": "CSC 311 Lecture 1 20252026 Session.pptx",
+      "title": "Module 1, Lectures 1 & 2",
+      "slide_count": 60
+    },
+    {
+      "file": "Introduction to Information System Mod 2 Lecture 3.pptx",
+      "title": "Organizations and Business Strategy",
+      "slide_count": 72
+    }
+  ],
+  "modules": [
+    {
+      "id": "module-1",
+      "name": "Module 1 · Foundations",
+      "source": "CSC 311 Lecture 1 20252026 Session.pptx"
+    },
+    {
+      "id": "organizations-and-strategy",
+      "name": "Organizations and Business Strategy",
+      "source": "Introduction to Information System Mod 2 Lecture 3.pptx"
+    }
+  ],
+  "topics": [
+    {
+      "id": "csc311-data-and-knowledge",
+      "name": "Data, information and knowledge",
+      "module": "module-1",
+      "sources": {
+        "file": "CSC 311 Lecture 1 20252026 Session.pptx",
+        "slides": "7–22"
+      }
+    },
+    {
+      "id": "csc311-information-quality",
+      "name": "Information quality, organization and flow",
+      "module": "module-1",
+      "sources": {
+        "file": "CSC 311 Lecture 1 20252026 Session.pptx",
+        "slides": "23–30"
+      }
+    },
+    {
+      "id": "csc311-information-mapping",
+      "name": "Information Mapping",
+      "module": "module-1",
+      "sources": {
+        "file": "CSC 311 Lecture 1 20252026 Session.pptx",
+        "slides": "30–35"
+      }
+    },
+    {
+      "id": "csc311-system-concepts",
+      "name": "Systems, performance and models",
+      "module": "module-1",
+      "sources": {
+        "file": "CSC 311 Lecture 1 20252026 Session.pptx",
+        "slides": "36–49"
+      }
+    },
+    {
+      "id": "csc311-is-components-management",
+      "name": "Information system components and management",
+      "module": "module-1",
+      "sources": {
+        "file": "CSC 311 Lecture 1 20252026 Session.pptx",
+        "slides": "50–57"
+      }
+    },
+    {
+      "id": "csc311-organizations",
+      "name": "Organizations, structure and culture",
+      "module": "organizations-and-strategy",
+      "sources": {
+        "file": "Introduction to Information System Mod 2 Lecture 3.pptx",
+        "slides": "6–17, 24"
+      }
+    },
+    {
+      "id": "csc311-organization-change",
+      "name": "Organizational change and technology adoption",
+      "module": "organizations-and-strategy",
+      "sources": {
+        "file": "Introduction to Information System Mod 2 Lecture 3.pptx",
+        "slides": "18–23"
+      }
+    },
+    {
+      "id": "csc311-decision-support",
+      "name": "Information systems and decisions",
+      "module": "organizations-and-strategy",
+      "sources": {
+        "file": "Introduction to Information System Mod 2 Lecture 3.pptx",
+        "slides": "25–27, 32–36"
+      }
+    },
+    {
+      "id": "csc311-competitive-forces",
+      "name": "Porter’s Five Forces and competitive strategies",
+      "module": "organizations-and-strategy",
+      "sources": {
+        "file": "Introduction to Information System Mod 2 Lecture 3.pptx",
+        "slides": "39–55"
+      }
+    },
+    {
+      "id": "csc311-value-chain",
+      "name": "The value chain and value system",
+      "module": "organizations-and-strategy",
+      "sources": {
+        "file": "Introduction to Information System Mod 2 Lecture 3.pptx",
+        "slides": "56–63"
+      }
+    },
+    {
+      "id": "csc311-performance",
+      "name": "Strategic alignment, productivity and risk",
+      "module": "organizations-and-strategy",
+      "sources": {
+        "file": "Introduction to Information System Mod 2 Lecture 3.pptx",
+        "slides": "64–69"
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "csc311-001",
+      "number": 1,
+      "topic": "csc311-data-and-knowledge",
+      "prompt": "A hospital records each patient’s blood pressure but has not summarized the readings. What are the individual readings in this context?",
+      "choices": [
+        "Raw data",
+        "A clinical diagnosis",
+        "A performance standard",
+        "A treatment plan"
+      ],
+      "correct_index": 0,
+      "explanation": "The readings are observations that can be processed. Comparing them with clinical thresholds or organizing them into a trend adds context that can support a decision."
+    },
+    {
+      "id": "csc311-002",
+      "number": 2,
+      "topic": "csc311-data-and-knowledge",
+      "prompt": "A lecturer sorts raw exam scores into a report showing pass rates by department. What does the report represent?",
+      "choices": [
+        "Information",
+        "A data-entry procedure",
+        "A system boundary",
+        "Unprocessed data"
+      ],
+      "correct_index": 0,
+      "explanation": "Grouping scores by department and calculating rates makes the original facts meaningful for a comparison."
+    },
+    {
+      "id": "csc311-003",
+      "number": 3,
+      "topic": "csc311-data-and-knowledge",
+      "prompt": "A manager reads a sales report and knows which seasonal patterns matter for inventory decisions. What concept best describes that understanding?",
+      "choices": [
+        "An output device",
+        "An organizational boundary",
+        "Knowledge",
+        "Raw data"
+      ],
+      "correct_index": 2,
+      "explanation": "Knowledge includes understanding how to use information for a task. The report is information, and knowing how seasonality affects an order is knowledge."
+    },
+    {
+      "id": "csc311-004",
+      "number": 4,
+      "topic": "csc311-data-and-knowledge",
+      "prompt": "Which example best fits the lecture’s definition of a process?",
+      "choices": [
+        "Keep a list of application reference numbers.",
+        "Check applications, classify each by department, and forward eligible files for review.",
+        "Store a report in a folder named Applications.",
+        "State the objective of admitting qualified students."
+      ],
+      "correct_index": 1,
+      "explanation": "A process consists of related tasks directed toward an outcome. Checking, classifying, and forwarding are linked actions that advance the review."
+    },
+    {
+      "id": "csc311-005",
+      "number": 5,
+      "topic": "csc311-data-and-knowledge",
+      "prompt": "A café groups identical sales records twice, once by hour and once by product. Why do the summaries answer different questions?",
+      "choices": [
+        "The total number of source records changes with every grouping.",
+        "Each grouping turns the records into a different media format.",
+        "The grouping defines different relationships among the same records.",
+        "The items automatically change their selling prices after grouping."
+      ],
+      "correct_index": 2,
+      "explanation": "A grouping rule decides which observations are compared. A report by hour shows when customers buy, while a report by product shows what they buy."
+    },
+    {
+      "id": "csc311-006",
+      "number": 6,
+      "topic": "csc311-data-and-knowledge",
+      "prompt": "A spreadsheet contains the isolated value 38. What change would best turn it into information for a clinic worker?",
+      "choices": [
+        "Make the number bold and increase its font size.",
+        "Convert the number to a different numeral base.",
+        "Label it as a patient’s temperature in degrees Celsius.",
+        "Store the number in a second spreadsheet."
+      ],
+      "correct_index": 2,
+      "explanation": "A patient and a unit give 38 a meaning in context. Formatting or changing its representation leaves the measurement itself unidentified."
+    },
+    {
+      "id": "csc311-007",
+      "number": 7,
+      "topic": "csc311-data-and-knowledge",
+      "prompt": "Which item belongs in a knowledge base for handling customer returns?",
+      "choices": [
+        "Only the address of the office building",
+        "A tally of how many customers arrived today",
+        "A queue of unopened return boxes",
+        "Eligibility rules, required procedures, and relationships among product and warranty records"
+      ],
+      "correct_index": 3,
+      "explanation": "A knowledge base collects data and the rules, relationships, or procedures needed to apply it. The return rules guide the decision about each case."
+    },
+    {
+      "id": "csc311-008",
+      "number": 8,
+      "topic": "csc311-data-and-knowledge",
+      "prompt": "A maintenance analyst ignores customers’ birthdays when diagnosing equipment failures. What is the analyst applying in the transformation from data to information?",
+      "choices": [
+        "A method for encoding photographs as video",
+        "A decision about how long a system should exist",
+        "Knowledge about which facts are relevant to the task",
+        "A rule that data and information always have the same meaning"
+      ],
+      "correct_index": 2,
+      "explanation": "Knowledge helps identify which facts matter. Failure dates and equipment records can inform the diagnosis, while birthdays generally do not."
+    },
+    {
+      "id": "csc311-009",
+      "number": 9,
+      "topic": "csc311-data-and-knowledge",
+      "prompt": "Which example is alphanumeric data?",
+      "choices": [
+        "A moving clip of the laboratory",
+        "A photograph of the equipment",
+        "A recording of an alarm",
+        "The equipment identifier LAB-27"
+      ],
+      "correct_index": 3,
+      "explanation": "Alphanumeric data is expressed using letters, digits, and other characters. LAB-27 is a character-based identifier."
+    },
+    {
+      "id": "csc311-010",
+      "number": 10,
+      "topic": "csc311-data-and-knowledge",
+      "prompt": "Which type of data best describes a sound-only recording of a machine’s motor?",
+      "choices": [
+        "Image",
+        "Video",
+        "Audio",
+        "Alphanumeric"
+      ],
+      "correct_index": 2,
+      "explanation": "Audio represents sounds such as speech, noise, and tones. A moving picture would be video, and a still photograph would be image data."
+    },
+    {
+      "id": "csc311-011",
+      "number": 11,
+      "topic": "csc311-data-and-knowledge",
+      "prompt": "Which distinction separates a still ultrasound picture from a sequence showing movement over time?",
+      "choices": [
+        "The still is image data and the moving sequence is video data.",
+        "Both are audio because they were obtained from sound waves.",
+        "Both are alphanumeric because a computer stores them digitally.",
+        "The still is video data and the moving sequence is audio data."
+      ],
+      "correct_index": 0,
+      "explanation": "The categories describe what the stored content represents. One frame is a graphic image, while a time sequence of moving images is video."
+    },
+    {
+      "id": "csc311-012",
+      "number": 12,
+      "topic": "csc311-data-and-knowledge",
+      "prompt": "A course database stores each student’s grade. It also stores a field description saying that grade values run from 0 to 100. What is that description?",
+      "choices": [
+        "A decision about a specific student",
+        "A student’s grade",
+        "Metadata",
+        "A calculated class average"
+      ],
+      "correct_index": 2,
+      "explanation": "Metadata describes other data. The field description explains the permitted values of the grade field and is separate from any particular student’s score."
+    },
+    {
+      "id": "csc311-013",
+      "number": 13,
+      "topic": "csc311-data-and-knowledge",
+      "prompt": "The same tally of website visits is useful to marketing and irrelevant to a payroll question. What does this illustrate?",
+      "choices": [
+        "Both departments must interpret every tally in the same way.",
+        "Usefulness depends on the recipient’s purpose.",
+        "Numbers stop being data when stored in a browser.",
+        "Information has value only when shown in a table."
+      ],
+      "correct_index": 1,
+      "explanation": "Information gains practical value through its relationship to a task. Visits can inform marketing decisions while contributing little to calculating wages."
+    },
+    {
+      "id": "csc311-014",
+      "number": 14,
+      "topic": "csc311-data-and-knowledge",
+      "prompt": "In the family-doctor example, which event is the communication act between two agents?",
+      "choices": [
+        "The patient reports their symptoms to the doctor.",
+        "A file stores the patient’s temperature overnight.",
+        "The doctor silently recalls a similar case.",
+        "An unopened report sits in an electronic inbox."
+      ],
+      "correct_index": 0,
+      "explanation": "The communication sense of information involves one agent informing another, as when the patient conveys symptoms to the doctor."
+    },
+    {
+      "id": "csc311-015",
+      "number": 15,
+      "topic": "csc311-data-and-knowledge",
+      "prompt": "A clinic’s system saves a doctor’s diagnosis in a field that other clinicians can read later. Which sense of information does the saved record illustrate?",
+      "choices": [
+        "A boundary between two departments",
+        "A data object representing a person’s knowledge or belief",
+        "The exchange of words during the consultation",
+        "The doctor’s private mental state alone"
+      ],
+      "correct_index": 1,
+      "explanation": "The record captures the diagnosis in a form others can retrieve. The diagnosis in the doctor’s mind and the stored representation are related, but distinct."
+    },
+    {
+      "id": "csc311-016",
+      "number": 16,
+      "topic": "csc311-data-and-knowledge",
+      "prompt": "A data file contains both Celsius and Fahrenheit readings. What must an analyst do before comparing them meaningfully?",
+      "choices": [
+        "Sort the readings by their number of digits.",
+        "Rename the file and remove all unit labels.",
+        "Calculate one average from all the raw numbers immediately.",
+        "Identify the units and convert them to a common scale."
+      ],
+      "correct_index": 3,
+      "explanation": "The units provide essential context. Bringing the measurements onto one scale makes the numbers comparable and produces useful information."
+    },
+    {
+      "id": "csc311-017",
+      "number": 17,
+      "topic": "csc311-data-and-knowledge",
+      "prompt": "What task did Hollerith’s punch-card system perform in the historical example?",
+      "choices": [
+        "Tabulated records for the 1890 census",
+        "Hosted web pages for several government agencies",
+        "Provided a network connection between businesses and suppliers",
+        "Let departments run spreadsheets on local PCs"
+      ],
+      "correct_index": 0,
+      "explanation": "The punch cards encoded census records in a form machine equipment could sort and count. The example shows how a representation supported large-scale processing."
+    },
+    {
+      "id": "csc311-018",
+      "number": 18,
+      "topic": "csc311-data-and-knowledge",
+      "prompt": "According to the lecture’s history, what changed as departments adopted PCs and LANs?",
+      "choices": [
+        "The main use of departmental computers was processing census punch cards.",
+        "Departments could use tools such as spreadsheets with less reliance on a central IT department.",
+        "Offices stopped using computers for everyday business functions.",
+        "Business data could only be processed on centralized mainframes."
+      ],
+      "correct_index": 1,
+      "explanation": "Department-level computers and networks let staff perform everyday work such as word processing and spreadsheet analysis closer to where the work happened."
+    },
+    {
+      "id": "csc311-019",
+      "number": 19,
+      "topic": "csc311-data-and-knowledge",
+      "prompt": "Why does the public-sector ICT example discuss citizen participation as well as government operations?",
+      "choices": [
+        "Citizen participation is a method of calculating an agency’s payroll.",
+        "Every government adopts and operates the same ICT services at the same rate.",
+        "ICT can change how citizens interact with government as well as how agencies work internally.",
+        "Public ICT projects deal exclusively with computers inside one department."
+      ],
+      "correct_index": 2,
+      "explanation": "The lecture treats public-sector ICT as part of institutional change. It can affect services, interaction with citizens, internal work, and decision-making, with outcomes varying across countries."
+    },
+    {
+      "id": "csc311-020",
+      "number": 20,
+      "topic": "csc311-data-and-knowledge",
+      "prompt": "A shop has collected a week of receipts. What order best illustrates transforming data into information?",
+      "choices": [
+        "Archive the receipts, label the folder, and leave the records unexamined.",
+        "Choose a software package, set a password, and copy the same receipts twice.",
+        "Select relevant receipts, organize the entries by product, and produce a useful sales summary.",
+        "Write a summary, discard all context, and then guess which receipts to retrieve."
+      ],
+      "correct_index": 2,
+      "explanation": "The transformation applies knowledge to select, organize, and manipulate relevant data. The resulting summary provides meaning for a particular purpose."
+    },
+    {
+      "id": "csc311-021",
+      "number": 21,
+      "topic": "csc311-information-quality",
+      "prompt": "A payroll report lists someone’s salary as ₦85,000 when the verified amount is ₦58,000. Which characteristic is missing?",
+      "choices": [
+        "Accessibility",
+        "Simplicity",
+        "Flexibility",
+        "Accuracy"
+      ],
+      "correct_index": 3,
+      "explanation": "Accuracy concerns whether information is free from errors. The report may be readable and available, yet the reversed digits still make the salary wrong."
+    },
+    {
+      "id": "csc311-022",
+      "number": 22,
+      "topic": "csc311-information-quality",
+      "prompt": "A stock report shows the correct quantities for nine warehouses, but omits the tenth. Which quality is most directly affected?",
+      "choices": [
+        "Security",
+        "Flexibility",
+        "Accuracy of the listed quantities",
+        "Completeness"
+      ],
+      "correct_index": 3,
+      "explanation": "Completeness requires all the important facts to be present. The existing figures can be accurate even when the report gives an incomplete picture."
+    },
+    {
+      "id": "csc311-023",
+      "number": 23,
+      "topic": "csc311-information-quality",
+      "prompt": "A team pays ₦100,000 each month for a custom report that saves about ₦15,000 and offers no other identified benefit. Which characteristic is at issue?",
+      "choices": [
+        "Timeliness",
+        "Verifiability",
+        "Economy",
+        "Accessibility"
+      ],
+      "correct_index": 2,
+      "explanation": "Economical information is reasonably priced relative to what it does for the recipient. The report’s identified benefit is much smaller than its production cost."
+    },
+    {
+      "id": "csc311-024",
+      "number": 24,
+      "topic": "csc311-information-quality",
+      "prompt": "A well-structured sales dataset supports both stock planning and financial forecasting. Which quality does that demonstrate?",
+      "choices": [
+        "Timeliness",
+        "Flexibility",
+        "Accuracy",
+        "Security"
+      ],
+      "correct_index": 1,
+      "explanation": "Flexible information can be used for several purposes. Here one dataset serves two distinct decisions."
+    },
+    {
+      "id": "csc311-025",
+      "number": 25,
+      "topic": "csc311-information-quality",
+      "prompt": "An analyst trusts estimates produced from a consistently maintained survey with a documented collection method. Which quality is most directly supported?",
+      "choices": [
+        "Flexibility",
+        "Reliability",
+        "Simplicity",
+        "Accessibility"
+      ],
+      "correct_index": 1,
+      "explanation": "Reliability concerns dependability and how the information was obtained. A consistent, documented collection method gives the analyst grounds for trusting the estimates."
+    },
+    {
+      "id": "csc311-026",
+      "number": 26,
+      "topic": "csc311-information-quality",
+      "prompt": "A manager must decide whether to extend Saturday opening hours. Which report is most relevant?",
+      "choices": [
+        "A timetable of weekday staff training without customer data",
+        "A complete list of office furniture purchased five years ago",
+        "An inventory of archived contracts for a different branch",
+        "Hourly customer traffic and sales on recent Saturdays"
+      ],
+      "correct_index": 3,
+      "explanation": "Relevant information addresses the decision at hand. Recent Saturday demand directly informs whether later opening hours may be useful."
+    },
+    {
+      "id": "csc311-027",
+      "number": 27,
+      "topic": "csc311-information-quality",
+      "prompt": "A screen presents five clearly labeled indicators instead of dozens of irrelevant figures. Which characteristic is it improving?",
+      "choices": [
+        "Reliability of the measurements",
+        "Security of the records",
+        "Completeness of the source database",
+        "Simplicity"
+      ],
+      "correct_index": 3,
+      "explanation": "Simplicity keeps presentation understandable and avoids needless complexity. It can be improved even when the underlying measurements or database stay the same."
+    },
+    {
+      "id": "csc311-028",
+      "number": 28,
+      "topic": "csc311-information-quality",
+      "prompt": "A report correctly shows yesterday’s queue length, but a supervisor must assign staff based on the queue right now. Which property is most lacking?",
+      "choices": [
+        "Security",
+        "Timeliness",
+        "Simplicity",
+        "Verifiability"
+      ],
+      "correct_index": 1,
+      "explanation": "Timeliness concerns whether information is current enough for the intended use. An accurate historical reading can be too old for a live decision."
+    },
+    {
+      "id": "csc311-029",
+      "number": 29,
+      "topic": "csc311-information-quality",
+      "prompt": "An auditor can trace a reported total to individual invoices and independently recalculate it. Which quality does this show?",
+      "choices": [
+        "Verifiability",
+        "Flexibility",
+        "Timeliness",
+        "Economy"
+      ],
+      "correct_index": 0,
+      "explanation": "Verifiability means users can check the correctness of information. The source invoices and recalculation provide a way to confirm the total."
+    },
+    {
+      "id": "csc311-030",
+      "number": 30,
+      "topic": "csc311-information-quality",
+      "prompt": "An authorized adviser must search several disconnected folders to find a student record. Which quality would a unified search most improve?",
+      "choices": [
+        "Timeliness",
+        "Accuracy",
+        "Security",
+        "Accessibility"
+      ],
+      "correct_index": 3,
+      "explanation": "Accessibility means authorized users can obtain the information when they need it. A unified search reduces the obstacles to locating an existing record."
+    },
+    {
+      "id": "csc311-031",
+      "number": 31,
+      "topic": "csc311-information-quality",
+      "prompt": "A payroll portal restricts employee salary records to authorized staff. Which information characteristic is primarily supported?",
+      "choices": [
+        "Relevance",
+        "Security",
+        "Simplicity",
+        "Verifiability"
+      ],
+      "correct_index": 1,
+      "explanation": "Security protects information against unauthorized access. The portal’s restriction decides who is allowed to see the records."
+    },
+    {
+      "id": "csc311-032",
+      "number": 32,
+      "topic": "csc311-information-quality",
+      "prompt": "A disaster corrupts an organization’s active files. How does an up-to-date backup help?",
+      "choices": [
+        "It proves that every value in the original files was accurate.",
+        "It provides a separate copy from which the files can be restored.",
+        "It guarantees that unauthorized readers cannot see the files.",
+        "It adds all missing facts to incomplete source records."
+      ],
+      "correct_index": 1,
+      "explanation": "Backups support recovery from loss or corruption. Their value comes from preserving a copy in a condition that can be restored."
+    },
+    {
+      "id": "csc311-033",
+      "number": 33,
+      "topic": "csc311-information-quality",
+      "prompt": "Which organization model fits a tape archive that presents records one after another?",
+      "choices": [
+        "Hypertext",
+        "Linear",
+        "Random access",
+        "Hierarchical"
+      ],
+      "correct_index": 1,
+      "explanation": "A linear model orders records sequentially. To move through tape-like media, users or devices encounter items along that sequence."
+    },
+    {
+      "id": "csc311-034",
+      "number": 34,
+      "topic": "csc311-information-quality",
+      "prompt": "A directory branches into faculties, then departments, then course folders. Which model best describes the arrangement?",
+      "choices": [
+        "Random access",
+        "Linear",
+        "Hierarchical",
+        "Hypertext"
+      ],
+      "correct_index": 2,
+      "explanation": "The folders form parent–child levels. One parent can contain several child folders, as in the hierarchy example in the lecture."
+    },
+    {
+      "id": "csc311-035",
+      "number": 35,
+      "topic": "csc311-information-quality",
+      "prompt": "A university help page links to registration, and the registration page links back to the help page. Which model does this illustrate?",
+      "choices": [
+        "Fixed binary tree",
+        "Sequential tape",
+        "Hypertext",
+        "Linear"
+      ],
+      "correct_index": 2,
+      "explanation": "Hypertext connects items through links that users can follow in different directions. A document can point to several other documents, including one that links back."
+    },
+    {
+      "id": "csc311-036",
+      "number": 36,
+      "topic": "csc311-information-quality",
+      "prompt": "How does the lecture’s random-access model differ from its tape example?",
+      "choices": [
+        "It requires checking records in their original order.",
+        "It can retrieve an item from an identified location without reading every earlier item.",
+        "It gives each parent record exactly two children.",
+        "It represents every record as a clickable web page."
+      ],
+      "correct_index": 1,
+      "explanation": "Random access uses an address or location to reach the required data. Sequential access follows a sequence of stored items to get to a target."
+    },
+    {
+      "id": "csc311-037",
+      "number": 37,
+      "topic": "csc311-information-quality",
+      "prompt": "What does network topology describe?",
+      "choices": [
+        "The control procedures for approving a purchase",
+        "The layout or pattern of connections among network devices",
+        "The order in which figures are printed in a report",
+        "The age of each record in a database"
+      ],
+      "correct_index": 1,
+      "explanation": "A topology describes how nodes are connected. The lecture lists patterns such as bus, ring, star, tree, and mesh."
+    },
+    {
+      "id": "csc311-038",
+      "number": 38,
+      "topic": "csc311-information-quality",
+      "prompt": "A weekly sales summary moves from clerks to supervisors and then to senior management. Which flow is illustrated?",
+      "choices": [
+        "An upward flow through an organizational hierarchy",
+        "A flat project team exchanging updates among peers",
+        "A retrieval process within one employee’s spreadsheet",
+        "A shipment moving from a supplier to a warehouse"
+      ],
+      "correct_index": 0,
+      "explanation": "The report travels through successive reporting levels. Each level can collect or summarize information before passing it upward."
+    },
+    {
+      "id": "csc311-039",
+      "number": 39,
+      "topic": "csc311-information-quality",
+      "prompt": "An organization maps the flow of purchasing information. What should it identify first?",
+      "choices": [
+        "Where each item of information originates and who needs it",
+        "Which software license the organization purchased first",
+        "How to compress all historical documents into one file",
+        "Which dashboard theme staff like best"
+      ],
+      "correct_index": 0,
+      "explanation": "Mapping a flow begins with sources and recipients. The organization can then ask whether the information reaches the right decisions and whether any needs are unmet."
+    },
+    {
+      "id": "csc311-040",
+      "number": 40,
+      "topic": "csc311-information-quality",
+      "prompt": "Which example uses information at the right frequency and management level?",
+      "choices": [
+        "Give each recipient the same annual summary regardless of their role.",
+        "Send reports only when the database reaches a storage limit.",
+        "Provide live low-stock alerts to reorder staff and send monthly trends to senior managers.",
+        "Send raw barcode scans to senior managers after every purchase and give stock staff a yearly total."
+      ],
+      "correct_index": 2,
+      "explanation": "Operational staff need timely detail to reorder, while executives typically need aggregate trends for longer-run decisions. Value depends partly on who receives information and when."
+    },
+    {
+      "id": "csc311-041",
+      "number": 41,
+      "topic": "csc311-information-mapping",
+      "prompt": "What are the two basic writing units in the Information Mapping method?",
+      "choices": [
+        "Inputs and outputs",
+        "Variables and parameters",
+        "Information blocks and information maps",
+        "Executive summaries and appendices"
+      ],
+      "correct_index": 2,
+      "explanation": "A block handles one limited topic. A map gathers related blocks so the reader can find and use them together."
+    },
+    {
+      "id": "csc311-042",
+      "number": 42,
+      "topic": "csc311-information-mapping",
+      "prompt": "Several tables and a short list explain only how to reset a password. Together they form one self-contained unit. What is that unit?",
+      "choices": [
+        "A physical model",
+        "A system parameter",
+        "An information block",
+        "An information map covering an entire handbook"
+      ],
+      "correct_index": 2,
+      "explanation": "A block can contain prose, a table, a diagram, or a list. Its defining feature is its limited topic and reader purpose."
+    },
+    {
+      "id": "csc311-043",
+      "number": 43,
+      "topic": "csc311-information-mapping",
+      "prompt": "A purchasing guide puts related blocks on requesting, approving, and tracking orders under one titled section. What is the collection?",
+      "choices": [
+        "A single sentence",
+        "An information map",
+        "A data dictionary entry",
+        "A network topology"
+      ],
+      "correct_index": 1,
+      "explanation": "A map organizes relevant blocks around a limited overall subject. Its component blocks each handle a smaller subject."
+    },
+    {
+      "id": "csc311-044",
+      "number": 44,
+      "topic": "csc311-information-mapping",
+      "prompt": "A dense procedure is split into short units for preparation, verification, and submission. Which principle is applied?",
+      "choices": [
+        "Chunking",
+        "System modelling",
+        "Consistency",
+        "Integrated graphics"
+      ],
+      "correct_index": 0,
+      "explanation": "Chunking groups information into manageable units. The split makes the procedure easier to scan and process."
+    },
+    {
+      "id": "csc311-045",
+      "number": 45,
+      "topic": "csc311-information-mapping",
+      "prompt": "An editor removes payroll instructions from a section whose purpose is ordering equipment. Which principle best explains that decision?",
+      "choices": [
+        "Relevance",
+        "Consistency",
+        "Hierarchy of chunking and labeling",
+        "Integrated graphics"
+      ],
+      "correct_index": 0,
+      "explanation": "Relevance keeps the content of a unit tied to one point and the reader’s purpose. Payroll instructions belong where the reader is dealing with payroll."
+    },
+    {
+      "id": "csc311-046",
+      "number": 46,
+      "topic": "csc311-information-mapping",
+      "prompt": "A policy writer adds the heading “Request a refund” above the steps for requesting one. Which principle is this?",
+      "choices": [
+        "Integrated graphics",
+        "Accessible detail",
+        "Chunking",
+        "Labeling"
+      ],
+      "correct_index": 3,
+      "explanation": "A label previews the content of the unit. It tells readers what they will find before they read the steps."
+    },
+    {
+      "id": "csc311-047",
+      "number": 47,
+      "topic": "csc311-information-mapping",
+      "prompt": "One employee guide uses “staff ID,” “personnel number,” and “employee key” for the same field. Which principle would favor one label throughout?",
+      "choices": [
+        "Chunking",
+        "Integrated graphics",
+        "Relevance",
+        "Consistency"
+      ],
+      "correct_index": 3,
+      "explanation": "Consistency calls for stable terminology and formats. One label helps readers recognize the same field across pages."
+    },
+    {
+      "id": "csc311-048",
+      "number": 48,
+      "topic": "csc311-information-mapping",
+      "prompt": "A diagram showing cable placement is inserted at the exact step that refers to the ports. Which principle is most directly applied?",
+      "choices": [
+        "Consistency",
+        "Network topology",
+        "Document archiving",
+        "Integrated graphics"
+      ],
+      "correct_index": 3,
+      "explanation": "Integrated graphics treats visuals as part of the explanation. Placing the drawing at the relevant step connects the picture to the action it supports."
+    },
+    {
+      "id": "csc311-049",
+      "number": 49,
+      "topic": "csc311-information-mapping",
+      "prompt": "A checklist places a required torque value beside the step where the technician needs it. Which principle does this illustrate most directly?",
+      "choices": [
+        "Consistency",
+        "Accessible detail",
+        "System adaptation",
+        "Chronological history"
+      ],
+      "correct_index": 1,
+      "explanation": "Accessible detail puts needed information at the appropriate level and location. The technician can act from the checklist without searching elsewhere."
+    },
+    {
+      "id": "csc311-050",
+      "number": 50,
+      "topic": "csc311-information-mapping",
+      "prompt": "A handbook groups labeled blocks into labeled maps, then groups related maps under section headings. Which principle does this illustrate?",
+      "choices": [
+        "Integrated graphics",
+        "Hierarchy of chunking and labeling",
+        "Random access storage",
+        "Reliability of source data"
+      ],
+      "correct_index": 1,
+      "explanation": "The hierarchy principle arranges small labeled units into larger labeled groups. The reader can navigate from a broad subject to the detailed block."
+    },
+    {
+      "id": "csc311-051",
+      "number": 51,
+      "topic": "csc311-information-mapping",
+      "prompt": "What is the primary purpose of block lines in a mapped document?",
+      "choices": [
+        "Indicate the order of network connections.",
+        "Identify rows that contain unreliable figures.",
+        "Replace all text headings.",
+        "Visually separate one information block from the next."
+      ],
+      "correct_index": 3,
+      "explanation": "The lines help readers see where a self-contained unit ends and the next starts. Labels still explain each block’s subject."
+    },
+    {
+      "id": "csc311-052",
+      "number": 52,
+      "topic": "csc311-information-mapping",
+      "prompt": "Where would the title of a map typically appear in the lecture’s formatting example?",
+      "choices": [
+        "Inside every cell of each table",
+        "Beside each individual word in the map",
+        "Only below the final block of the handbook",
+        "At the top of a page or continued section"
+      ],
+      "correct_index": 3,
+      "explanation": "Map titles identify a larger unit at the top. Block labels identify smaller units within it."
+    },
+    {
+      "id": "csc311-053",
+      "number": 53,
+      "topic": "csc311-information-mapping",
+      "prompt": "According to the lecture’s Information Mapping guideline, which list most clearly calls for being split?",
+      "choices": [
+        "A single list of twelve unrelated or independently usable steps",
+        "A two-item checklist at the end of a block",
+        "A short list of four closely related items",
+        "A one-item reminder beneath a label"
+      ],
+      "correct_index": 0,
+      "explanation": "The lecture gives a guideline of up to nine list items. Splitting twelve entries into sensible labeled groups applies that guideline and can improve navigation."
+    },
+    {
+      "id": "csc311-054",
+      "number": 54,
+      "topic": "csc311-information-mapping",
+      "prompt": "Which outline best supports a reader who only wants to find how to appeal a decision?",
+      "choices": [
+        "A single long narrative with the appeal instructions scattered through it",
+        "A labeled Appeals block within the relevant policy map",
+        "Several different terms for appealing an identical decision",
+        "An unlabeled diagram about the policy’s revision history"
+      ],
+      "correct_index": 1,
+      "explanation": "A task-focused block lets readers locate the specific instructions. Consistent labels make the block easier to find in the surrounding map."
+    },
+    {
+      "id": "csc311-055",
+      "number": 55,
+      "topic": "csc311-information-mapping",
+      "prompt": "Which kind of document is a natural use of Information Mapping?",
+      "choices": [
+        "A collection of unrelated sensor readings waiting to be calibrated",
+        "A payroll database’s physical network cable",
+        "An unlabelled group of backup drives",
+        "A standard operating procedure that staff must scan while working"
+      ],
+      "correct_index": 3,
+      "explanation": "The method is meant to organize material such as procedures, manuals, and policies for readers. A staff procedure benefits from short, labeled, task-oriented blocks."
+    },
+    {
+      "id": "csc311-056",
+      "number": 56,
+      "topic": "csc311-system-concepts",
+      "prompt": "When do a pump, a controller, and sensors together qualify as a system?",
+      "choices": [
+        "When they all use the same supplier",
+        "When they are stored in the same room only",
+        "When they interact to achieve a defined purpose",
+        "When they have identical prices"
+      ],
+      "correct_index": 2,
+      "explanation": "A system combines interrelated components working toward an objective. Shared location alone does not show that the parts work together."
+    },
+    {
+      "id": "csc311-057",
+      "number": 57,
+      "topic": "csc311-system-concepts",
+      "prompt": "In the lecture’s college example, which item is an input?",
+      "choices": [
+        "A completed research publication",
+        "Students entering the college",
+        "Graduates who have completed their programs",
+        "Community services already delivered"
+      ],
+      "correct_index": 1,
+      "explanation": "Incoming students are resources the process works with. Teaching and research are processes, and educated graduates and research results are outputs."
+    },
+    {
+      "id": "csc311-058",
+      "number": 58,
+      "topic": "csc311-system-concepts",
+      "prompt": "Which activity is a processing mechanism in the college example?",
+      "choices": [
+        "Counting graduates after the program",
+        "Receiving new textbooks into an unopened shipment",
+        "Stating acquisition of knowledge as the goal",
+        "Teaching and evaluating students"
+      ],
+      "correct_index": 3,
+      "explanation": "Processing transforms inputs. Teaching and evaluation act on the people and resources available to produce educational outcomes."
+    },
+    {
+      "id": "csc311-059",
+      "number": 59,
+      "topic": "csc311-system-concepts",
+      "prompt": "In the college example, which item is an output?",
+      "choices": [
+        "Prospective students",
+        "Unused teaching equipment",
+        "A proposal for the college’s mission",
+        "Educated graduates"
+      ],
+      "correct_index": 3,
+      "explanation": "An output is a result produced by the system. Graduates emerge from the teaching process, while students entering the college and equipment used in teaching are inputs."
+    },
+    {
+      "id": "csc311-060",
+      "number": 60,
+      "topic": "csc311-system-concepts",
+      "prompt": "A report shows that an appointment system is leaving patients waiting too long. Managers use it to adjust future scheduling. What role does the report play in the adjustment?",
+      "choices": [
+        "Original input only",
+        "Feedback",
+        "Physical model",
+        "System boundary"
+      ],
+      "correct_index": 1,
+      "explanation": "Feedback uses information about a result to influence future operation. The wait report helps managers change how appointments are scheduled."
+    },
+    {
+      "id": "csc311-061",
+      "number": 61,
+      "topic": "csc311-system-concepts",
+      "prompt": "Which item illustrates feedback in the lecture’s eyeglasses example?",
+      "choices": [
+        "The clinician examines the patient.",
+        "The patient receives the prescribed glasses.",
+        "The patient first notices eye discomfort.",
+        "The patient reports better vision after using the glasses."
+      ],
+      "correct_index": 3,
+      "explanation": "Receiving glasses is the output. The reported improvement provides information about how well that output achieved its purpose."
+    },
+    {
+      "id": "csc311-062",
+      "number": 62,
+      "topic": "csc311-system-concepts",
+      "prompt": "What is a system boundary?",
+      "choices": [
+        "A measure of how many goals were achieved",
+        "The report that lists final products",
+        "The quantity a manager chooses to control",
+        "A distinction separating the system from what is outside it"
+      ],
+      "correct_index": 3,
+      "explanation": "A boundary defines what the analysis treats as being inside the system. External elements can still interact with the system across that boundary."
+    },
+    {
+      "id": "csc311-063",
+      "number": 63,
+      "topic": "csc311-system-concepts",
+      "prompt": "A university portal sends fee requests to an independent bank. From the portal’s viewpoint, how should the bank be classified?",
+      "choices": [
+        "One of the portal’s internal source-code modules",
+        "Part of the system’s environment",
+        "A performance target for the student record database",
+        "Data permanently stored inside the portal"
+      ],
+      "correct_index": 1,
+      "explanation": "The bank is outside the portal boundary but interacts with it. The environment includes external elements with which the system exchanges inputs or outputs."
+    },
+    {
+      "id": "csc311-064",
+      "number": 64,
+      "topic": "csc311-system-concepts",
+      "prompt": "Which example describes an open system?",
+      "choices": [
+        "An isolated simulation neither accepts input nor produces output outside itself.",
+        "An abstract system is analyzed with its surroundings excluded entirely.",
+        "A shop inventory system receives deliveries and sends reorder messages to suppliers.",
+        "A sealed model is defined to have no interactions beyond its boundary."
+      ],
+      "correct_index": 2,
+      "explanation": "An open system exchanges something with its environment. Receiving supplies and communicating with suppliers are external interactions."
+    },
+    {
+      "id": "csc311-065",
+      "number": 65,
+      "topic": "csc311-system-concepts",
+      "prompt": "Which feature would make a system complex in the lecture’s classification?",
+      "choices": [
+        "A single input and one straightforward transformation",
+        "Few components whose interactions are easy to describe",
+        "A short operating life by itself",
+        "Many components with numerous interdependencies"
+      ],
+      "correct_index": 3,
+      "explanation": "Complexity concerns how many elements there are and how much they interact. Short duration is a separate classification."
+    },
+    {
+      "id": "csc311-066",
+      "number": 66,
+      "topic": "csc311-system-concepts",
+      "prompt": "An application’s rules and internal configuration change rapidly from week to week. Which label describes this dimension?",
+      "choices": [
+        "Permanent",
+        "Dynamic",
+        "Stable",
+        "Closed"
+      ],
+      "correct_index": 1,
+      "explanation": "Dynamic describes significant change over time. Open or closed concerns interaction with the environment, and permanent or temporary concerns duration."
+    },
+    {
+      "id": "csc311-067",
+      "number": 67,
+      "topic": "csc311-system-concepts",
+      "prompt": "A braking system modifies its behavior in response to road conditions. Which system characteristic does this illustrate?",
+      "choices": [
+        "Temporary",
+        "Nonadaptive",
+        "Adaptive",
+        "Closed"
+      ],
+      "correct_index": 2,
+      "explanation": "An adaptive system changes its operation in response to its environment. The changing road conditions supply the influence to which the brakes respond."
+    },
+    {
+      "id": "csc311-068",
+      "number": 68,
+      "topic": "csc311-system-concepts",
+      "prompt": "A countdown display continues to follow its preset schedule regardless of the room temperature. How does it behave with respect to this environmental change?",
+      "choices": [
+        "It is adaptive to temperature.",
+        "It is nonadaptive to temperature.",
+        "It is complex solely because the room has a temperature.",
+        "It is necessarily permanent."
+      ],
+      "correct_index": 1,
+      "explanation": "A system is nonadaptive with respect to a change if it does not alter its operation in response. The display’s schedule stays the same."
+    },
+    {
+      "id": "csc311-069",
+      "number": 69,
+      "topic": "csc311-system-concepts",
+      "prompt": "An event registration system exists only for the duration of a two-day conference. Which classification follows from that fact?",
+      "choices": [
+        "Closed",
+        "Stable",
+        "Temporary",
+        "Simple"
+      ],
+      "correct_index": 2,
+      "explanation": "Temporary describes relatively short duration. The fact that the system closes after the event gives no evidence about openness or complexity."
+    },
+    {
+      "id": "csc311-070",
+      "number": 70,
+      "topic": "csc311-system-concepts",
+      "prompt": "Which fact is most directly relevant to classifying a system as stable?",
+      "choices": [
+        "Its staff exchange documents with external suppliers.",
+        "Its owner can set the product price.",
+        "Its configuration and behavior change very little over time.",
+        "Its data includes both numbers and images."
+      ],
+      "correct_index": 2,
+      "explanation": "Stable describes how much a system changes over time. The other facts concern interaction, representation, or decision variables."
+    },
+    {
+      "id": "csc311-071",
+      "number": 71,
+      "topic": "csc311-system-concepts",
+      "prompt": "A team planned 24 installations and completed 18. Using the slide’s achieved-to-stated-goals calculation, what percentage did it achieve?",
+      "choices": [
+        "25%",
+        "75%",
+        "18%",
+        "133⅓%"
+      ],
+      "correct_index": 1,
+      "explanation": "Divide 18 achieved installations by 24 planned ones. The ratio is 0.75, so the team achieved 75% of the stated total."
+    },
+    {
+      "id": "csc311-072",
+      "number": 72,
+      "topic": "csc311-system-concepts",
+      "prompt": "A support unit sets a standard of responding to 95% of calls within two minutes. It achieves 90%. What does the five-point gap indicate?",
+      "choices": [
+        "A shortfall from the performance standard",
+        "That the boundary is five departments wide",
+        "That the planned standard must have been 90%",
+        "That the measurement concerns equipment type"
+      ],
+      "correct_index": 0,
+      "explanation": "A standard supplies a target to compare against measured performance. The actual result is five percentage points below the stated target."
+    },
+    {
+      "id": "csc311-073",
+      "number": 73,
+      "topic": "csc311-system-concepts",
+      "prompt": "A seller can set its own retail price but takes the market price of a raw material as given. Which is a system variable for that seller?",
+      "choices": [
+        "The given market cost of the raw material",
+        "A government levy fixed outside the firm",
+        "The retail price it sets",
+        "The weather at a supplier’s location"
+      ],
+      "correct_index": 2,
+      "explanation": "A variable is controllable by the decision maker in the example. The seller chooses the selling price, while external costs and conditions are parameters for this decision."
+    },
+    {
+      "id": "csc311-074",
+      "number": 74,
+      "topic": "csc311-system-concepts",
+      "prompt": "Two firms negotiate different levels of control over a supplier’s price. What decides whether that price is a variable or a parameter in a firm’s model?",
+      "choices": [
+        "Whether the price contains a decimal point",
+        "Whether the price is printed in a table",
+        "Whether the price is expressed in a local currency",
+        "Whether that firm’s decision maker can control it for the decision being modelled"
+      ],
+      "correct_index": 3,
+      "explanation": "The distinction depends on who controls the quantity in the model. A value taken as given is a parameter even though another organization may be able to change it."
+    },
+    {
+      "id": "csc311-075",
+      "number": 75,
+      "topic": "csc311-system-concepts",
+      "prompt": "Why might a team model a warehouse before changing the actual facility?",
+      "choices": [
+        "It can test relationships and alternatives on a simplified representation.",
+        "Modelling fixes the costs of materials in the real warehouse.",
+        "A model is guaranteed to capture every real-world detail.",
+        "Models make it unnecessary to define an objective."
+      ],
+      "correct_index": 0,
+      "explanation": "A model abstracts from reality so the team can study how selected relationships behave. The resulting insights depend on what the model represents."
+    },
+    {
+      "id": "csc311-076",
+      "number": 76,
+      "topic": "csc311-system-concepts",
+      "prompt": "A written description explains how applicants move through an admissions office. Which type of model is it?",
+      "choices": [
+        "Narrative",
+        "Schematic",
+        "Physical",
+        "Mathematical"
+      ],
+      "correct_index": 0,
+      "explanation": "A narrative model uses words to describe the selected parts of a real process. The example gives a verbal account."
+    },
+    {
+      "id": "csc311-077",
+      "number": 77,
+      "topic": "csc311-system-concepts",
+      "prompt": "A scale replica shows the shape and proportions of a planned library. What kind of model is it?",
+      "choices": [
+        "Physical",
+        "Mathematical",
+        "Schematic",
+        "Narrative"
+      ],
+      "correct_index": 0,
+      "explanation": "A physical model is tangible. The scale replica represents the same facility that could also be described in text, diagrams, or equations."
+    },
+    {
+      "id": "csc311-078",
+      "number": 78,
+      "topic": "csc311-system-concepts",
+      "prompt": "An analyst draws a flowchart connecting order entry, verification, and dispatch. What model type is this?",
+      "choices": [
+        "Mathematical",
+        "Schematic",
+        "Physical",
+        "Narrative"
+      ],
+      "correct_index": 1,
+      "explanation": "A schematic represents relationships visually. The flowchart shows steps and links using graphical symbols."
+    },
+    {
+      "id": "csc311-079",
+      "number": 79,
+      "topic": "csc311-system-concepts",
+      "prompt": "A formula estimates waiting time from the rate of arriving customers and the service rate. Which model type is this?",
+      "choices": [
+        "Mathematical",
+        "Narrative",
+        "Physical",
+        "Schematic"
+      ],
+      "correct_index": 0,
+      "explanation": "A mathematical model represents relationships with arithmetic or equations. The formula turns assumptions about arrivals and service into an estimate."
+    },
+    {
+      "id": "csc311-080",
+      "number": 80,
+      "topic": "csc311-system-concepts",
+      "prompt": "Which model is the best starting point for exploring how changing product price affects projected profit numerically?",
+      "choices": [
+        "A schematic showing the hierarchy of the marketing office",
+        "A narrative model describing the color of the product",
+        "A physical replica of the shop floor",
+        "A mathematical model connecting price, quantity, and costs"
+      ],
+      "correct_index": 3,
+      "explanation": "The task requires comparing numerical outcomes under different inputs. Equations can capture the relationship and calculate projections at chosen prices."
+    },
+    {
+      "id": "csc311-081",
+      "number": 81,
+      "topic": "csc311-is-components-management",
+      "prompt": "Which activity is an information system’s input in a library checkout?",
+      "choices": [
+        "Using an overdue trend to adjust loan reminders",
+        "Scanning the borrower ID and the book barcode",
+        "Checking whether the borrower has reached a loan limit",
+        "Printing the due date"
+      ],
+      "correct_index": 1,
+      "explanation": "Input captures raw data for the system. The scanned identifiers can then be processed by checkout rules."
+    },
+    {
+      "id": "csc311-082",
+      "number": 82,
+      "topic": "csc311-is-components-management",
+      "prompt": "After a sale, software computes tax and updates available stock. Which system activity is this?",
+      "choices": [
+        "Processing",
+        "Feedback",
+        "Input",
+        "Output"
+      ],
+      "correct_index": 0,
+      "explanation": "The software transforms transaction facts into new values and updates a record. Those actions are processing steps."
+    },
+    {
+      "id": "csc311-083",
+      "number": 83,
+      "topic": "csc311-is-components-management",
+      "prompt": "A mobile banking system displays the remaining account balance after a transfer. Which system activity is the display?",
+      "choices": [
+        "Processing",
+        "Input",
+        "Output",
+        "System boundary"
+      ],
+      "correct_index": 2,
+      "explanation": "The displayed balance is information delivered to the user. Calculation of the balance is the processing that produces it."
+    },
+    {
+      "id": "csc311-084",
+      "number": 84,
+      "topic": "csc311-is-components-management",
+      "prompt": "A store changes its online checkout after reviewing a pattern of abandoned carts. What role does the review serve?",
+      "choices": [
+        "Feedback that informs a change to the system",
+        "A fixed boundary between the store and buyers",
+        "Raw input with no use in any decision",
+        "A new piece of physical hardware"
+      ],
+      "correct_index": 0,
+      "explanation": "The store uses observed outcomes to guide an adjustment. This is the feedback loop described in the system model."
+    },
+    {
+      "id": "csc311-085",
+      "number": 85,
+      "topic": "csc311-is-components-management",
+      "prompt": "Which task shows an information system supporting coordination?",
+      "choices": [
+        "A shared timetable lets multiple departments avoid scheduling the same room at the same time.",
+        "A report is erased before any department can read it.",
+        "One staff member buys a new chair for their office.",
+        "A computer is unplugged while staff write independent timetables."
+      ],
+      "correct_index": 0,
+      "explanation": "Coordination involves aligning different units’ work. A common timetable lets departments make decisions using the same room information."
+    },
+    {
+      "id": "csc311-086",
+      "number": 86,
+      "topic": "csc311-is-components-management",
+      "prompt": "Which person is demonstrating information system literacy?",
+      "choices": [
+        "A student only knows how to connect a monitor cable.",
+        "An employee lists the ports on a router from memory.",
+        "A technician recites the processor and memory specifications of a laptop.",
+        "A supervisor explains how order reports are used by several departments to make decisions."
+      ],
+      "correct_index": 3,
+      "explanation": "IS literacy includes understanding how people and organizations use information. Familiarity with equipment alone illustrates technical or computer literacy."
+    },
+    {
+      "id": "csc311-087",
+      "number": 87,
+      "topic": "csc311-is-components-management",
+      "prompt": "Which example best illustrates computer literacy as described in the lecture?",
+      "choices": [
+        "Knowing how software, devices, databases, and telecommunications function",
+        "Determining who should receive a strategic planning report",
+        "Recognizing a conflict between sales and finance priorities",
+        "Deciding how a department should handle customer complaints"
+      ],
+      "correct_index": 0,
+      "explanation": "Computer literacy emphasizes the technologies and how they work. The other examples concern organizational use, decisions, or relationships."
+    },
+    {
+      "id": "csc311-088",
+      "number": 88,
+      "topic": "csc311-is-components-management",
+      "prompt": "Which three dimensions does the lecture use to analyze an information system broadly?",
+      "choices": [
+        "Organizations, people, and technology",
+        "Profit, revenue, and market share",
+        "Input, output, and time",
+        "Hardware, electricity, and storage"
+      ],
+      "correct_index": 0,
+      "explanation": "The dimensions recognize that technology supports people working in an organizational setting. The system’s operational activities are another way of describing it."
+    },
+    {
+      "id": "csc311-089",
+      "number": 89,
+      "topic": "csc311-is-components-management",
+      "prompt": "A new application works correctly, but staff lack training to use it productively. Which dimension is most directly affected?",
+      "choices": [
+        "Technology",
+        "Data representation",
+        "Organization’s formal hierarchy",
+        "People"
+      ],
+      "correct_index": 3,
+      "explanation": "Skills and training belong to the people dimension. Reliable software can still fail to create value when its intended users do not know how to use it."
+    },
+    {
+      "id": "csc311-090",
+      "number": 90,
+      "topic": "csc311-is-components-management",
+      "prompt": "Which aspect of a system belongs most directly to the organizational dimension?",
+      "choices": [
+        "The amount of free storage on a backup drive",
+        "An operator’s familiarity with keyboard shortcuts",
+        "A reporting structure that determines who approves purchase requests",
+        "The processor in the application server"
+      ],
+      "correct_index": 2,
+      "explanation": "Reporting hierarchies and business processes describe how the organization coordinates work. The hardware and individual skills fall under other dimensions."
+    },
+    {
+      "id": "csc311-091",
+      "number": 91,
+      "topic": "csc311-is-components-management",
+      "prompt": "What is IT infrastructure in the lecture’s terminology?",
+      "choices": [
+        "The technical foundation on which information systems are built",
+        "A document that identifies an organization’s values",
+        "The hierarchy for approving travel requests",
+        "A list of duties for a particular cashier"
+      ],
+      "correct_index": 0,
+      "explanation": "Infrastructure includes hardware, software, data-management technology, and networking. These resources provide the platform for applications and services."
+    },
+    {
+      "id": "csc311-092",
+      "number": 92,
+      "topic": "csc311-is-components-management",
+      "prompt": "Which example belongs to the hardware component of a sales information system?",
+      "choices": [
+        "The record of a customer purchase",
+        "The refund approval rule",
+        "A barcode scanner at the checkout",
+        "The scanning application"
+      ],
+      "correct_index": 2,
+      "explanation": "Hardware is physical technology. The application is software, the record is data, and the rule is a procedure."
+    },
+    {
+      "id": "csc311-093",
+      "number": 93,
+      "topic": "csc311-is-components-management",
+      "prompt": "Which item is software in a student registration system?",
+      "choices": [
+        "The application that checks whether prerequisites are satisfied",
+        "The computer on which it runs",
+        "The registration records stored by it",
+        "The written policy that assigns approval authority"
+      ],
+      "correct_index": 0,
+      "explanation": "Software consists of the programs and applications that execute instructions. The other items are hardware, data, and a procedure."
+    },
+    {
+      "id": "csc311-094",
+      "number": 94,
+      "topic": "csc311-is-components-management",
+      "prompt": "Which item illustrates the data component of a delivery information system?",
+      "choices": [
+        "The server chassis",
+        "The instruction to investigate every missing parcel",
+        "Recorded tracking numbers and delivery timestamps",
+        "The application that displays parcel locations"
+      ],
+      "correct_index": 2,
+      "explanation": "Data consists of the facts the system captures or processes. Tracking identifiers and timestamps are stored observations used by the application."
+    },
+    {
+      "id": "csc311-095",
+      "number": 95,
+      "topic": "csc311-is-components-management",
+      "prompt": "Which example illustrates the procedures component of an information system?",
+      "choices": [
+        "A desktop computer used to submit refunds",
+        "A spreadsheet of last year’s refund amounts",
+        "The application code that displays a form",
+        "A rule that supervisors must approve refunds over a specified amount"
+      ],
+      "correct_index": 3,
+      "explanation": "Procedures specify how people should operate the system or handle work. The approval rule defines a required action and who performs it."
+    },
+    {
+      "id": "csc311-096",
+      "number": 96,
+      "topic": "csc311-is-components-management",
+      "prompt": "Which example shows the people component at work?",
+      "choices": [
+        "An analyst investigates why stock records differ from warehouse counts.",
+        "A database stores item quantities.",
+        "A processor executes an arithmetic instruction.",
+        "A rule requires periodic reconciliation."
+      ],
+      "correct_index": 0,
+      "explanation": "Users, analysts, and managers are people participating in the system. Here judgement and investigation are the analyst’s contribution."
+    },
+    {
+      "id": "csc311-097",
+      "number": 97,
+      "topic": "csc311-is-components-management",
+      "prompt": "A business’s goal is faster delivery, so managers prioritize a system that removes order-processing delays. Which management area is illustrated?",
+      "choices": [
+        "Risk management",
+        "Hardware maintenance",
+        "Strategic alignment",
+        "Governance"
+      ],
+      "correct_index": 2,
+      "explanation": "Alignment means selecting information-system goals that support the organization’s goals. The change ties an IT investment directly to delivery speed."
+    },
+    {
+      "id": "csc311-098",
+      "number": 98,
+      "topic": "csc311-is-components-management",
+      "prompt": "The board decides whether departments can purchase software independently or must request central approval. Which management area covers that choice?",
+      "choices": [
+        "Governance",
+        "Input processing",
+        "Value delivery",
+        "Data representation"
+      ],
+      "correct_index": 0,
+      "explanation": "Governance defines who has authority to make information-technology decisions. The allocation of purchasing authority is an example."
+    },
+    {
+      "id": "csc311-099",
+      "number": 99,
+      "topic": "csc311-is-components-management",
+      "prompt": "A manager asks for evidence that a new scheduling system saves enough money to justify its cost. Which management area is involved?",
+      "choices": [
+        "Governance",
+        "Value delivery",
+        "Network topology",
+        "Data classification"
+      ],
+      "correct_index": 1,
+      "explanation": "Value delivery asks whether the organization gets a return or useful outcome from an IT investment. Comparing savings with cost supplies evidence."
+    },
+    {
+      "id": "csc311-100",
+      "number": 100,
+      "topic": "csc311-is-components-management",
+      "prompt": "A service team plans how to continue operating after a system outage. Which management area is most directly involved?",
+      "choices": [
+        "Strategic alignment",
+        "Organizational reporting",
+        "Input capture",
+        "Risk management"
+      ],
+      "correct_index": 3,
+      "explanation": "Business continuity is part of risk management. Planning for interruption reduces the effect of system failure on essential operations."
+    },
+    {
+      "id": "csc311-101",
+      "number": 101,
+      "topic": "csc311-organizations",
+      "prompt": "Which example fits the technical microeconomic view of an organization?",
+      "choices": [
+        "Employees negotiate new responsibilities after a merger.",
+        "A team resists a change to its established working practices.",
+        "Managers disagree over who should authorize purchases.",
+        "A manufacturer combines labor, capital, and materials to produce goods."
+      ],
+      "correct_index": 3,
+      "explanation": "The technical view describes how a formal structure obtains resources and transforms them into outputs. The other situations illustrate internal expectations and conflicts."
+    },
+    {
+      "id": "csc311-102",
+      "number": 102,
+      "topic": "csc311-organizations",
+      "prompt": "Which question is most directly addressed by the behavioral view of an organization?",
+      "choices": [
+        "How many work hours did it take to finish a production run?",
+        "Who gains or loses authority when invoice approval moves to another team?",
+        "How much storage capacity does the finished product require?",
+        "How many finished units can be made with a shipment of raw materials?"
+      ],
+      "correct_index": 1,
+      "explanation": "The behavioral view examines rights, obligations, responsibilities, and how disagreements are resolved. Changing approval authority changes that internal balance."
+    },
+    {
+      "id": "csc311-103",
+      "number": 103,
+      "topic": "csc311-organizations",
+      "prompt": "How do the technical and behavioral views complement each other?",
+      "choices": [
+        "Both calculate a company’s market share using the same formula.",
+        "One shows how inputs become outputs, and the other shows how people and responsibilities shape the work.",
+        "Both describe only the physical resources a firm owns.",
+        "One applies to organizations with no employees, and the other to every business."
+      ],
+      "correct_index": 1,
+      "explanation": "A firm can be studied as a transformation of resources and as a set of social relationships. A useful system design can require understanding both."
+    },
+    {
+      "id": "csc311-104",
+      "number": 104,
+      "topic": "csc311-organizations",
+      "prompt": "A firm’s approval hierarchy shapes its software, and the software later changes who sees purchase requests first. What does this illustrate?",
+      "choices": [
+        "A one-time conversion of raw facts into a report",
+        "A purely technical definition of productivity",
+        "A two-way relationship between an organization and its information technology",
+        "An information system that cannot affect organizational work"
+      ],
+      "correct_index": 2,
+      "explanation": "Existing structures shape design and implementation. Once deployed, the system can reshape routines, responsibilities, and access to information."
+    },
+    {
+      "id": "csc311-105",
+      "number": 105,
+      "topic": "csc311-organizations",
+      "prompt": "Which design decision most directly takes an organization’s existing routines into account?",
+      "choices": [
+        "Map current approval steps and exceptions before designing the purchase workflow.",
+        "Select a corporate color before meeting users.",
+        "Choose an application solely because another company uses it.",
+        "Purchase the largest available storage drive."
+      ],
+      "correct_index": 0,
+      "explanation": "Routines reveal how the work actually happens. Mapping them helps identify the decisions and exceptions the new system should support."
+    },
+    {
+      "id": "csc311-106",
+      "number": 106,
+      "topic": "csc311-organizations",
+      "prompt": "Two departments disagree over which team should own a shared customer database. Which organizational factor does the disagreement illustrate?",
+      "choices": [
+        "Organizational politics",
+        "Market share",
+        "Technical qualifications",
+        "Outbound logistics"
+      ],
+      "correct_index": 0,
+      "explanation": "Organizational politics concerns groups with different interests or influence. Control of a shared resource can create disagreement about authority."
+    },
+    {
+      "id": "csc311-107",
+      "number": 107,
+      "topic": "csc311-organizations",
+      "prompt": "What practice illustrates a clear division of labor?",
+      "choices": [
+        "Remove descriptions of who is responsible for each task.",
+        "Give all employees simultaneous responsibility for the same approval.",
+        "Assign procurement, accounting, and delivery to specialists with defined duties.",
+        "Ask every employee to do all work without designated roles."
+      ],
+      "correct_index": 2,
+      "explanation": "Division of labor divides organizational work into distinct roles. Specialization lets each group focus on its assigned type of work."
+    },
+    {
+      "id": "csc311-108",
+      "number": 108,
+      "topic": "csc311-organizations",
+      "prompt": "An employee’s authorization has a defined limit and their supervisor reviews larger requests. Which feature does this arrangement illustrate?",
+      "choices": [
+        "A virtual value chain",
+        "A continuous improvement cycle",
+        "A hierarchy of authority with bounded responsibilities",
+        "A flat system with no reporting relationships"
+      ],
+      "correct_index": 2,
+      "explanation": "Hierarchies specify who reports to whom. Defined authorization limits explain which actions each level may perform."
+    },
+    {
+      "id": "csc311-109",
+      "number": 109,
+      "topic": "csc311-organizations",
+      "prompt": "A committee applies the same published criteria to every grant applicant. Which organizational feature does this illustrate?",
+      "choices": [
+        "Hiring based on informal personal connections",
+        "Impartial decision-making governed by explicit rules",
+        "A shift from hierarchy to geographic dispersion",
+        "Customer switching costs"
+      ],
+      "correct_index": 1,
+      "explanation": "Explicit criteria give committees a basis for comparable decisions. Applying them uniformly supports impartiality."
+    },
+    {
+      "id": "csc311-110",
+      "number": 110,
+      "topic": "csc311-organizations",
+      "prompt": "Which hiring policy best matches the organizational principle described in the slides?",
+      "choices": [
+        "Hire only from the organization’s largest customer.",
+        "Choose whoever is located farthest from the office.",
+        "Give preference to personal friends regardless of capability.",
+        "Choose staff based on relevant technical qualifications and professionalism."
+      ],
+      "correct_index": 3,
+      "explanation": "The slides connect modern organizations with specialization and professional qualifications. Relevant capability is the basis described for hiring and promotion."
+    },
+    {
+      "id": "csc311-111",
+      "number": 111,
+      "topic": "csc311-organizations",
+      "prompt": "An organization increases output while keeping materials and work hours constant. Which objective does this demonstrate?",
+      "choices": [
+        "Bargaining power",
+        "Unfreezing",
+        "Efficiency",
+        "Geographic dispersion"
+      ],
+      "correct_index": 2,
+      "explanation": "The organizational principle of efficiency concerns getting greater output from limited inputs. Both stated inputs remain fixed while production grows."
+    },
+    {
+      "id": "csc311-112",
+      "number": 112,
+      "topic": "csc311-organizations",
+      "prompt": "Department heads report to a president, and employees are grouped by functions such as finance and marketing. Which structure is illustrated?",
+      "choices": [
+        "Traditional hierarchical",
+        "Team-centered",
+        "Project-centered",
+        "Virtual"
+      ],
+      "correct_index": 0,
+      "explanation": "The traditional structure described in the slides has department heads reporting to top management. The functions sit within a clear reporting hierarchy."
+    },
+    {
+      "id": "csc311-113",
+      "number": 113,
+      "topic": "csc311-organizations",
+      "prompt": "A firm organizes its main units around delivering a new housing estate, a bridge, and a road contract. Which structure best fits?",
+      "choices": [
+        "Virtual organizational structure",
+        "Project organizational structure",
+        "Traditional functional hierarchy",
+        "Organization with no defined objectives"
+      ],
+      "correct_index": 1,
+      "explanation": "The units are centered on major deliverables. The project structure uses those products or services as the basis for organizing work."
+    },
+    {
+      "id": "csc311-114",
+      "number": 114,
+      "topic": "csc311-organizations",
+      "prompt": "A firm assigns work through permanent cross-functional groups, with each group combining several kinds of expertise. Which structure is emphasized?",
+      "choices": [
+        "Team organizational structure",
+        "Temporary project structure defined by one major deliverable",
+        "Traditional structure grouped only by separate functions",
+        "Structure defined by geographic dispersion"
+      ],
+      "correct_index": 0,
+      "explanation": "The work groups are the organizing units. Their permanence and mixed expertise distinguish this scenario from units formed around individual deliverables."
+    },
+    {
+      "id": "csc311-115",
+      "number": 115,
+      "topic": "csc311-organizations",
+      "prompt": "One company’s work units operate in several countries and coordinate across time zones. Which organizational structure is illustrated most directly?",
+      "choices": [
+        "Structure requiring all staff to work in one office",
+        "Traditional structure defined only by executive reporting",
+        "Project structure defined only by products",
+        "Virtual organizational structure"
+      ],
+      "correct_index": 3,
+      "explanation": "The lecture uses geographically dispersed staff or units as the defining example of a virtual structure."
+    },
+    {
+      "id": "csc311-116",
+      "number": 116,
+      "topic": "csc311-organizations",
+      "prompt": "Two companies buy the same system, but only one has a shared expectation that staff document each decision. Which factor explains that difference?",
+      "choices": [
+        "Market size",
+        "Organizational culture",
+        "Supplier bargaining power",
+        "Type of computer storage"
+      ],
+      "correct_index": 1,
+      "explanation": "Culture consists of assumptions and understandings shared by a group. A shared norm about recording decisions can affect how employees use the same technology."
+    },
+    {
+      "id": "csc311-117",
+      "number": 117,
+      "topic": "csc311-organizations",
+      "prompt": "Which statement correctly distinguishes formal structure from culture?",
+      "choices": [
+        "Structure determines file formats, while culture determines the computer’s physical configuration.",
+        "Structure and culture describe the same set of written policies.",
+        "Structure measures customer prices, while culture measures input quantity.",
+        "Structure specifies reporting relationships, while culture includes shared assumptions about how people work."
+      ],
+      "correct_index": 3,
+      "explanation": "Structure describes arrangement and authority. Culture helps explain shared expectations that may exist even when they are unwritten."
+    },
+    {
+      "id": "csc311-118",
+      "number": 118,
+      "topic": "csc311-organizations",
+      "prompt": "When a new university system affects lecturers, students, and administrators, what should designers identify during planning?",
+      "choices": [
+        "Only the slide order in the project proposal",
+        "Only the first person who suggested buying software",
+        "Only how much memory the designers’ computers contain",
+        "Which groups are affected and what they need from the system"
+      ],
+      "correct_index": 3,
+      "explanation": "The slides identify affected interest groups and user attitudes as design factors. Different groups may have different responsibilities, tasks, and concerns."
+    },
+    {
+      "id": "csc311-119",
+      "number": 119,
+      "topic": "csc311-organizations",
+      "prompt": "The same purchasing workflow suits a small company but fails at a highly regulated institution. Which factor best explains why an unchanged design can fail?",
+      "choices": [
+        "Both firms have exactly the same system requirements.",
+        "Purchasing is always independent of external regulations.",
+        "The organizations operate in different environments and under different rules.",
+        "The number of screens determines every organizational outcome."
+      ],
+      "correct_index": 2,
+      "explanation": "The surrounding environment influences organizational routines and requirements. A regulated institution may need checks the small company does not."
+    },
+    {
+      "id": "csc311-120",
+      "number": 120,
+      "topic": "csc311-organizations",
+      "prompt": "Why should designers look at which decisions and tasks a new system will support?",
+      "choices": [
+        "The system’s font determines which work it can perform.",
+        "Every system serves the same decisions once deployed.",
+        "The organization’s users become irrelevant after the purchase.",
+        "The required functions depend on what users must do with the information."
+      ],
+      "correct_index": 3,
+      "explanation": "A design adds value when it fits actual decisions and processes. Knowing the work helps determine which information to collect, produce, and distribute."
+    },
+    {
+      "id": "csc311-121",
+      "number": 121,
+      "topic": "csc311-organization-change",
+      "prompt": "A company ends an old routine and prepares employees to adopt a replacement. Which change stage is illustrated?",
+      "choices": [
+        "Unfreezing",
+        "Moving",
+        "Refreezing",
+        "Outsourcing"
+      ],
+      "correct_index": 0,
+      "explanation": "Unfreezing makes the organization receptive to change. It loosens the old habits before staff begin practising the new approach."
+    },
+    {
+      "id": "csc311-122",
+      "number": 122,
+      "topic": "csc311-organization-change",
+      "prompt": "Employees are learning and beginning to use a new workflow. Which change stage is this?",
+      "choices": [
+        "Unfreezing",
+        "Refreezing",
+        "Moving",
+        "Downsizing"
+      ],
+      "correct_index": 2,
+      "explanation": "Moving is the transition into new practices. The employees are learning and beginning to perform the new steps."
+    },
+    {
+      "id": "csc311-123",
+      "number": 123,
+      "topic": "csc311-organization-change",
+      "prompt": "A manager adds a new workflow to training, checklists, and performance reviews after successful adoption. Which stage is illustrated?",
+      "choices": [
+        "Moving",
+        "Technology diffusion",
+        "Unfreezing",
+        "Refreezing"
+      ],
+      "correct_index": 3,
+      "explanation": "Refreezing reinforces the change so it becomes a normal part of the job. Formal reminders and training help sustain it."
+    },
+    {
+      "id": "csc311-124",
+      "number": 124,
+      "topic": "csc311-organization-change",
+      "prompt": "Which sequence orders the lecture’s three change stages correctly?",
+      "choices": [
+        "Moving, refreezing, unfreezing",
+        "Unfreezing, moving, refreezing",
+        "Unfreezing, refreezing, moving",
+        "Refreezing, unfreezing, moving"
+      ],
+      "correct_index": 1,
+      "explanation": "Prepare people to leave old habits first, introduce and learn the new way second, and then reinforce it."
+    },
+    {
+      "id": "csc311-125",
+      "number": 125,
+      "topic": "csc311-organization-change",
+      "prompt": "An organization revises its delivery practices each year using lessons from earlier mistakes. What is this an example of?",
+      "choices": [
+        "An entry barrier",
+        "A static formal hierarchy",
+        "Technology infusion by itself",
+        "Organizational learning"
+      ],
+      "correct_index": 3,
+      "explanation": "Organizational learning occurs as an organization adapts to conditions and alters its practices over time. Applying lessons from earlier outcomes demonstrates that adaptation."
+    },
+    {
+      "id": "csc311-126",
+      "number": 126,
+      "topic": "csc311-organization-change",
+      "prompt": "A firm replaces an entire approval chain with a new workflow and redistributes decision authority. Which approach best fits?",
+      "choices": [
+        "Business process reengineering",
+        "Technology diffusion",
+        "Total cost of ownership analysis",
+        "Continuous improvement through small adjustments"
+      ],
+      "correct_index": 0,
+      "explanation": "Reengineering redesigns the process radically to seek a breakthrough. Replacing an entire chain and reorganizing authority go beyond a local adjustment."
+    },
+    {
+      "id": "csc311-127",
+      "number": 127,
+      "topic": "csc311-organization-change",
+      "prompt": "Staff look for small improvements each month in an otherwise established dispatch process. Which approach is illustrated?",
+      "choices": [
+        "Outsourcing",
+        "Downsizing",
+        "Continuous improvement",
+        "Radical process reengineering"
+      ],
+      "correct_index": 2,
+      "explanation": "Continuous improvement keeps seeking better ways to add value over time. Here the method is repeated refinement of an existing process."
+    },
+    {
+      "id": "csc311-128",
+      "number": 128,
+      "topic": "csc311-organization-change",
+      "prompt": "During radical redesign, what should a team do with a rule inherited from the old process?",
+      "choices": [
+        "Replace it solely on the basis of its age.",
+        "Measure only how many characters the rule contains.",
+        "Assume every old rule must remain because it came first.",
+        "Examine what purpose it serves and challenge it if it blocks better results."
+      ],
+      "correct_index": 3,
+      "explanation": "Reengineering questions existing constraints and assumptions. Understanding a rule’s purpose helps the team decide whether it belongs in the redesigned workflow."
+    },
+    {
+      "id": "csc311-129",
+      "number": 129,
+      "topic": "csc311-organization-change",
+      "prompt": "Which observation would be most relevant to the technology acceptance model?",
+      "choices": [
+        "The number of bits in a machine instruction",
+        "Factors that influence whether employees adopt and use a new portal",
+        "The amount of material used to produce a finished item",
+        "How many suppliers compete in the industry"
+      ],
+      "correct_index": 1,
+      "explanation": "TAM is used to explain technology acceptance and usage. It focuses attention on what makes intended users more or less likely to adopt a system."
+    },
+    {
+      "id": "csc311-130",
+      "number": 130,
+      "topic": "csc311-organization-change",
+      "prompt": "A company wants to know how widely its new scheduling software has spread across offices. What should it measure?",
+      "choices": [
+        "Cost leadership",
+        "Information mapping",
+        "Technology infusion",
+        "Technology diffusion"
+      ],
+      "correct_index": 3,
+      "explanation": "Diffusion concerns how widespread technology use is. Counting how many offices adopt the tool addresses its breadth of use."
+    },
+    {
+      "id": "csc311-131",
+      "number": 131,
+      "topic": "csc311-organization-change",
+      "prompt": "A scheduling system is used in only one department, but nearly every task in that department depends on it. What does this indicate?",
+      "choices": [
+        "A closed system with no organizational effects",
+        "Complete lack of user adoption",
+        "High technology infusion within that department",
+        "Widespread company-wide diffusion"
+      ],
+      "correct_index": 2,
+      "explanation": "Infusion concerns how deeply a technology permeates a department. Use throughout one department can be deep even when adoption elsewhere is limited."
+    },
+    {
+      "id": "csc311-132",
+      "number": 132,
+      "topic": "csc311-organization-change",
+      "prompt": "Which initiative is an example of total quality management?",
+      "choices": [
+        "Remove several staff positions solely to reduce payroll.",
+        "Outsource only the company’s payroll data-entry process.",
+        "Assign quality responsibility to one person and exclude all other teams.",
+        "Use shared quality methods across sales, production, and service."
+      ],
+      "correct_index": 3,
+      "explanation": "TQM extends commitment to quality throughout the organization. Involvement across several functions fits its organization-wide scope."
+    },
+    {
+      "id": "csc311-133",
+      "number": 133,
+      "topic": "csc311-organization-change",
+      "prompt": "A firm contracts with a specialist to operate its help desk so internal teams can focus on designing products. What is this action?",
+      "choices": [
+        "Outsourcing",
+        "Refreezing",
+        "Supplier substitution in Porter’s model",
+        "Downsizing by definition"
+      ],
+      "correct_index": 0,
+      "explanation": "Outsourcing involves contracting for outside professional services. In this case the contractor provides support and the firm concentrates resources on core work."
+    },
+    {
+      "id": "csc311-134",
+      "number": 134,
+      "topic": "csc311-organization-change",
+      "prompt": "A company eliminates several staff positions to reduce payroll. Which action does this directly describe?",
+      "choices": [
+        "Technology infusion",
+        "Downsizing",
+        "Business process modelling",
+        "Outsourcing"
+      ],
+      "correct_index": 1,
+      "explanation": "Downsizing reduces the number of employees. Outsourcing would require bringing an external provider into the arrangement."
+    },
+    {
+      "id": "csc311-135",
+      "number": 135,
+      "topic": "csc311-organization-change",
+      "prompt": "A process redesign aims to improve delivery and customer experience. Which pair of outcomes most directly tests those goals?",
+      "choices": [
+        "Number of formatting styles and the office’s floor area",
+        "Number of available suppliers and count of internal job titles",
+        "Size of source files and number of presentation slides",
+        "Average delivery time and customer satisfaction"
+      ],
+      "correct_index": 3,
+      "explanation": "The slides identify shorter delivery time and better customer satisfaction as possible redesign objectives. Measure outcomes connected to the original goals."
+    },
+    {
+      "id": "csc311-136",
+      "number": 136,
+      "topic": "csc311-decision-support",
+      "prompt": "An analyst adjusts possible sales and material costs in a spreadsheet to compare projected profits. Which type of system is being used?",
+      "choices": [
+        "Decision support system",
+        "A collaboration platform used only for video calls",
+        "Office automation system used only for scheduling",
+        "Expert system applying encoded if–then rules"
+      ],
+      "correct_index": 0,
+      "explanation": "A decision support system helps evaluate options. Changing assumptions and comparing results is the what-if analysis highlighted in the slides."
+    },
+    {
+      "id": "csc311-137",
+      "number": 137,
+      "topic": "csc311-decision-support",
+      "prompt": "What distinguishes a what-if analysis from a report of last month’s transactions?",
+      "choices": [
+        "It changes assumptions to explore possible outcomes.",
+        "It lists only observed events in chronological order.",
+        "It chooses which department has approval authority.",
+        "It marks a fixed set of facts as archived."
+      ],
+      "correct_index": 0,
+      "explanation": "What-if analysis uses alternatives as inputs to a model. A historical report records what previously happened."
+    },
+    {
+      "id": "csc311-138",
+      "number": 138,
+      "topic": "csc311-decision-support",
+      "prompt": "Which task best illustrates office automation?",
+      "choices": [
+        "Estimate an investment’s future return under three scenarios.",
+        "Infer a likely fault by applying an encoded expert’s rules.",
+        "Schedule meetings and prepare standard documents.",
+        "Track competing organizations’ relative market share."
+      ],
+      "correct_index": 2,
+      "explanation": "The slides list scheduling, communication, and document preparation as office automation tasks. These support routine office work."
+    },
+    {
+      "id": "csc311-139",
+      "number": 139,
+      "topic": "csc311-decision-support",
+      "prompt": "A maintenance program uses rules such as “If overheating and low airflow are observed, inspect the fan.” What kind of system is it designed to act as?",
+      "choices": [
+        "Inventory counting system only",
+        "Expert system",
+        "File backup service",
+        "Office calendar"
+      ],
+      "correct_index": 1,
+      "explanation": "An expert system manipulates encoded knowledge. The if–then rule captures a relationship an expert would use to draw or act on a conclusion."
+    },
+    {
+      "id": "csc311-140",
+      "number": 140,
+      "topic": "csc311-decision-support",
+      "prompt": "What is the role of inference in an expert system?",
+      "choices": [
+        "Copy every stored file to another drive.",
+        "Apply rules to facts to derive a conclusion.",
+        "Schedule a room for the team.",
+        "Record all transactions without interpreting them."
+      ],
+      "correct_index": 1,
+      "explanation": "Inference draws a conclusion from input facts and a set of rules. It supplies the reasoning step that a rule-based expert system needs."
+    },
+    {
+      "id": "csc311-141",
+      "number": 141,
+      "topic": "csc311-decision-support",
+      "prompt": "Colleagues in different cities work on a shared plan through videoconferencing and groupware. Which system category fits their use?",
+      "choices": [
+        "Equipment maintenance model only",
+        "Mainframe transaction processing only",
+        "Collaboration technology",
+        "Functional accounting system"
+      ],
+      "correct_index": 2,
+      "explanation": "Collaboration technology helps people work together despite distance. The simultaneous meeting and shared workspace are examples from this category."
+    },
+    {
+      "id": "csc311-142",
+      "number": 142,
+      "topic": "csc311-decision-support",
+      "prompt": "A system is designed specifically to administer employee benefits. What category best describes its organizational scope?",
+      "choices": [
+        "An industry structure model",
+        "A functional area information system",
+        "A universal office automation system",
+        "A system for all external suppliers"
+      ],
+      "correct_index": 1,
+      "explanation": "Functional area systems serve particular business units or tasks. Employee benefits are an example tied to human resources."
+    },
+    {
+      "id": "csc311-143",
+      "number": 143,
+      "topic": "csc311-decision-support",
+      "prompt": "Which pairing correctly matches an organization’s decision levels?",
+      "choices": [
+        "Executive and operational: always the same time horizon and decision structure.",
+        "Executive: day-to-day and structured. Operational: long-term and unstructured.",
+        "Executive: long-term and unstructured. Operational: day-to-day and structured.",
+        "Executive: only routine decisions. Operational: only decisions measured in months."
+      ],
+      "correct_index": 2,
+      "explanation": "The lecture associates broad, less-defined long-term decisions with executives and recurring day-to-day decisions with operational staff."
+    },
+    {
+      "id": "csc311-144",
+      "number": 144,
+      "topic": "csc311-decision-support",
+      "prompt": "A board debates whether to enter a new market over the next five years. Which level is responsible in the lecture’s framework?",
+      "choices": [
+        "Routine data entry",
+        "Office automation",
+        "Operational",
+        "Executive"
+      ],
+      "correct_index": 3,
+      "explanation": "This is long-term and has no fixed decision formula. Those features match the executive level."
+    },
+    {
+      "id": "csc311-145",
+      "number": 145,
+      "topic": "csc311-decision-support",
+      "prompt": "A unit manager uses reports and judgement to plan staffing for the next three months. What kind of decision is it in the lecture’s framework?",
+      "choices": [
+        "An executive decision about a five-year strategy",
+        "A structured day-to-day operational decision",
+        "An automatically classified document record",
+        "A semistructured managerial decision"
+      ],
+      "correct_index": 3,
+      "explanation": "The data and staffing constraints supply structure, but judgement is still needed. Weeks or months are the typical managerial horizon in the slides."
+    },
+    {
+      "id": "csc311-146",
+      "number": 146,
+      "topic": "csc311-decision-support",
+      "prompt": "A cashier applies an existing reorder rule every morning. Which level does this task illustrate?",
+      "choices": [
+        "Operational",
+        "Long-range strategic planning",
+        "Executive",
+        "Industry-level bargaining"
+      ],
+      "correct_index": 0,
+      "explanation": "The action is frequent, near-term, and governed by a defined rule. These are characteristics of structured operational decisions."
+    },
+    {
+      "id": "csc311-147",
+      "number": 147,
+      "topic": "csc311-decision-support",
+      "prompt": "An information system helps a business redesign the way it reaches customers and responds to competitors. Which classification is most applicable?",
+      "choices": [
+        "An input device",
+        "A physical scale model",
+        "Strategic information system",
+        "An archive used solely to retain receipts"
+      ],
+      "correct_index": 2,
+      "explanation": "A strategic information system supports or reshapes how a firm does business or competes. Changing customer reach and market response directly serves that purpose."
+    },
+    {
+      "id": "csc311-148",
+      "number": 148,
+      "topic": "csc311-decision-support",
+      "prompt": "How can a routine financial information system become strategic?",
+      "choices": [
+        "It is installed on a different keyboard layout.",
+        "Its information is used in a way that helps the firm achieve a strategic objective.",
+        "It is moved to a different folder without changing its role.",
+        "Its data is stored in an older format."
+      ],
+      "correct_index": 1,
+      "explanation": "The lecture notes that financial, operational, and strategic categories can overlap. A system can become strategic through the role it plays in the business."
+    },
+    {
+      "id": "csc311-149",
+      "number": 149,
+      "topic": "csc311-decision-support",
+      "prompt": "Which application illustrates the strategic use of an enterprise resource planning system?",
+      "choices": [
+        "Assign a single fixed price without consulting other functions.",
+        "Link purchasing, production, and finance so the firm can coordinate shared resources.",
+        "Set an individual reminder that a meeting starts at noon.",
+        "Make a standalone memo with no connection to business processes."
+      ],
+      "correct_index": 1,
+      "explanation": "ERP links business processes and data. Integration supports decisions about how resources are allocated across the enterprise."
+    },
+    {
+      "id": "csc311-150",
+      "number": 150,
+      "topic": "csc311-decision-support",
+      "prompt": "Which feature helps a strategic information system react quickly when demand changes?",
+      "choices": [
+        "An instruction to remove all measurements",
+        "Real-time indicators that reveal developing performance changes",
+        "Separate records that cannot be compared",
+        "An annual archive that is never opened"
+      ],
+      "correct_index": 1,
+      "explanation": "The lecture includes real-time information among strategic system features. Current indicators give the firm a chance to act while a change is unfolding."
+    },
+    {
+      "id": "csc311-151",
+      "number": 151,
+      "topic": "csc311-competitive-forces",
+      "prompt": "A firm asks whether new companies could enter its market easily. Which force is it examining?",
+      "choices": [
+        "Bargaining power of suppliers",
+        "Rivalry among existing competitors",
+        "Threat of substitutes",
+        "Threat of new entrants"
+      ],
+      "correct_index": 3,
+      "explanation": "New entrants bring additional competitors into an industry. Entry barriers influence how easily those businesses can join."
+    },
+    {
+      "id": "csc311-152",
+      "number": 152,
+      "topic": "csc311-competitive-forces",
+      "prompt": "Two established delivery firms regularly respond to each other’s price cuts. Which force is most visible?",
+      "choices": [
+        "Supplier bargaining power",
+        "Threat of potential entrants",
+        "Availability of substitutes from another industry",
+        "Rivalry within the industry"
+      ],
+      "correct_index": 3,
+      "explanation": "The firms are existing competitors in the same business. Their ongoing pricing responses show rivalry rather than the possibility of a new firm entering."
+    },
+    {
+      "id": "csc311-153",
+      "number": 153,
+      "topic": "csc311-competitive-forces",
+      "prompt": "Only one supplier sells a key ingredient and it raises the price during contract negotiations. Which force is illustrated?",
+      "choices": [
+        "Threat of new entrants",
+        "Buyer bargaining power",
+        "Supplier bargaining power",
+        "Rivalry among the firm’s own customers"
+      ],
+      "correct_index": 2,
+      "explanation": "The supplier’s control of a scarce input makes it harder for buyers of that ingredient to negotiate. A credible alternative source could reduce that leverage."
+    },
+    {
+      "id": "csc311-154",
+      "number": 154,
+      "topic": "csc311-competitive-forces",
+      "prompt": "One large retailer accounts for most of a manufacturer’s sales and demands lower prices. Which force is illustrated?",
+      "choices": [
+        "Buyer bargaining power",
+        "Supplier bargaining power",
+        "Threat of entry",
+        "Internal organizational politics"
+      ],
+      "correct_index": 0,
+      "explanation": "A major buyer can exert influence when the supplier depends on its orders. The retailer is negotiating as the manufacturer’s customer."
+    },
+    {
+      "id": "csc311-155",
+      "number": 155,
+      "topic": "csc311-competitive-forces",
+      "prompt": "A video meeting service reduces demand for business travel. Which force does this illustrate for travel providers?",
+      "choices": [
+        "Employment specialization",
+        "Supplier power within a travel company",
+        "Threat of substitutes",
+        "Rivalry between two travel operators"
+      ],
+      "correct_index": 2,
+      "explanation": "A substitute meets a similar customer need through a different product or service. Remote meetings can replace the need for some trips."
+    },
+    {
+      "id": "csc311-156",
+      "number": 156,
+      "topic": "csc311-competitive-forces",
+      "prompt": "A new reservations platform connects most travel agents and airlines, making it difficult for an unfamiliar platform to attract both groups. What is the main strategic effect in this scenario?",
+      "choices": [
+        "It makes the existing platform an unrelated substitute.",
+        "It raises a barrier to entry.",
+        "It eliminates its ability to differentiate.",
+        "It automatically removes all customer negotiating power."
+      ],
+      "correct_index": 1,
+      "explanation": "An entrant must build enough participation on both sides to compete. The installed system and its connections make entry harder."
+    },
+    {
+      "id": "csc311-157",
+      "number": 157,
+      "topic": "csc311-competitive-forces",
+      "prompt": "A courier adds live package tracking and wins buyers who value predictable delivery. Which strategy does this most directly illustrate?",
+      "choices": [
+        "Product or service differentiation",
+        "Downsizing",
+        "Supplier consolidation",
+        "Cost focus"
+      ],
+      "correct_index": 0,
+      "explanation": "Tracking adds a feature customers value. The example changes competition by giving customers a reason to choose the service beyond price."
+    },
+    {
+      "id": "csc311-158",
+      "number": 158,
+      "topic": "csc311-competitive-forces",
+      "prompt": "A retailer serves the whole market and lowers per-unit costs through scale and efficient operations. Which competitive strategy is it pursuing?",
+      "choices": [
+        "Cost focus",
+        "Focused differentiation",
+        "Cost leadership",
+        "Process outsourcing by definition"
+      ],
+      "correct_index": 2,
+      "explanation": "Cost leadership seeks a relatively low-cost position across the market. The scenario’s broad scope distinguishes it from cost focus."
+    },
+    {
+      "id": "csc311-159",
+      "number": 159,
+      "topic": "csc311-competitive-forces",
+      "prompt": "A software company offers specialized reporting that only small laboratories need and competes on those features. Which strategy fits?",
+      "choices": [
+        "Focused differentiation",
+        "Supplier bargaining",
+        "Broad cost leadership",
+        "Cost focus"
+      ],
+      "correct_index": 0,
+      "explanation": "The market is narrow and the advantage comes from distinctive features. Those two facts identify focused differentiation."
+    },
+    {
+      "id": "csc311-160",
+      "number": 160,
+      "topic": "csc311-competitive-forces",
+      "prompt": "A delivery company offers lower-cost service only to small retailers in one city. Which strategy fits?",
+      "choices": [
+        "Broad cost leadership",
+        "Cost focus",
+        "Focused differentiation",
+        "Broad product differentiation"
+      ],
+      "correct_index": 1,
+      "explanation": "Cost focus combines low cost with a narrow target market. The company competes on cost within the specified segment."
+    },
+    {
+      "id": "csc311-161",
+      "number": 161,
+      "topic": "csc311-competitive-forces",
+      "prompt": "Which pair best describes the two decisions behind the four competitive strategies in the lecture?",
+      "choices": [
+        "Choose centralized or local IT, and use a physical or mathematical model.",
+        "Improve data accuracy or completeness, and choose a short or long report.",
+        "Compete by cost or distinctiveness, and serve a broad or narrow market.",
+        "Choose suppliers or customers, and store data in print or video."
+      ],
+      "correct_index": 2,
+      "explanation": "A firm can pursue lower cost or distinctive value, either across a broad market or within a niche. Combining the two dimensions gives the four options."
+    },
+    {
+      "id": "csc311-162",
+      "number": 162,
+      "topic": "csc311-competitive-forces",
+      "prompt": "Why can customer training and contracts discourage a buyer from changing reservation systems?",
+      "choices": [
+        "They automatically lower suppliers’ prices for raw materials.",
+        "They remove the need to compare rival services.",
+        "They convert the reservation system into a physical asset with no users.",
+        "Retraining and contract changes create switching costs."
+      ],
+      "correct_index": 3,
+      "explanation": "Switching costs are burdens the buyer faces when changing providers. Training and contract commitments can make a switch less attractive even when alternatives exist."
+    },
+    {
+      "id": "csc311-163",
+      "number": 163,
+      "topic": "csc311-competitive-forces",
+      "prompt": "A firm maintains a current database of qualified alternative suppliers. Which strategic effect is it pursuing?",
+      "choices": [
+        "Remove the need to support customers after a sale.",
+        "Weaken a supplier’s leverage by making alternatives easier to use.",
+        "Increase its dependence on a single supplier.",
+        "Replace its own product with an unrelated substitute."
+      ],
+      "correct_index": 1,
+      "explanation": "Knowing which suppliers could provide the same input gives the company credible options. That can improve its position in negotiations."
+    },
+    {
+      "id": "csc311-164",
+      "number": 164,
+      "topic": "csc311-competitive-forces",
+      "prompt": "A firm learns which customers are switching to a different way of fulfilling the same need. How can IS help it respond to substitutes?",
+      "choices": [
+        "Limit the analysis to the firm’s organizational chart.",
+        "Ignore demand changes and track only payroll costs.",
+        "Delete all records of customer use.",
+        "Identify an underserved segment and help deliver better value to it."
+      ],
+      "correct_index": 3,
+      "explanation": "The slides suggest identifying and tracking a niche that the firm can serve well. A system can reveal how its offering compares with the alternative customers might choose."
+    },
+    {
+      "id": "csc311-165",
+      "number": 165,
+      "topic": "csc311-competitive-forces",
+      "prompt": "Which question is better answered by Porter’s Five Forces than by a value chain analysis?",
+      "choices": [
+        "Which stage provides repair service after the sale?",
+        "Where does the firm store goods before delivery?",
+        "Which internal step converts raw materials into finished goods?",
+        "How much negotiating power do customers have in this industry?"
+      ],
+      "correct_index": 3,
+      "explanation": "Five Forces examines competitive pressures in the market. Value chain analysis looks at activities and their links within and across firms."
+    },
+    {
+      "id": "csc311-166",
+      "number": 166,
+      "topic": "csc311-competitive-forces",
+      "prompt": "A firm’s information system helps its employees use newly discovered knowledge to design a better service. Which strategic tactic is most directly illustrated?",
+      "choices": [
+        "Merger or acquisition",
+        "Downsizing",
+        "Strategic alliance",
+        "Internal innovation"
+      ],
+      "correct_index": 3,
+      "explanation": "Internal innovation generates and applies knowledge within the firm. The example contains no purchase of another company or partnership with one."
+    },
+    {
+      "id": "csc311-167",
+      "number": 167,
+      "topic": "csc311-competitive-forces",
+      "prompt": "A firm expands its own production facilities and lowers average cost by increasing volume. Which strategic tactic is illustrated?",
+      "choices": [
+        "Internal growth",
+        "Customer switching costs",
+        "Acquiring another company",
+        "An interorganizational alliance"
+      ],
+      "correct_index": 0,
+      "explanation": "The firm grows its own capacity. The reduction in average cost as volume increases illustrates an economy of scale."
+    },
+    {
+      "id": "csc311-168",
+      "number": 168,
+      "topic": "csc311-competitive-forces",
+      "prompt": "One company purchases another company to gain its distribution capabilities. Which tactic does this illustrate?",
+      "choices": [
+        "Continuous improvement alone",
+        "Internal growth only",
+        "Technology infusion",
+        "Merger or acquisition"
+      ],
+      "correct_index": 3,
+      "explanation": "Buying another company is an external growth move. It can give the buyer access to capabilities the acquired firm already has."
+    },
+    {
+      "id": "csc311-169",
+      "number": 169,
+      "topic": "csc311-competitive-forces",
+      "prompt": "Two independent firms share ordering data through a jointly used system and retain separate ownership. Which tactic is most evident?",
+      "choices": [
+        "Internal expansion confined to one firm",
+        "A strategic alliance supported by an interorganizational system",
+        "A merger creating one legal entity",
+        "A shift to nonadaptive system behavior"
+      ],
+      "correct_index": 1,
+      "explanation": "The firms cooperate and share information without combining ownership. The shared system supports their alliance."
+    },
+    {
+      "id": "csc311-170",
+      "number": 170,
+      "topic": "csc311-competitive-forces",
+      "prompt": "Why can sharing information systems in a strategic alliance save time and money?",
+      "choices": [
+        "Both partners can use shared data and complementary capabilities instead of duplicating every activity.",
+        "Shared systems always eliminate the need for people.",
+        "Cooperation prevents all future technical or organizational problems.",
+        "Every change made by one partner automatically eliminates competition permanently."
+      ],
+      "correct_index": 0,
+      "explanation": "An alliance can let firms reuse information and combine strengths. That can reduce duplication, even though effective coordination still takes work."
+    },
+    {
+      "id": "csc311-171",
+      "number": 171,
+      "topic": "csc311-value-chain",
+      "prompt": "What is the main purpose of value chain analysis in the lecture?",
+      "choices": [
+        "Find activities and linkages where information systems can add value or improve competitiveness.",
+        "Count how many competitors may enter the industry next year.",
+        "Calculate the number of computers in each department.",
+        "Measure only a firm’s total market share."
+      ],
+      "correct_index": 0,
+      "explanation": "The model examines work that contributes to a product or service. It helps identify the stages and connections where IS could make the greatest difference."
+    },
+    {
+      "id": "csc311-172",
+      "number": 172,
+      "topic": "csc311-value-chain",
+      "prompt": "A bakery receives flour, checks quantities, and stores it before use. Which primary activity is this?",
+      "choices": [
+        "Operations",
+        "Service",
+        "Inbound logistics",
+        "Outbound logistics"
+      ],
+      "correct_index": 2,
+      "explanation": "Inbound logistics covers receiving and handling inputs. Turning the flour into bread happens later in operations."
+    },
+    {
+      "id": "csc311-173",
+      "number": 173,
+      "topic": "csc311-value-chain",
+      "prompt": "A bakery mixes ingredients and bakes bread for sale. Which primary activity is this?",
+      "choices": [
+        "Marketing and sales",
+        "Inbound logistics",
+        "Operations",
+        "Service"
+      ],
+      "correct_index": 2,
+      "explanation": "Operations transforms inputs into a finished product. The mixing and baking are what turn supplied materials into saleable goods."
+    },
+    {
+      "id": "csc311-174",
+      "number": 174,
+      "topic": "csc311-value-chain",
+      "prompt": "A firm stores finished speakers and routes them to retailers. Which primary activity is most directly involved?",
+      "choices": [
+        "Inbound logistics",
+        "Outbound logistics",
+        "Operations",
+        "Service"
+      ],
+      "correct_index": 1,
+      "explanation": "Outbound logistics concerns storage and delivery of completed products. Inbound logistics handles material coming in before production."
+    },
+    {
+      "id": "csc311-175",
+      "number": 175,
+      "topic": "csc311-value-chain",
+      "prompt": "A company runs a product demonstration to attract buyers and gather sales leads. Which primary activity is it performing?",
+      "choices": [
+        "Operations",
+        "After-sale service",
+        "Marketing and sales",
+        "Inbound logistics"
+      ],
+      "correct_index": 2,
+      "explanation": "Marketing and sales helps create or identify customer demand and convert it into purchases. The demonstration is aimed at prospective buyers."
+    },
+    {
+      "id": "csc311-176",
+      "number": 176,
+      "topic": "csc311-value-chain",
+      "prompt": "A technician repairs a customer’s appliance under warranty after the purchase. Which primary value-chain activity is this?",
+      "choices": [
+        "Marketing and sales",
+        "Operations",
+        "Service",
+        "Inbound logistics"
+      ],
+      "correct_index": 2,
+      "explanation": "Repairs and maintenance after sale support the product in use. The lecture groups these activities under service."
+    },
+    {
+      "id": "csc311-177",
+      "number": 177,
+      "topic": "csc311-value-chain",
+      "prompt": "Which sequence gives the primary activities in the order shown in the lecture’s value-chain diagram?",
+      "choices": [
+        "Sales, outbound logistics, inbound logistics, service, operations",
+        "Operations, inbound logistics, service, sales, outbound logistics",
+        "Service, operations, sales, inbound logistics, outbound logistics",
+        "Inbound logistics, operations, outbound logistics, marketing and sales, service"
+      ],
+      "correct_index": 3,
+      "explanation": "The diagram begins with obtaining inputs and transforming them. It then shows handling finished products, reaching customers, and supporting products after sale."
+    },
+    {
+      "id": "csc311-178",
+      "number": 178,
+      "topic": "csc311-value-chain",
+      "prompt": "What does it mean for an activity to add value in the value chain?",
+      "choices": [
+        "It always occurs after an acquisition.",
+        "It must be performed by a supplier outside the company.",
+        "It increases the payroll cost of a department regardless of outcomes.",
+        "It contributes to creating, delivering, selling, or supporting the product or service."
+      ],
+      "correct_index": 3,
+      "explanation": "Primary and support activities can contribute to what the customer receives or to how effectively the firm provides it. Adding cost by itself does not show that value was created."
+    },
+    {
+      "id": "csc311-179",
+      "number": 179,
+      "topic": "csc311-value-chain",
+      "prompt": "A warehouse sends current stock data to production planning so fewer orders are delayed. What is the primary target of this improvement?",
+      "choices": [
+        "The formal job title of the planning manager",
+        "The number of independent industry competitors",
+        "A linkage between activities in the value chain",
+        "The distinction between raw data and a character encoding"
+      ],
+      "correct_index": 2,
+      "explanation": "The improvement comes from better information passing between stages. It may create value even if neither stage is redesigned in isolation."
+    },
+    {
+      "id": "csc311-180",
+      "number": 180,
+      "topic": "csc311-value-chain",
+      "prompt": "What does the term value system mean in the lecture?",
+      "choices": [
+        "The set of spreadsheet formulas used to compute a single price",
+        "A list of the organization’s standard operating procedures",
+        "The larger chain of activities linking a firm to suppliers and buyers",
+        "The five primary activities viewed only inside one department"
+      ],
+      "correct_index": 2,
+      "explanation": "The firm’s own value chain is part of a larger system. Upstream and downstream organizations contribute their own linked activities."
+    },
+    {
+      "id": "csc311-181",
+      "number": 181,
+      "topic": "csc311-value-chain",
+      "prompt": "A manufacturer shares demand forecasts with a materials supplier. Which direction does the supplier occupy in the manufacturer’s value system?",
+      "choices": [
+        "Upstream",
+        "Outside the value system because the firm is independent",
+        "Inside the manufacturer’s after-sale service department",
+        "Downstream"
+      ],
+      "correct_index": 0,
+      "explanation": "Upstream partners provide inputs used by the focal firm. Downstream organizations receive its outputs or help take them to the customer."
+    },
+    {
+      "id": "csc311-182",
+      "number": 182,
+      "topic": "csc311-value-chain",
+      "prompt": "A retailer buys finished products from a manufacturer and distributes them to customers. Where is the retailer relative to the manufacturer?",
+      "choices": [
+        "Unrelated to the value system",
+        "Downstream in the value system",
+        "Inside the manufacturing process",
+        "Upstream as a raw-material supplier"
+      ],
+      "correct_index": 1,
+      "explanation": "The retailer receives the manufacturer’s output and helps take it to buyers. This places it downstream."
+    },
+    {
+      "id": "csc311-183",
+      "number": 183,
+      "topic": "csc311-value-chain",
+      "prompt": "Which example best illustrates a virtual value chain?",
+      "choices": [
+        "An integrated stream of purchase forecasts, production data, and shipment updates mirrors the flow of goods.",
+        "Raw materials are cut and assembled without any information exchange.",
+        "Company vehicles are replaced but no information is collected.",
+        "Finished products travel to buyers with no records of the movement."
+      ],
+      "correct_index": 0,
+      "explanation": "The virtual value chain represents physical work through information. Connecting records at each stage lets the firm use information about progress across the chain."
+    },
+    {
+      "id": "csc311-184",
+      "number": 184,
+      "topic": "csc311-value-chain",
+      "prompt": "A firm links its production schedules to suppliers’ availability and customers’ orders. What can this integration create?",
+      "choices": [
+        "An information-enabled supply chain spanning the organizations",
+        "A single department separated from all suppliers and buyers",
+        "An isolated system with no outside interactions",
+        "A purely physical model without data"
+      ],
+      "correct_index": 0,
+      "explanation": "An integrated supply chain connects information about the firm’s activities with the activities of suppliers and customers. The existing organizations can remain distinct."
+    },
+    {
+      "id": "csc311-185",
+      "number": 185,
+      "topic": "csc311-value-chain",
+      "prompt": "Which proposal best matches the lecture’s advice on prioritizing value-chain improvements?",
+      "choices": [
+        "Improve the scheduling handoff responsible for most customer delays and measure the effect.",
+        "Add software to every activity even if it addresses no identifiable issue.",
+        "Redesign a step because it is the first one in a diagram.",
+        "Use only the cheapest system regardless of the problem it solves."
+      ],
+      "correct_index": 0,
+      "explanation": "The lecture advises finding stages and links with the greatest potential impact. Fixing a known handoff problem connects the IS change to an observable outcome."
+    },
+    {
+      "id": "csc311-186",
+      "number": 186,
+      "topic": "csc311-performance",
+      "prompt": "Which type of support is listed as a requirement for successful strategic information systems?",
+      "choices": [
+        "Active support of senior management",
+        "A guarantee that competitors will never respond",
+        "Approval only from the staff who maintain computers",
+        "A decision to avoid including IS in company plans"
+      ],
+      "correct_index": 0,
+      "explanation": "Strategic systems can change processes and require resources across the firm. Senior management can align priorities and support choices that extend beyond the IS department."
+    },
+    {
+      "id": "csc311-187",
+      "number": 187,
+      "topic": "csc311-performance",
+      "prompt": "What does integrated planning mean for a strategic information system?",
+      "choices": [
+        "Create a technical plan independently of business objectives.",
+        "Plan the system as part of the organization’s overall strategy.",
+        "Assign strategy entirely to outside suppliers.",
+        "Purchase software before deciding what problem it should solve."
+      ],
+      "correct_index": 1,
+      "explanation": "Integrated planning connects the system with the larger business direction. It helps ensure the investment supports priorities across the organization."
+    },
+    {
+      "id": "csc311-188",
+      "number": 188,
+      "topic": "csc311-performance",
+      "prompt": "Which condition provides evidence of organizational readiness for a strategic system?",
+      "choices": [
+        "The firm has experience using existing management systems and adopting technical innovations.",
+        "Managers have never supported a technology change.",
+        "The firm has no employees who use its current systems.",
+        "Existing workflows are undocumented and no one can explain them."
+      ],
+      "correct_index": 0,
+      "explanation": "Readiness includes a record of using IS successfully and handling technical change. Those capabilities can support another strategic system."
+    },
+    {
+      "id": "csc311-189",
+      "number": 189,
+      "topic": "csc311-performance",
+      "prompt": "Why can a lead time help establish a competitive advantage?",
+      "choices": [
+        "The firm can gain customers and experience before rivals respond.",
+        "It proves the system has no operating cost.",
+        "It makes the product independent of customer demand.",
+        "It guarantees permanent protection against imitation."
+      ],
+      "correct_index": 0,
+      "explanation": "A head start gives the firm time to benefit from and improve an innovation. How long the advantage lasts still depends on imitability and competitors’ responses."
+    },
+    {
+      "id": "csc311-190",
+      "number": 190,
+      "topic": "csc311-performance",
+      "prompt": "Which condition most directly makes an information-system advantage harder to imitate?",
+      "choices": [
+        "The system relies on a widely available default setup alone.",
+        "The company lists the vendor’s name on its website.",
+        "The system is tied to unique processes and relationships that rivals cannot readily reproduce.",
+        "Every rival already runs an equivalent system."
+      ],
+      "correct_index": 2,
+      "explanation": "A competitor may copy a visible feature without replicating the distinctive processes or relationships behind it. Those underlying conditions can help sustain an advantage."
+    },
+    {
+      "id": "csc311-191",
+      "number": 191,
+      "topic": "csc311-performance",
+      "prompt": "What distinguishes the later approach to performance-based information systems in the slides?",
+      "choices": [
+        "It treats sales opportunities as impossible to evaluate.",
+        "It ignores savings and examines only office decoration.",
+        "It evaluates systems solely by the number of reports printed.",
+        "It considers both strategic benefits and costs."
+      ],
+      "correct_index": 3,
+      "explanation": "The lecture traces a shift from cost and productivity alone toward evaluating possible strategic gains alongside costs."
+    },
+    {
+      "id": "csc311-192",
+      "number": 192,
+      "topic": "csc311-performance",
+      "prompt": "A warehouse processes 360 orders in 120 labor hours. What is its productivity in orders per labor hour?",
+      "choices": [
+        "120",
+        "3",
+        "480",
+        "0.33"
+      ],
+      "correct_index": 1,
+      "explanation": "Productivity is output divided by input. Divide 360 orders by 120 hours to get 3 orders per labor hour."
+    },
+    {
+      "id": "csc311-193",
+      "number": 193,
+      "topic": "csc311-performance",
+      "prompt": "A team increases output from 90 to 120 units while still using 30 labor hours. What happens to labor productivity?",
+      "choices": [
+        "It rises by 30 units per hour.",
+        "It stays at 3 units per hour.",
+        "It rises from 3 to 4 units per hour.",
+        "It falls from 4 to 3 units per hour."
+      ],
+      "correct_index": 2,
+      "explanation": "The old rate is 90 ÷ 30 = 3. The new rate is 120 ÷ 30 = 4. The team produces one more unit per labor hour."
+    },
+    {
+      "id": "csc311-194",
+      "number": 194,
+      "topic": "csc311-performance",
+      "prompt": "Which team has the higher productivity if Team A makes 100 items in 20 hours and Team B makes 120 in 30 hours?",
+      "choices": [
+        "Both, at 5 items per hour",
+        "Team B, at 4 items per hour, because total output is higher",
+        "Team B, at 6 items per hour",
+        "Team A, at 5 items per hour"
+      ],
+      "correct_index": 3,
+      "explanation": "Divide output by input for each team. A makes 5 per hour and B makes 4 per hour. Total output alone does not show which team uses labor more productively."
+    },
+    {
+      "id": "csc311-195",
+      "number": 195,
+      "topic": "csc311-performance",
+      "prompt": "A firm sells 2,000 units out of 10,000 sold in its market. What is its market share by units sold?",
+      "choices": [
+        "20%",
+        "5%",
+        "2%",
+        "80%"
+      ],
+      "correct_index": 0,
+      "explanation": "Market share compares the firm’s sales with total market sales on the same basis. 2,000 ÷ 10,000 = 0.20, or 20%."
+    },
+    {
+      "id": "csc311-196",
+      "number": 196,
+      "topic": "csc311-performance",
+      "prompt": "Which result directly measures earnings growth in the lecture’s examples?",
+      "choices": [
+        "The system stores twice as many files.",
+        "Twenty more people visit the home page.",
+        "Profit rises from ₦2 million to ₦2.4 million.",
+        "Delivery distance changes from 40 km to 45 km."
+      ],
+      "correct_index": 2,
+      "explanation": "Earnings growth concerns increased profits. A rise in traffic or storage could have a business effect, but neither directly measures profit."
+    },
+    {
+      "id": "csc311-197",
+      "number": 197,
+      "topic": "csc311-performance",
+      "prompt": "Which expense should be included when estimating the total cost of ownership of a system?",
+      "choices": [
+        "Only the first day’s purchase price",
+        "Ongoing maintenance over its useful life",
+        "Money spent by a competitor on a different system",
+        "Sales revenue from unrelated products"
+      ],
+      "correct_index": 1,
+      "explanation": "Total cost of ownership includes costs that arise throughout the system’s life. Maintenance belongs alongside acquisition, implementation, and other operating costs."
+    },
+    {
+      "id": "csc311-198",
+      "number": 198,
+      "topic": "csc311-performance",
+      "prompt": "A project costs ₦400,000 to purchase, ₦100,000 to implement, and ₦50,000 per year to maintain for three years. What is the total cost of ownership using only these costs?",
+      "choices": [
+        "₦550,000",
+        "₦650,000",
+        "₦450,000",
+        "₦500,000"
+      ],
+      "correct_index": 1,
+      "explanation": "Add the one-time purchase and implementation costs to three years of maintenance. ₦400,000 + ₦100,000 + 3 × ₦50,000 = ₦650,000."
+    },
+    {
+      "id": "csc311-199",
+      "number": 199,
+      "topic": "csc311-performance",
+      "prompt": "Which evidence most directly measures whether users are more satisfied after an IS rollout?",
+      "choices": [
+        "The number of cables in the server room",
+        "Feedback from employees who use it and customers affected by it",
+        "The designer’s estimate before anyone used it",
+        "The file size of the installation package"
+      ],
+      "correct_index": 1,
+      "explanation": "User feedback provides direct evidence of satisfaction. Including relevant internal and external users reveals different experiences with the same system."
+    },
+    {
+      "id": "csc311-200",
+      "number": 200,
+      "topic": "csc311-performance",
+      "prompt": "Why should a manager estimate implementation costs and likely benefits before adopting a new IS?",
+      "choices": [
+        "The total cost of developing and implementing it may exceed the returns it delivers.",
+        "Oddly priced software always has a negative return.",
+        "A new system necessarily recovers its cost as soon as it is purchased.",
+        "The estimate determines which Boolean instruction the processor runs first."
+      ],
+      "correct_index": 0,
+      "explanation": "The lecture identifies costly failure as a risk of system development. Comparing expected costs with returns helps a manager decide whether the proposal is worthwhile."
+    }
+  ]
+}
