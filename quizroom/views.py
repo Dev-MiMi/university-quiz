@@ -11,7 +11,11 @@ BANK_FILES = ("cpe301-chapter-01.json", "csc311.json")
 
 def home(request):
     banks = [json.loads((BANK_DIRECTORY / name).read_text(encoding="utf-8")) for name in BANK_FILES]
-    return render(request, "quizroom/index.html", {"question_banks": banks})
+    archived_questions = json.loads((BANK_DIRECTORY / "archived-questions.json").read_text(encoding="utf-8"))
+    return render(request, "quizroom/index.html", {
+        "question_banks": banks,
+        "archived_questions": archived_questions,
+    })
 
 
 def health(request):

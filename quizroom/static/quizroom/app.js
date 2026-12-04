@@ -2,12 +2,14 @@ const screen = document.querySelector("#screen");
 const navigation = document.querySelectorAll("[data-section]");
 const heroArt = document.querySelector("#hero-art").innerHTML;
 const banks = JSON.parse(document.querySelector("#question-banks").textContent);
+const archivedQuestions = JSON.parse(document.querySelector("#archived-questions").textContent);
+const withAnswer = (question) => ({ ...question, correct: question.correct_index });
 const topicIcons = ["code", "cpu", "binary", "list", "target", "notebook", "grid"];
 const topicTones = ["", "tone-lilac", "tone-peach"];
 const courses = banks.map((bank) => {
   const id = bank.course_code.toLowerCase().replaceAll(" ", "");
   const quizPrefix = bank.chapter_number ? `${id}-ch${String(bank.chapter_number).padStart(2, "0")}` : id;
-  const questions = bank.questions.map((question) => ({ ...question, correct: question.correct_index }));
+  const questions = bank.questions.map(withAnswer);
   const topics = bank.topics.map((topic, index) => ({
     ...topic,
     icon: topicIcons[index % topicIcons.length],
@@ -42,7 +44,12 @@ for (const course of courses) {
     quizzesById.set(`${course.id}-${module.id}`, { course, name: module.name, questions });
   }
 }
-const questionsById = new Map([...sampleQuestions, ...courses.flatMap((course) => course.questions)].map((question) => [question.id, question]));
+// Saved attempts refer to the question and choice order from that version of the bank.
+const questionsById = new Map([
+  ...sampleQuestions,
+  ...archivedQuestions.map(withAnswer),
+  ...courses.flatMap((course) => course.questions),
+].map((question) => [question.id, question]));
 const historyKey = "quizroom.sample-attempts";
 
 let attempts = loadAttempts();
