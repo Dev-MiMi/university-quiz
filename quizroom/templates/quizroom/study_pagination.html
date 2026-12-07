@@ -1,0 +1,15 @@
+<nav class="reader-pagination" aria-label="{{ label }}">
+  {% if previous_page %}
+    <a class="button button-secondary" href="{{ previous_page.url }}" rel="prev"><i class="icon icon-back" aria-hidden="true"></i> Previous</a>
+  {% else %}
+    <button class="button button-secondary" type="button" disabled><i class="icon icon-back" aria-hidden="true"></i> Previous</button>
+  {% endif %}
+
+  <span>Page {{ page_number }} of {{ pages|length }}</span>
+
+  {% if next_page %}
+    <a class="button" href="{{ next_page.url }}" rel="next">Next <i class="icon icon-arrow" aria-hidden="true"></i></a>
+  {% else %}
+    <button class="button" type="button" disabled>Next <i class="icon icon-arrow" aria-hidden="true"></i></button>
+  {% endif %}
+</nav>

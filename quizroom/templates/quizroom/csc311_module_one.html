@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#19261f">
-  <title>CSC 311 Module 1 Study Guide | Quizroom</title>
+  <title>{{ page.title }} | CSC 311 Module 1 | Quizroom</title>
   <script src="{% static 'quizroom/theme.js' %}"></script>
   <link rel="stylesheet" href="{% static 'quizroom/styles.css' %}">
   <link rel="stylesheet" href="{% static 'quizroom/study.css' %}">
   <script src="{% static 'quizroom/study.js' %}" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#module-guide">Skip to study guide</a>
+  <a class="skip-link" href="#module-guide">Skip to study notes</a>
 
   <header class="reader-header">
     <div class="reader-width reader-header-inner">
@@ -28,308 +28,40 @@
       <label for="guide-progress">Reading progress</label>
       <progress id="guide-progress" max="100" value="0"></progress>
       <span id="guide-percent" aria-hidden="true">0%</span>
-      <a href="#guide-contents">Contents</a>
+      <a href="#guide-contents" id="show-contents">Contents</a>
     </div>
   </div>
 
-  <main class="reader-width reader-main">
-    <header class="reader-intro">
+  <main class="reader-width reader-main" data-current-topic="{{ page.slug }}"{% if is_entry %} data-study-entry{% endif %}>
+    <div class="reader-toolbar">
       <p class="reader-course"><a href="{% url 'home' %}#course/csc311"><i class="icon icon-back" aria-hidden="true"></i> CSC 311</a><span aria-hidden="true">·</span> Module 1</p>
-      <h1>Introduction to information systems</h1>
-      <p>Follow a campus clinic from the first patient record to the decisions it supports. Learn how information systems developed, what goes into them, and how to tell whether they work.</p>
-      <button type="button" class="button" id="resume-reading" hidden>Continue reading <i class="icon icon-arrow" aria-hidden="true"></i></button>
-    </header>
+      {% if is_entry %}
+        <a class="button button-secondary" id="resume-reading" hidden>Continue reading <i class="icon icon-arrow" aria-hidden="true"></i></a>
+      {% endif %}
+    </div>
 
     <div class="reader-layout">
       <aside class="reader-sidebar">
-        <nav class="reader-contents" id="guide-contents" aria-labelledby="contents-heading" tabindex="-1">
-          <h2 id="contents-heading">Contents</h2>
-          <ol>
-            <li><a href="#introduction">What is an information system?</a></li>
-            <li><a href="#history">History of communication and IS</a></li>
-            <li><a href="#data-information-knowledge">Data, information and knowledge</a></li>
-            <li><a href="#quality">Information quality and value</a></li>
-            <li><a href="#information-flow">Decisions and information flow</a></li>
-            <li><a href="#critical-thinking">Sources and critical thinking</a></li>
-            <li><a href="#components">Systems and their components</a></li>
-            <li><a href="#classifications-and-models">System types and models</a></li>
-            <li><a href="#system-performance">System performance</a></li>
-            <li><a href="#revision">Revision questions</a></li>
-          </ol>
-          <a class="reader-source-link" href="#sources">Course materials <i class="icon icon-arrow" aria-hidden="true"></i></a>
-        </nav>
-        <p id="progress-note" class="reader-progress-note" hidden>The percentage tracks the furthest point you reach. Continue reading returns you there in this browser.</p>
+        <details class="reader-contents" id="guide-contents">
+          <summary>Contents</summary>
+          <nav aria-label="Study guide contents">
+            <ol>
+              {% for entry in pages %}
+                <li><a href="{{ entry.url }}" data-study-topic="{{ entry.slug }}"{% if entry.slug == page.slug %} aria-current="page"{% endif %}>{{ entry.title }}</a></li>
+              {% endfor %}
+            </ol>
+          </nav>
+          <p id="progress-note" class="reader-progress-note" hidden>Progress counts the lesson and revision pages you’ve opened in this browser.</p>
+        </details>
       </aside>
 
       <div class="reader-column">
-        <article class="reader-guide" id="module-guide" aria-label="Module 1 study notes" tabindex="-1">
-          <section class="reader-section" id="introduction" aria-labelledby="introduction-heading">
-            <h2 id="introduction-heading">What is an information system?</h2>
-            <p>A clinic needs to know who has arrived, who has been seen, and which patients need follow-up. A nurse records arrivals, a doctor updates each patient’s record, and a supervisor uses the records to check how the clinic is doing. The records, workers and agreed ways of handling the records work together as an <mark>information system</mark>.</p>
-            <div class="reader-callout">
-              <p><strong>Information system (IS)</strong> means a set of connected parts that collect, process, store and share data and information to achieve a goal. A <strong>feedback mechanism</strong> tells the people or system in charge what happened so they can correct a problem or improve how the work is done.</p>
-            </div>
-            <p>A <strong>manual information system</strong> can use a sign-in book, filing cabinets and paper reports. A <strong>computer-based information system</strong> can use a tablet, an application and a database for those tasks. In both cases, someone decides what to record, who can see it and how to handle errors.</p>
-            <h3>Start with the information need</h3>
-            <ol>
-              <li><strong>Name the decision and the person making it.</strong> The clinic supervisor needs to decide how many nurses to schedule on Monday mornings.</li>
-              <li><strong>Work out what to record and how to use it.</strong> Record arrival times and the times patients are first seen. Compare waiting times on several Mondays.</li>
-              <li><strong>Choose how to collect, store and share it.</strong> The reception team records arrivals. The supervisor receives a summary before preparing the next schedule.</li>
-              <li><strong>Check whether it helped.</strong> After the schedule changes, look at waiting times again. Agree who owns the change and how much time and money the system can use.</li>
-            </ol>
-            <p>The <strong>technical perspective</strong> asks how tools capture, store and transmit records. The <strong>organisational perspective</strong> asks who does the work, what rules they follow, and how the result helps them. <strong>Computer literacy</strong> is knowing how to use the tools. <strong>Information systems literacy</strong> is understanding how people and organisations use the information and how it affects their work.</p>
-          </section>
-
-          <section class="reader-section" id="history" aria-labelledby="history-heading">
-            <h2 id="history-heading">History of communication and information systems</h2>
-            <p><mark>Information communication</mark> is the transfer of meaning. A sender puts a message into words, symbols or signals, sends it through a <strong>channel</strong>, and the receiver interprets it. A reply can confirm whether the message was understood. When a clinic sends an appointment time by text, the phone network is the channel and the patient’s reply is feedback.</p>
-            <p>Writing made it possible to keep and pass on records. Printing made it easier to distribute the same message to many readers. Telegraph and telephone services carried messages or voices over long distances. Computers made it possible to process records quickly, and networks made the results easier to share.</p>
-            <ol class="reader-timeline">
-              <li><strong>1642 · Mechanical calculation.</strong> Blaise Pascal began developing a mechanical calculator to perform arithmetic. It helped with one task that would later be part of larger record-processing systems.</li>
-              <li><strong>1890 · Punched-card tabulation.</strong> Herman Hollerith’s equipment counted and grouped records for the United States census. Holes on cards encoded details that machines could read. Hollerith’s business was a predecessor of IBM.</li>
-              <li><strong>1950s–1960s · Central computing and management reports.</strong> Many organisations fed records into central computers using punched cards. Early accounting systems produced useful descriptions of what had happened. Managers began asking for information that would also help them plan and make decisions.</li>
-              <li><strong>1970s · Mainframes and specialised systems.</strong> Large central computers handled tasks such as payroll, billing and inventory. Information systems became a formal area of university study. The first public handheld mobile phone call in 1973 was an early step toward mobile communication.</li>
-              <li><strong>1980s · Personal computers and LANs.</strong> Departments could use their own spreadsheets and word processors. A <strong>local area network (LAN)</strong> linked machines across a limited area such as an office or building.</li>
-              <li><strong>1990s · WANs and integration.</strong> A <strong>wide area network (WAN)</strong> connected distant sites. Organisations began integrating their applications and agreeing on shared records. A sales system and a warehouse system could use the same product code so each sale could update stock records.</li>
-              <li><strong>2000s onward · Internet and mobile access.</strong> Organisations used the internet to share information with branches, suppliers, customers and citizens. Web apps, smartphones and remotely hosted services made this work possible from more locations.</li>
-            </ol>
-            <h3>ICT in government</h3>
-            <p><mark>Information and communication technology (ICT)</mark> includes digital tools and the networks used to exchange information. <strong>E-government</strong> is the use of ICT in government work and public services. A public portal can let residents apply for services and check their status. Feedback forms can support citizen participation, and a dashboard can show where delays are common so a department can improve its procedures. Access, staff training and the quality of the underlying records affect how well those services work.</p>
-          </section>
-
-          <section class="reader-section" id="data-information-knowledge" aria-labelledby="data-heading">
-            <h2 id="data-heading">Data, information and knowledge</h2>
-            <dl class="reader-definitions">
-              <div><dt><mark>Data</mark></dt><dd>Recorded facts or observations. <strong>08:50</strong> is a time recorded at reception. Its meaning depends on what happened at that time and whose record it belongs to.</dd></div>
-              <div><dt><mark>Information</mark></dt><dd>Data given meaning by context or by putting facts in relation to one another. “Patient A arrived at 08:50 and was seen at 09:05, so the wait was 15 minutes” answers a specific question.</dd></div>
-              <div><dt><mark>Knowledge</mark></dt><dd>Understanding built by combining information with experience, rules or judgement. A supervisor who compares several weeks of waiting times and understands how staffing works can judge whether another nurse is needed.</dd></div>
-            </dl>
-            <h3>Work it out from the raw records</h3>
-            <ol class="reader-steps">
-              <li><strong>Select.</strong> For the question “How long did patients wait?”, keep each patient’s arrival time and first consultation time for the same visit.</li>
-              <li><strong>Organise and check.</strong> Pair the times by visit ID. Check for missing times, duplicates and entries where the consultation appears to start before the arrival.</li>
-              <li><strong>Process.</strong> Subtract arrival time from consultation time. If three waits were 15, 25 and 35 minutes, the mean is <strong>(15 + 25 + 35) ÷ 3 = 25 minutes</strong>.</li>
-              <li><strong>Interpret and use.</strong> The mean answers one question. A separate count shows that one of the three patients waited more than 30 minutes. Repeat the comparison over several days before changing the usual staffing plan.</li>
-            </ol>
-            <p>A <strong>process</strong> is a set of related steps performed to achieve an outcome. Knowledge helps choose the steps, such as using the correct time fields and calculating the mean. The daily mean is information for today’s supervisor and can become input data in a monthly report.</p>
-            <h3>How records are represented and organised</h3>
-            <p><strong>Alphanumeric data</strong> uses letters, numbers and other characters, as in a patient ID. X-rays are <strong>image data</strong>, recorded sound is <strong>audio data</strong>, and a clip of a consultation is <strong>video data</strong>. Computers encode these forms as <strong>binary</strong> digits, 0 and 1. <strong>Metadata</strong> describes the data, such as the field’s name, its unit, the time a record was created or the person who recorded it.</p>
-            <ul>
-              <li><strong>Linear or sequential.</strong> Items are arranged one after another, like entries in a log ordered by time.</li>
-              <li><strong>Binary tree.</strong> Each item in the tree has at most two children. A search tree can use one branch for smaller IDs and the other for larger IDs.</li>
-              <li><strong>Hierarchy.</strong> Items are grouped under parents that can have multiple children, like folders, subfolders and files.</li>
-              <li><strong>Hypertext.</strong> Links let readers move directly between related pages or records, as on the Web.</li>
-              <li><strong>Random access.</strong> A system can go directly to a storage location, like going straight to a known page in a book.</li>
-            </ul>
-            <h3>How people and organisations keep knowledge</h3>
-            <p><strong>Explicit knowledge</strong> can be written and shared, as in a checklist for handling missing records. <strong>Tacit knowledge</strong> is developed through experience and can be hard to put into words, as when an experienced receptionist recognises an unusual queue pattern. Demonstration, practice and discussion help transfer it.</p>
-            <p>A <strong>knowledge base</strong> collects relevant facts, relationships, rules and procedures so they can be used again. It might contain instructions on which office handles each type of request. A <strong>knowledge worker</strong>, such as an analyst, uses expertise and judgement to create or apply knowledge. The same employee can also perform routine tasks such as entering records or issuing standard receipts.</p>
-          </section>
-
-          <section class="reader-section" id="quality" aria-labelledby="quality-heading">
-            <h2 id="quality-heading">Information quality and value</h2>
-            <p><mark>Valuable information</mark> helps someone achieve a goal or make a better decision. A clinic’s hourly arrival counts are relevant to the person scheduling shifts. A finance officer deciding how much to spend may need monthly costs. The same information can have different value to different people.</p>
-            <dl class="reader-definitions reader-quality">
-              <div><dt>Accurate</dt><dd>It reflects what happened. The recorded arrival is 08:50, the time the patient arrived.</dd></div>
-              <div><dt>Complete</dt><dd>It contains the facts needed for the task. Both arrival and consultation times are present for each wait being measured.</dd></div>
-              <div><dt>Economical</dt><dd>Its benefits justify collecting, checking and using it. An existing record may answer the question at less cost than a separate survey.</dd></div>
-              <div><dt>Flexible</dt><dd>It can serve more than one appropriate purpose. Arrival counts can support staffing and help plan reception space.</dd></div>
-              <div><dt>Reliable</dt><dd>The source or collection method can be depended on. Staff use the same recording rule and a clock that is checked regularly.</dd></div>
-              <div><dt>Relevant</dt><dd>It relates to the decision. Recent arrival times are useful for scheduling staff.</dd></div>
-              <div><dt>Simple</dt><dd>It uses a format the reader can understand. An hourly table can make busy periods easy to spot.</dd></div>
-              <div><dt>Timely</dt><dd>It is current enough and arrives when needed. A report for Monday’s schedule arrives before the schedule is set.</dd></div>
-              <div><dt>Verifiable</dt><dd>Someone can check it against the evidence. The supervisor can trace a reported wait to the two times in the visit record.</dd></div>
-              <div><dt>Accessible</dt><dd>People with permission can find and use it. The supervisor can open the daily report when it is needed.</dd></div>
-              <div><dt>Secure</dt><dd>It is protected from unauthorised use or change. Each staff member sees the records required for their role.</dd></div>
-            </dl>
-            <div class="reader-callout reader-example">
-              <h3>Worked example</h3>
-              <p>A report costs <strong>₦1,000</strong> to produce and helps the clinic avoid <strong>₦4,000</strong> in unnecessary spending. Its estimated net value is <strong>₦4,000 − ₦1,000 = ₦3,000</strong>. Some benefits, such as shorter waits or better service, are measured in time or service outcomes.</p>
-            </div>
-            <p>An <strong>objective</strong> record rests on measurable evidence, such as a timestamp. An assessment like “the wait felt long” is <strong>subjective</strong> and still useful when studying patient experience. Some information is <strong>temporary</strong>. A report that says four people are waiting may need updating a few minutes later.</p>
-            <p><strong>Privacy</strong> concerns what personal data is collected, why it is used, who may see it and how long it is kept. Explain the purpose, use the appropriate permission or legal basis, and keep only what the task needs. <strong>Access controls</strong> help limit who can see or change records. A <strong>backup</strong> is a copy that helps restore data after it is lost or damaged. Protect the backups as well as the working records.</p>
-          </section>
-
-          <section class="reader-section" id="information-flow" aria-labelledby="information-flow-heading">
-            <h2 id="information-flow-heading">Decisions and information flow</h2>
-            <p>People need different amounts of detail at different times. A receptionist needs to see who is waiting right now. The clinic director may need monthly summaries and external forecasts to make a longer-term decision.</p>
-            <dl class="reader-definitions">
-              <div><dt><mark>Operational</mark></dt><dd><strong>Day-to-day work.</strong> The shift lead moves a nurse to reception when the queue grows. The decision uses detailed, current information and may follow an established rule.</dd></div>
-              <div><dt><mark>Tactical</mark></dt><dd><strong>Planning how to use resources.</strong> The supervisor changes the roster for the next term after looking at weekly demand and the staffing budget.</dd></div>
-              <div><dt><mark>Strategic</mark></dt><dd><strong>Long-term direction.</strong> The university decides whether to open a second clinic. It considers years of demand, projected enrolment and the long-term cost. There is usually more uncertainty and the consequences last longer.</dd></div>
-            </dl>
-            <p>These decisions affect each other. The strategic decision to open another clinic shapes the budget and staffing plan. That tactical plan affects how each shift lead assigns staff during the day.</p>
-            <h3>How a message gets to the people who need it</h3>
-            <ul>
-              <li><strong>In a hierarchy,</strong> summaries and problems can move up to managers. Policies and instructions can move down to teams. People at the same level can exchange updates about work they share.</li>
-              <li><strong>In a project team,</strong> people from different departments share information directly. A clinic improvement project may connect reception, medical staff, finance and IT.</li>
-              <li><strong>Formal channels</strong> follow an agreed process, such as a standard weekly report. <strong>Informal channels</strong> include a colleague mentioning that a scanner kept failing. The remark can alert the team to check the device and log the problem.</li>
-              <li><strong>Push</strong> sends information to someone, such as a text alert. <strong>Pull</strong> lets a person retrieve information when needed, such as opening a dashboard. A useful alert reaches the person who can act. A useful dashboard makes the information easy to find.</li>
-            </ul>
-            <h3>Map the flow, then improve it</h3>
-            <ol>
-              <li><strong>Find the source.</strong> Reception produces arrival records. Clinicians enter consultation times.</li>
-              <li><strong>Identify who needs what.</strong> The supervisor needs a weekly summary. A patient needs their own appointment confirmation.</li>
-              <li><strong>Record the channel, time and format.</strong> The supervisor receives an authorised report before setting the roster. Patients receive appointments through an approved contact method.</li>
-              <li><strong>Check whether it serves the decision.</strong> Ask who is still waiting for a report, where errors enter, and which repeated messages cause <strong>information overload</strong>. Fix the gap or delay and check the result.</li>
-            </ol>
-            <p>The lecture also uses <strong>Information Mapping</strong> for a way of writing instructions and reports. An <strong>information block</strong> explains one idea or task. An <strong>information map</strong> groups related blocks under a title. Keep each block small and relevant, give it a clear label, use consistent wording and layout, put diagrams beside the text they explain, and group related blocks so readers can find the level of detail they need.</p>
-          </section>
-
-          <section class="reader-section" id="critical-thinking" aria-labelledby="critical-thinking-heading">
-            <h2 id="critical-thinking-heading">Sources and critical thinking</h2>
-            <h3>Describe the source in several ways</h3>
-            <dl class="reader-definitions reader-quality">
-              <div><dt>Primary or secondary</dt><dd><strong>Primary data</strong> is collected for the question you are investigating, such as timing a trial. <strong>Secondary data</strong> was collected for another purpose, such as last year’s visit logs used in a new study.</dd></div>
-              <div><dt>Internal or external</dt><dd>A clinic report comes from inside the organisation. A ministry report comes from outside it.</dd></div>
-              <div><dt>Public or restricted</dt><dd>A published policy is open to everyone. Patient records are available only to authorised people.</dd></div>
-              <div><dt>Hard or soft</dt><dd>A logged arrival time is a factual record that can be checked. A nurse’s impression of how busy the clinic felt is based on judgement.</dd></div>
-              <div><dt>Quantitative or qualitative</dt><dd>“Thirty patients arrived” uses numbers. “Patients described the signs as confusing” uses descriptions.</dd></div>
-              <div><dt>Formal or informal</dt><dd>An approved report follows an established format. A conversation can supply a detail that never appeared in the report.</dd></div>
-            </dl>
-            <p>One source can have several descriptions. A patient survey conducted by clinic staff for a current study is <strong>primary</strong> and <strong>internal</strong>. It can include both ratings and written comments.</p>
-            <h3>Find evidence you can check</h3>
-            <p>Start with an exact question and useful search terms. For a particular law or public policy, search the issuing organisation’s site and check the actual document and its date. The reading describes four search approaches. A <strong>free-text search</strong> matches keywords, a <strong>subject directory</strong> browses categories, a <strong>metasearch</strong> combines results from several engines, and a <strong>natural-language search</strong> accepts a question in ordinary words. Check the original sources behind the results.</p>
-            <p><strong>Credibility</strong> depends on who made the claim, their expertise and reputation, their reason for making it, and what evidence they can show. Ask when it was collected, who was counted, who might be missing and whether an independent source agrees. A primary source can still be incomplete or biased.</p>
-            <div class="reader-callout reader-example">
-              <h3>Read the figures before trusting the headline</h3>
-              <p>If missed appointments fall from <strong>20%</strong> to <strong>15%</strong>, the change is a drop of <strong>5 percentage points</strong>. Compared with the original rate, it is a <strong>25% reduction</strong> because (20 − 15) ÷ 20 = 0.25. Check how many appointments the percentages represent. On a bar chart, check the axis and units. An axis that starts near the smallest value can make a small difference look large.</p>
-            </div>
-            <h3>Apply the critical-thinking steps</h3>
-            <p><mark>Critical thinking</mark> means asking a clear question, checking the evidence and reasoning, then making a decision you can explain and revisit. The reading groups twelve abilities under three purposes.</p>
-            <ol>
-              <li><strong>Clarify the issue.</strong> Focus the question, analyse the argument, check its objective and scope, define terms, and identify assumptions. Before asking whether the clinic should stay open later, define which days and what counts as unmet demand.</li>
-              <li><strong>Evaluate the evidence and reasoning.</strong> Judge the credibility of sources and the quality of observations. In <strong>deduction</strong>, you apply a rule to the facts. If the clinic’s rule requires follow-up after any booking failure and a booking failed, follow-up is required. In <strong>induction</strong>, you reason from observations to a wider conclusion. Long waits on several Mondays suggest that future Mondays may be busy. A holiday or timetable change could alter that pattern. Examine <strong>value judgements</strong> such as how much weight to give to cost, access or staff workload.</li>
-              <li><strong>Decide and discuss.</strong> Choose a course of action and explain the evidence to the people affected. Invite their feedback and reconsider the decision when reliable new information appears.</li>
-            </ol>
-            <p>Decisions can go wrong when people pick only favourable evidence, stop searching too early, rely on wishful thinking, or agree with the group without testing its reasoning. Personal bias, unrealistic plans and changing conditions can also affect a decision. Checking whether the evidence still fits the decision is part of the work.</p>
-          </section>
-
-          <section class="reader-section" id="components" aria-labelledby="components-heading">
-            <h2 id="components-heading">Systems and their components</h2>
-            <p>A <mark>system</mark> is a set of parts that interact to achieve a purpose. A university teaching system brings together students, lecturers, equipment and materials. It uses teaching and assessment to develop knowledge and skills. If access to course materials breaks down, people elsewhere in the system feel the effect.</p>
-            <h3>What the system does</h3>
-            <ol class="reader-steps">
-              <li><strong>Input.</strong> Capture the raw data or receive the resources needed. The clinic enters the patient’s visit ID and arrival time.</li>
-              <li><strong>Processing.</strong> Check, sort, calculate or otherwise transform what comes in. The clinic checks the visit ID and calculates the waiting time after the clinician records the consultation time.</li>
-              <li><strong>Storage.</strong> Keep records and results for later retrieval. The clinic can produce a weekly report from entries stored throughout the week.</li>
-              <li><strong>Output.</strong> Give the result to its users in a usable form. The clinic shows a queue to staff and sends the supervisor a waiting-time report.</li>
-              <li><strong>Feedback.</strong> Use information about the output or result to adjust inputs, processing or rules. If the report shows long waits every Monday, the supervisor can change the roster and measure the next Monday’s results.</li>
-            </ol>
-            <div class="reader-callout">
-              <p><strong>Output and feedback.</strong> The weekly report is an output when the system delivers it. It serves as feedback when the supervisor uses it to adjust how the clinic works.</p>
-            </div>
-            <h3>Where the system begins and ends</h3>
-            <dl class="reader-definitions">
-              <div><dt><mark>Boundary</mark></dt><dd>Defines what is inside the system. When studying the clinic’s appointment system, the appointment records, staff tasks and scheduling software may be inside it.</dd></div>
-              <div><dt><mark>Environment</mark></dt><dd>The outside people, rules or conditions with which the system interacts. Examples include patients, the university calendar and public health requirements.</dd></div>
-              <div><dt><mark>Interface</mark></dt><dd>A point where components or systems meet and pass inputs or outputs. The reception form connects staff to the scheduling application. A connection that sends confirmed bookings to a reminder service links two systems.</dd></div>
-              <div><dt><mark>Subsystem</mark></dt><dd>A smaller system within a larger one. The appointment system can be a subsystem of the clinic’s overall information system.</dd></div>
-            </dl>
-            <h3>What an information system is made of</h3>
-            <ul>
-              <li><strong>Hardware</strong> is the physical equipment, such as tablets, scanners and servers.</li>
-              <li><strong>Software</strong> is the set of instructions that runs the equipment or helps users perform tasks. The operating system and appointment application are examples.</li>
-              <li><strong>Data</strong> is the content the system works with. A <strong>database</strong> holds organised data such as appointment and visit records.</li>
-              <li><strong>Procedures</strong> are the agreed steps and rules, such as how staff correct an incorrect visit record and who approves the change.</li>
-              <li><strong>People</strong> include the users, managers, analysts and staff who build or support the system. They need clear responsibilities and training.</li>
-            </ul>
-            <p>The lecture presents those five resources. <cite>Principles of Information Systems</cite> lists <strong>telecommunications</strong> separately in its description of a computer-based system. It connects devices and carries data, such as a tablet sending a booking to a server. The lecture covers networking under the technology dimension.</p>
-            <p>A <strong>network topology</strong> describes how devices connect or how data travels. A <strong>bus</strong> uses a shared line, a <strong>ring</strong> forms a loop, a <strong>star</strong> connects devices through a central point, a <strong>tree</strong> uses branches, and a <strong>mesh</strong> offers multiple paths. A switch can link devices on a local network. A router passes data between networks. The physical layout and the path data takes can differ.</p>
-            <h3>Three dimensions of an information system</h3>
-            <p><strong>People</strong> bring skills, judgement and habits. <strong>Organisation</strong> includes roles, rules, culture and work processes. <strong>Technology</strong> includes equipment, software, databases and networks. The clinic can buy a good scheduling application and still need to agree who updates appointments, train the team and check whether the changes improve service.</p>
-            <p>Managers check whether the system supports the organisation’s goals, decide who can make changes, and weigh the benefits against the cost. They also plan how essential services will keep working if equipment, software or a network fails.</p>
-          </section>
-
-          <section class="reader-section" id="classifications-and-models" aria-labelledby="classifications-heading">
-            <h2 id="classifications-heading">System types and models</h2>
-            <h3>Classify a system by its behaviour</h3>
-            <p>Each pair asks a different question. The same system can be complex, open, dynamic, adaptive and long-lasting.</p>
-            <dl class="reader-definitions">
-              <div><dt>Simple or complex</dt><dd>A <strong>simple</strong> system has few parts and straightforward relationships, like a ticket dispenser. A <strong>complex</strong> system has many linked parts, like a clinic coordinating reception, appointments, treatment and records.</dd></div>
-              <div><dt>Open or closed</dt><dd>An <strong>open</strong> system exchanges information, materials or energy with its environment. A clinic receives patients and shares information when authorised. A fully <strong>closed</strong> system is an idealised case with no exchange across its boundary.</dd></div>
-              <div><dt>Stable or dynamic</dt><dd>A <strong>stable</strong> system changes little over the period being studied, like a fixed staff directory during a quiet week. A <strong>dynamic</strong> system changes frequently, like the number of people in a live queue.</dd></div>
-              <div><dt>Adaptive or non-adaptive</dt><dd>An <strong>adaptive</strong> system can adjust how it works in response to its environment, like one that opens more appointment slots when demand rises. A <strong>non-adaptive</strong> system uses a fixed rule even when demand changes.</dd></div>
-              <div><dt>Permanent or temporary</dt><dd>A <strong>permanent</strong> system is intended to operate for a long period, like the clinic’s daily records system. A <strong>temporary</strong> system has a limited life, like a booking service for a one-week health campaign.</dd></div>
-            </dl>
-            <h3>Represent the system with a model</h3>
-            <p>A <mark>model</mark> is a simplified representation of something real or planned. It keeps the details needed to answer a question so people can discuss a system, spot gaps or test what could happen after a change.</p>
-            <dl class="reader-definitions">
-              <div><dt>Narrative</dt><dd>Uses words. “Reception records the visit, then a clinician meets the patient and updates the record” is a narrative of the clinic process.</dd></div>
-              <div><dt>Physical</dt><dd>Uses a tangible representation. A scale model of the reception area helps staff see whether people can move through it easily.</dd></div>
-              <div><dt>Schematic</dt><dd>Uses a visual representation such as a diagram, graph or flowchart. A flowchart can show where a record goes after it leaves reception.</dd></div>
-              <div><dt>Mathematical</dt><dd>Uses numbers or equations. <strong>Waiting time = consultation start time − arrival time</strong> represents one relationship the clinic wants to measure.</dd></div>
-            </dl>
-            <figure class="reader-diagram">
-              <figcaption>A schematic model of a clinic visit</figcaption>
-              <ol>
-                <li>Record arrival and consultation times</li>
-                <li>Calculate and store the wait</li>
-                <li>Report waiting times</li>
-              </ol>
-              <p><strong>Feedback</strong> · Use the results to adjust staffing for the next shift.</p>
-            </figure>
-          </section>
-
-          <section class="reader-section" id="system-performance" aria-labelledby="system-performance-heading">
-            <h2 id="system-performance-heading">System performance</h2>
-            <p><mark>Efficiency</mark> asks how much output the system produces for the resources it uses. <mark>Effectiveness</mark> asks how well it meets its stated goal. Start by naming the output, the resource and the target.</p>
-            <div class="reader-callout reader-example">
-              <h3>Worked example</h3>
-              <ol>
-                <li><strong>Efficiency = output ÷ resources used.</strong> A desk completes 120 registrations in 6 staff-hours. Its efficiency is <strong>120 ÷ 6 = 20 registrations per staff-hour</strong>. A staff-hour is one hour of work by one person.</li>
-                <li><strong>Effectiveness for a numerical target = actual result ÷ target × 100%.</strong> The desk aims to finish 100 registrations within 10 minutes of each arrival. If 80 meet that timing requirement, it achieves <strong>80 ÷ 100 × 100% = 80%</strong> of the target.</li>
-                <li><strong>Read both results together.</strong> The desk processed 20 registrations per staff-hour and fell 20 short of its target for fast registrations. It could improve how fast patients get served by changing when staff are available.</li>
-              </ol>
-            </div>
-            <p>When the inputs and outputs use comparable units, efficiency may be expressed as a percentage. A motor producing 60 joules of useful work from 100 joules of energy has 60% efficiency. Resources such as hours or money often give a rate or a cost per item.</p>
-            <p>If the system has a list of equally weighted goals, divide the <strong>number of goals achieved</strong> by the <strong>total number of stated goals</strong>. Meeting four out of five gives 80% effectiveness by this measure.</p>
-            <p>A <strong>performance standard</strong> sets a specific level of performance. “At least 100 registrations completed within 10 minutes of arrival each morning” gives the supervisor something to compare with the actual result. A <strong>variance</strong> is the gap between the result and the standard. Review what caused the gap before changing the process.</p>
-            <p>A <strong>system variable</strong> is something the decision maker can control, such as the number of staff assigned to the desk. A <strong>system parameter</strong> is something the decision maker takes as given for the current decision, such as the expected number of new students when enrolment figures have already been set. The distinction depends on who is deciding and what they can change.</p>
-          </section>
-
-          <section class="reader-section" id="revision" aria-labelledby="revision-heading">
-            <h2 id="revision-heading">Revision questions</h2>
-            <p>Try each question, then open it to check your explanation.</p>
-            <details>
-              <summary>A lecturer records 48, 62 and 70. What would make the scores information? Where does knowledge come in?</summary>
-              <p>Label the numbers as exam scores out of 100 for three students and explain which exam they took. The mean of 60 answers a question about their results. A lecturer can combine the scores with knowledge of the marking scheme and which questions students missed to decide what to reteach.</p>
-            </details>
-            <details>
-              <summary>Trace input, processing, output and feedback when a student registers for a course.</summary>
-              <p>The input is the student ID and course code. Processing checks the prerequisites and space available and stores the enrolment. The confirmation is an output. A report showing repeated registration failures becomes feedback when staff use it to fix a rule or the registration form.</p>
-            </details>
-            <details>
-              <summary>A fast report is missing one department’s figures. Which quality characteristics are affected?</summary>
-              <p>The report may be timely and the figures it includes may be accurate. It is incomplete for an organisation-wide decision, and the overall total may be misleading. Check what is missing and whether the decision can wait for the updated report.</p>
-            </details>
-            <details>
-              <summary>A pilot handles 90 requests in 3 staff-hours. It fulfils 45 of its target of 60 within a day. How did it perform?</summary>
-              <p>Efficiency is 90 ÷ 3 = <strong>30 requests per staff-hour</strong>. Effectiveness for the one-day target is 45 ÷ 60 × 100% = <strong>75%</strong>. The shortfall is 15 timely requests.</p>
-            </details>
-            <details>
-              <summary>A supplier says its app “halved waiting times”. How would you test the claim?</summary>
-              <p>Clarify what waiting time means and which periods and patients were compared. Ask for the underlying records, check the sample size and whether staffing or demand changed, and look for independent evidence. Decide whether the evidence applies to your clinic and explain any uncertainty when you share the decision.</p>
-            </details>
-            <details>
-              <summary>A registration portal talks to a payment service and automatically opens more slots when demand rises. How can you classify it?</summary>
-              <p>It is <strong>open</strong> because it exchanges data with the payment service, and <strong>adaptive</strong> because it changes its behaviour in response to demand. It is also <strong>dynamic</strong> if its state changes frequently as registrations and payments arrive.</p>
-            </details>
-          </section>
+        {% include 'quizroom/study_pagination.html' with label='Study navigation above notes' %}
+        <article class="reader-section{% if page.slug == 'sources' %} reader-sources{% endif %}" id="module-guide" aria-labelledby="topic-heading" tabindex="-1">
+          <h1 id="topic-heading">{{ page.title }}</h1>
+          {% include topic_template %}
         </article>
-
-        <section class="reader-section reader-sources" id="sources" aria-labelledby="sources-heading">
-          <h2 id="sources-heading">Course materials</h2>
-          <ul>
-            <li>CSC 311 course outline and introduction, slides 7–15. <a href="https://drive.google.com/file/d/1RFEj392iUiSn5_wuhxIQyg-Dcs271-uv/view">Course introduction · Folder 1</a></li>
-            <li>Module 1 lecture slides, history, basic concepts and systems. The Drive filenames say Lecture 3 and the deck’s title slide says Lecture 2. <a href="https://drive.google.com/file/d/1tD9rdwnh01h-Vh-mk0OVdggPfMRnBzUO/view">Slides · Folder 1</a> · <a href="https://drive.google.com/file/d/1YwRbgNnIh1gFwVzgZMkV78Ng4SnREDAI/view">Slides · Folder 2</a></li>
-            <li><cite>Making Sense of Data and Information</cite>, “Becoming a critical thinker”, pp. 1–29. <a href="https://drive.google.com/file/d/1O_B0fRA5sdpcmMPP9Y3DaYAYWwtYRSVj/view">Reading · Folder 1</a> · <a href="https://drive.google.com/file/d/173VNadyy6pQ9OOBDOMC44NlPOiWKG1S9/view">Reading · Folder 2</a></li>
-            <li>Ralph M. Stair and George W. Reynolds, <cite>Principles of Information Systems: A Managerial Approach</cite>, 9th ed., Chapter 1, pp. 4–15. <a href="https://drive.google.com/file/d/1IWIFp9SApjertLrAbXdoYYmt3ajy8W90/view">Textbook · Folder 1</a></li>
-            <li>CSC 311 past paper, May 2021. Relevant revision topics include critical thinking and explicit knowledge. <a href="https://drive.google.com/file/d/1tXMmGj5lvq2flcVPVgziTf8bCu_4efJv/view">Past paper · Folder 2</a></li>
-            <li><cite>CSC 311 Lecture 1, 2025/2026 Session</cite>. The supplied slides include the family doctor example, ICT in public services and the five IS components.</li>
-          </ul>
-          <a class="button" href="{% url 'home' %}#quiz/csc311-module-1">Practice the Module 1 quiz <i class="icon icon-arrow" aria-hidden="true"></i></a>
-        </section>
+        {% include 'quizroom/study_pagination.html' with label='Study navigation below notes' %}
       </div>
     </div>
   </main>
