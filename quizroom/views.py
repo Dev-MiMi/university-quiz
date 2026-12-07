@@ -18,5 +18,9 @@ def home(request):
     })
 
 
+def csc311_module_one(request):
+    return render(request, "quizroom/csc311_module_one.html")
+
+
 def health(request):
     return HttpResponse("ok", content_type="text/plain")

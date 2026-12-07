@@ -165,6 +165,19 @@ function practiceLink() {
   return `#practice/${activeCourse.id}`;
 }
 
+function studyGuide(course) {
+  if (course.id !== "csc311") return "";
+
+  return `<section class="study-guide-card" aria-labelledby="study-guide-heading">
+    <span class="topic-icon tone-lilac" aria-hidden="true">${icon("notebook")}</span>
+    <div class="study-guide-copy">
+      <h2 id="study-guide-heading">Module 1 study guide</h2>
+      <p>Information systems, from their history to how they work.</p>
+    </div>
+    ${buttonLink(escapeHtml(screen.dataset.csc311StudyUrl), "Read Module 1", "arrow")}
+  </section>`;
+}
+
 function renderOverview() {
   const course = activeCourse;
   const courseAttempts = attempts.filter((attempt) => quizzesById.get(attempt.topic).course === course);
@@ -183,6 +196,7 @@ function renderOverview() {
       </div>
       ${heroArt}
     </section>
+    ${studyGuide(course)}
     <section class="stats" aria-label="Your practice progress">
       ${stat("Questions answered", answers.length, "list")}
       ${stat("Accuracy", accuracy, "target")}
@@ -202,6 +216,7 @@ function renderPractice() {
       </div>
     </div>
     ${courseLinks("practice")}
+    ${studyGuide(course)}
     ${topicList(course)}`;
 }
 

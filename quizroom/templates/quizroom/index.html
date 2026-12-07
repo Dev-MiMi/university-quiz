@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#19261f">
   <title>Quizroom — Study dashboard</title>
+  <script src="{% static 'quizroom/theme.js' %}"></script>
   <link rel="stylesheet" href="{% static 'quizroom/styles.css' %}">
   <script src="{% static 'quizroom/sample-questions.js' %}" defer></script>
   <script src="{% static 'quizroom/app.js' %}" defer></script>
@@ -23,9 +24,10 @@
       <a href="#practice" data-section="practice"><i class="icon icon-book" aria-hidden="true"></i>Practice</a>
       <a href="#history" data-section="history"><i class="icon icon-history" aria-hidden="true"></i>History</a>
     </nav>
+    {% include 'quizroom/theme_toggle.html' %}
   </aside>
 
-  <main class="main" id="screen" tabindex="-1"></main>
+  <main class="main" id="screen" tabindex="-1" data-csc311-study-url="{% url 'csc311_module_one' %}"></main>
   {{ question_banks|json_script:"question-banks" }}
   {{ archived_questions|json_script:"archived-questions" }}
 
