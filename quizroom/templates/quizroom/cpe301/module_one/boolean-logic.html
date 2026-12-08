@@ -1,0 +1,43 @@
+<p>Suppose a reading lamp has two switches. One design lights it only when <strong>both</strong> switches are on. Another lights it when <strong>either</strong> switch is on. <mark>Boolean logic</mark> gives us a precise way to describe each design. Each input and output has two possible values, 1 for true or 0 for false. A digital circuit that performs one of these operations is called a <strong>logic gate</strong>.</p>
+
+<h2>Read a truth table</h2>
+<p>A <mark>truth table</mark> lists the result for every possible input combination. <strong>NOT</strong> (¬) takes one input and flips it. This makes it a <strong>unary</strong> operator. <strong>AND</strong> (∧) and <strong>OR</strong> (∨) each take two inputs, so they are <strong>binary</strong> operators. AND needs both inputs to be 1. Inclusive OR needs at least one 1, including the case where both inputs are 1.</p>
+<table class="reader-table">
+  <caption>One row for each pair of switch positions</caption>
+  <thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">¬A</th><th scope="col">A ∧ B</th><th scope="col">A ∨ B</th></tr></thead>
+  <tbody>
+    <tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+    <tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+    <tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+    <tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+  </tbody>
+</table>
+<p>Read the second row from left to right. With A off and B on, reversing A gives 1. A lamp wired for AND stays off. A lamp wired for OR lights up. To build your own table for <em>n</em> independent inputs, count in binary from zero to list all <strong>2<sup>n</sup> rows</strong>. Add a column for each intermediate operation so you can check your working.</p>
+<details><summary>When would you use exclusive OR (XOR)?</summary><p>Use XOR when you want to detect that two bits differ. For inputs 00, 01, 10 and 11, the XOR results are <strong>0, 1, 1 and 0</strong>. Compare the last row with inclusive OR. Two switches that are both on give 1 for OR and 0 for XOR.</p></details>
+
+<div class="reader-callout reader-example">
+  <h2>Which operation comes first?</h2>
+  <p>Work inside <strong>parentheses</strong> first. Within each group, evaluate <strong>NOT, then AND, then OR</strong>. Take <code>¬A ∨ B ∧ C</code> with A = 0, B = 1 and C = 0.</p>
+  <ol class="reader-steps">
+    <li>Reverse A. Since A is 0, <strong>¬A = 1</strong>.</li>
+    <li>Evaluate the AND. Both inputs would have to be 1. Here <strong>B ∧ C = 1 ∧ 0 = 0</strong>.</li>
+    <li>Combine the two results. <strong>1 ∨ 0 = 1</strong>.</li>
+  </ol>
+  <p>Now move the parentheses to get <code>(¬A ∨ B) ∧ C</code>. The group gives 1, then 1 AND 0 gives <strong>0</strong>. The same inputs can give a different answer when you change the grouping.</p>
+</div>
+
+<h2>Apply the rule to a whole byte</h2>
+<p>A <mark>bitwise</mark> operation applies the same rule independently to each pair of bits in matching positions. A <strong>mask</strong> is a pattern chosen to select bits. To keep the low four bits of 2Dh, AND it with 0Fh.</p>
+<pre class="reader-calculation"><code>    0010 1101
+AND 0000 1111
+    ---------
+    0000 1101</code></pre>
+<p>Every upper bit meets a 0, so those positions become 0. Every lower bit meets a 1, so it keeps its old value. The result is <strong>0Dh</strong>, or 13. There are no carries between columns in a bitwise AND.</p>
+
+<h2>How one bit selects an input</h2>
+<p>A <mark>multiplexer</mark> is a digital switch. This one takes input bits X and Y, a selector bit S and produces one output Z. The lecture gives the rule <strong>Z = (Y ∧ S) ∨ (X ∧ ¬S)</strong>. Try each possible selector value.</p>
+<ul>
+  <li><strong>S = 0.</strong> The Y side gives Y AND 0 = 0. On the X side, NOT S is 1, so X AND 1 = X. The final OR gives <strong>Z = X</strong>.</li>
+  <li><strong>S = 1.</strong> The Y side gives Y AND 1 = Y. On the X side, NOT S is 0, so X AND 0 = 0. The final OR gives <strong>Z = Y</strong>.</li>
+</ul>
+<details><summary>X is 1 and Y is 0. What happens when S changes from 0 to 1?</summary><p>The output starts at <strong>1</strong> because S selects X. It drops to <strong>0</strong> when S selects Y. You can check the second result directly by substituting the three bits into the expression. Both AND terms become 0.</p></details>

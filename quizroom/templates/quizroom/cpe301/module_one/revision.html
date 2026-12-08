@@ -1,0 +1,45 @@
+<p>Try each question on paper, then open it to check your working. For number questions, write the <mark>base</mark>, the <mark>bit width</mark> and how the bits are being interpreted.</p>
+
+<details>
+  <summary>1. AL contains 9. Trace the instruction <code>ADD AL, 7</code> from assembly source to its effect on the CPU.</summary>
+  <p><strong>ADD</strong> is the mnemonic, <strong>AL</strong> is the destination register and <strong>7</strong> is an immediate operand. The assembler encodes the instruction in an object file. The linker resolves references when building the executable, and the loader places the program in memory. The CPU fetches the encoded instruction, decodes the operation and operands, then adds 7 to 9. AL now contains <strong>16 decimal</strong>, or <strong>10h</strong>.</p>
+</details>
+<details>
+  <summary>2. A compiler produces bytecode. A program on the student’s phone reads each bytecode instruction and performs it. Where did translation and interpretation occur?</summary>
+  <p>The compiler <strong>translated</strong> the source into bytecode. The program on the phone is <strong>interpreting</strong> that bytecode one instruction at a time. The bytecode belongs to the virtual machine’s instruction set. The phone’s physical processor runs the native instructions that implement the interpreter.</p>
+</details>
+<details>
+  <summary>3. A register displays 653 in octal. Write the value in hex and check it in decimal.</summary>
+  <p>Expand each octal digit to three bits. The groups are <code>110 101 011</code>. Regroup the same bits in fours from the right, padding the left group to get <code>0001 1010 1011</code>. The hex digits are <strong>1ABh</strong>. Octal gives 6 × 64 + 5 × 8 + 3 = <strong>427</strong>. Hex gives 1 × 256 + 10 × 16 + 11 = 427 as well.</p>
+</details>
+<details>
+  <summary>4. A device assigns a different unsigned binary ID to each of 260 seats. How many bits per ID are needed? How many whole bytes if each ID is stored separately?</summary>
+  <p>Eight bits give 2⁸ = 256 possible IDs, four too few. Nine bits give 2⁹ = 512 patterns, so <strong>9 bits</strong> is the smallest width. A separate whole-byte field must use <strong>2 bytes</strong> per ID because one byte holds only eight bits.</p>
+</details>
+<details>
+  <summary>5. Add 7Ah and 0Ch in an eight-bit register. Do unsigned carry and signed overflow occur?</summary>
+  <p>The low digits give A + C = 10 + 12 = 22 decimal. Write 6 and carry 1 into the high digit. The result is <strong>86h</strong>. The unsigned sum is 122 + 12 = 134, which fits in a byte, so there is <strong>no carry out of bit 7</strong>. As signed eight-bit integers, both inputs are positive and +134 exceeds +127. The stored byte decodes as 134 − 256 = −122, so <strong>signed overflow occurs</strong>.</p>
+</details>
+<details>
+  <summary>6. Use eight-bit one’s complement to work out 37 − 19. What changes when you reverse the operands?</summary>
+  <p>Write 37 as <code>0010 0101</code> and 19 as <code>0001 0011</code>. Invert 19 to get <code>1110 1100</code>, then add it to 37. The sum is <code>1 0001 0001</code>. Add the carry back into the low byte, giving <code>0001 0010</code>, or <strong>+18</strong>.</p>
+  <p>For 19 − 37, invert 37 to get <code>1101 1010</code> and add 19. This gives <code>1110 1101</code> with no carry out. Its sign bit is 1. Invert the byte to read its magnitude, <code>0001 0010</code>. The result is <strong>−18</strong>.</p>
+</details>
+<details>
+  <summary>7. Write −6 in four-bit sign and magnitude, one’s complement and two’s complement. Widen the two’s-complement answer to a byte.</summary>
+  <p>Start with +6 as <code>0110</code>. For sign and magnitude, keep the magnitude 110 and set the sign, giving <strong>1110</strong>. For one’s complement, invert all four bits of +6 to get <strong>1001</strong>. For two’s complement, add 1 to that inverted pattern to get <strong>1010</strong>. Sign extension copies its leading 1 to give <strong>1111 1010</strong> in a byte. As a check, FAh is unsigned 250, and 250 − 256 = −6.</p>
+</details>
+<details>
+  <summary>8. A display shows 72. Give the hex bytes for an unsigned binary integer, packed BCD and a null-terminated ASCII string.</summary>
+  <p>For one binary integer, 72 = 4 × 16 + 8, so the byte is <strong>48h</strong>. BCD encodes each decimal digit. The groups for 7 and 2 are <code>0111 0010</code>, giving <strong>72h</strong>. In ASCII the digits have codes 37h and 32h. With the terminator, the three bytes are <strong>37h 32h 00h</strong>.</p>
+</details>
+<details>
+  <summary>9. How much pixel storage does an uncompressed 16 × 10 bitmap need at four bits per pixel, with no row padding?</summary>
+  <p>There are 16 × 10 = 160 pixels. Each uses four bits, so the pixel data uses 160 × 4 = 640 bits, or <strong>80 bytes</strong>. Four bits can distinguish 16 pixel values. With a colour palette, each value can select one palette entry.</p>
+</details>
+<details>
+  <summary>10. An alarm sounds when a door is open AND monitoring is on, OR when a test button is pressed. Which input combinations sound it?</summary>
+  <p>Use D for door open, M for monitoring and T for the test button. The rule is <strong>(D ∧ M) ∨ T</strong>. If T = 1, the alarm sounds for all four possible pairs of D and M. If T = 0, only D = 1 and M = 1 sound it. That accounts for <strong>five of the eight</strong> possible input combinations.</p>
+</details>
+
+<p><a class="button" href="{% url 'home' %}#quiz/cpe301-ch01-full">Practice the Chapter 1 quiz <i class="icon icon-arrow" aria-hidden="true"></i></a></p>

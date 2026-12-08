@@ -1,0 +1,26 @@
+<p>The four bits <code>1011</code> have an unsigned value of 11. In signed two’s complement they mean −5. To read a negative number, first identify the <mark>number of bits</mark> and the <mark>representation</mark>.</p>
+
+<h2>Three ways to store −5 in four bits</h2>
+<dl class="reader-definitions">
+  <div><dt>Sign and magnitude · 1101</dt><dd>The leftmost bit is the sign, with 1 for negative. The remaining three bits give the magnitude. Five is <code>101</code>, so −5 becomes <code>1 101</code>. The range is −7 through +7. Both <code>0000</code> and <code>1000</code> represent zero.</dd></div>
+  <div><dt>One’s complement · 1010</dt><dd>Write +5 as <code>0101</code> and invert every bit. This also covers −7 through +7, with <code>0000</code> for positive zero and <code>1111</code> for negative zero.</dd></div>
+  <div><dt>Two’s complement · 1011</dt><dd>Invert <code>0101</code> to get <code>1010</code>, then add 1. The result is <code>1011</code>. There is one zero, freeing the pattern <code>1000</code> to represent −8. This is the signed integer representation used for x86 arithmetic.</dd></div>
+</dl>
+<p>For <strong>n-bit two’s complement</strong>, the minimum is <strong>−2<sup>n−1</sup></strong> and the maximum is <strong>2<sup>n−1</sup> − 1</strong>. A signed byte holds −128 through +127. The sign bit has a negative place value. In four bits the weights are −8, 4, 2 and 1, so <code>1011</code> gives −8 + 2 + 1 = −5.</p>
+
+<h2>Read a signed hex value and change its width</h2>
+<p>In an 8-bit quantity, <code>E5h</code> is <code>1110 0101</code>. Its sign bit is set. To find its magnitude, invert all eight bits to get <code>0001 1010</code> and add 1 to get <code>0001 1011</code>, which is 27. The signed value was <strong>−27</strong>. Another check is to read E5h as unsigned 229 and subtract 256.</p>
+<p>To preserve a signed value when widening it, copy its sign bit into each new position. This is <strong>sign extension</strong>. Thus 8-bit E5h becomes 16-bit <strong>FFE5h</strong> and still means −27. Extending with zeroes gives <strong>00E5h</strong>, which is +229 as a signed 16-bit value. A leading hex digit from 8 to F identifies a negative two’s-complement value only when it contains the sign bit of the stated width.</p>
+
+<div class="reader-callout reader-example">
+  <h2>Compute 18 − 45 in eight-bit two’s complement</h2>
+  <ol class="reader-steps">
+    <li>Write 18 as <code>0001 0010</code> and +45 as <code>0010 1101</code>.</li>
+    <li>Form −45. Invert +45 to get <code>1101 0010</code> and add 1 to get <code>1101 0011</code>.</li>
+    <li>Add 18 and −45. The stored result is <code>1110 0101</code>, or E5h. Reading it at the same width gives <strong>−27</strong>.</li>
+  </ol>
+</div>
+
+<h2>When does the carry come back?</h2>
+<p><strong>One’s-complement subtraction</strong> uses an end-around carry. For four-bit 5 − 3, complement <code>0011</code> to get <code>1100</code>. Add <code>0101 + 1100 = 1 0001</code>. Add the carry back to the low four bits, giving <code>0001 + 1 = 0010</code>, or 2.</p>
+<p>For <strong>two’s-complement subtraction</strong>, negate 3 by inverting and adding 1, giving <code>1101</code>. Now <code>0101 + 1101 = 1 0010</code>. Keep the four result bits <code>0010</code> and discard the carry out. Both methods give 2, but the treatment of the carry belongs to the representation you chose.</p>

@@ -116,6 +116,24 @@
 .reader-section li::marker { color: var(--green); font-weight: 650; }
 .reader-section a:not(.button) { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
 
+.reader-section code { font-family: ui-monospace, monospace; font-size: .93em; }
+.reader-calculation {
+  margin: 12px 0;
+  padding: 11px 14px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--lilac-ink);
+  line-height: 1.5;
+}
+.reader-table { width: 100%; margin: 14px 0; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.reader-table caption { padding-bottom: 6px; color: var(--green); text-align: start; font-weight: 670; }
+.reader-table th, .reader-table td { padding: 6px clamp(4px, 1.2vw, 12px); border-bottom: 1px solid var(--line); text-align: start; }
+.reader-table thead { background: var(--subtle); }
+.reader-table th { font-weight: 650; }
+.reader-section details + p { margin-top: 14px; }
+
 .reader-section mark {
   padding: 1px 4px;
   border-radius: 4px;

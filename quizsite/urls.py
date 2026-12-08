@@ -1,11 +1,17 @@
 from django.urls import path
 
-from quizroom.views import csc311_module_one, health, home
+from quizroom.study_guides import STUDY_GUIDES
+from quizroom.views import health, home, module_one
 
 
 urlpatterns = [
     path("", home, name="home"),
-    path("study/csc311/module-1/", csc311_module_one, name="csc311_module_one"),
-    path("study/csc311/module-1/<slug:topic>/", csc311_module_one, name="csc311_module_one_topic"),
     path("health/", health, name="health"),
 ]
+
+for course in STUDY_GUIDES:
+    prefix = f"study/{course}/module-1/"
+    urlpatterns += [
+        path(prefix, module_one, {"course": course}, name=f"{course}_module_one"),
+        path(f"{prefix}<slug:topic>/", module_one, {"course": course}, name=f"{course}_module_one_topic"),
+    ]

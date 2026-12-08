@@ -1,0 +1,26 @@
+<p>Long strings of bits are easy to miscopy. <mark>Octal</mark> groups binary digits in threes because 2³ = 8. <mark>Hexadecimal</mark>, usually called <strong>hex</strong>, groups them in fours because 2⁴ = 16. Each is a shorter way to write the same value. A debugger can display the byte in AL as <code>2D</code> even though the circuits hold eight bits.</p>
+<table class="reader-table">
+  <caption>Digits allowed in each base</caption>
+  <thead><tr><th scope="col">Base</th><th scope="col">Digits</th><th scope="col">Value of “10”</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Binary (2)</th><td>0, 1</td><td>2</td></tr>
+    <tr><th scope="row">Octal (8)</th><td>0–7</td><td>8</td></tr>
+    <tr><th scope="row">Decimal (10)</th><td>0–9</td><td>10</td></tr>
+    <tr><th scope="row">Hex (16)</th><td>0–9, A–F</td><td>16</td></tr>
+  </tbody>
+</table>
+<p>In hex, <strong>A, B, C, D, E, F</strong> stand for decimal <strong>10, 11, 12, 13, 14, 15</strong>. The symbol 8 is invalid in octal. In these notes, <code>2Dh</code> and <code>0x2D</code> both mean hexadecimal 2D. The first is an assembly convention and the second is common in languages such as Python.</p>
+
+<h2>Convert the same count three ways</h2>
+<ol class="reader-steps">
+  <li><strong>Binary to hex.</strong> Take <code>101101₂</code>. Starting at the right, group four bits at a time. Pad the group on the left with zeroes to get <code>0010 1101</code>. The groups have values 2 and 13, so write <strong>2Dh</strong>. Two hex digits show exactly one byte.</li>
+  <li><strong>Binary to octal.</strong> Group the same bits in threes, <code>101 101</code>. Each group is 5, so the answer is <strong>55₈</strong>.</li>
+  <li><strong>Check by place value.</strong> Hex 2D gives <strong>2 × 16 + 13 = 45</strong>. Octal 55 gives <strong>5 × 8 + 5 = 45</strong>. Reversing the steps also works. For instance, octal 7 always contributes the three-bit group <code>111</code>.</li>
+</ol>
+
+<div class="reader-callout reader-example">
+  <h2>Convert 298 from decimal to hex</h2>
+  <p>Divide 298 by 16. The quotient is 18 and the remainder is 10, so the rightmost digit is A. Divide 18 by 16 to get 1 remainder 2. Divide 1 by 16 to get 0 remainder 1. Read the digits back from the last remainder to the first to obtain <strong>12Ah</strong>.</p>
+  <p>Check it using the hex place values 256, 16 and 1. <strong>1 × 256 + 2 × 16 + 10 = 298</strong>.</p>
+</div>
+<details><summary>Write 9Ch in binary and octal.</summary><p>9 is <code>1001</code> and C is <code>1100</code>. The byte is <strong>1001 1100₂</strong>. Regroup it in threes from the right as <code>010 011 100</code> to get <strong>234₈</strong>. Both spell 156 in decimal.</p></details>

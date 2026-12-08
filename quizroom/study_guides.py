@@ -1,0 +1,38 @@
+STUDY_GUIDES = {
+    "cpe301": {
+        "course_code": "CPE 301",
+        "label": "Topic 1",
+        "description": "Basic Concepts covers assembly language, virtual machines, data representation and Boolean logic in Weeks 1–2.",
+        "topics": (
+            ("introduction", "Assembly language and its tools"),
+            ("virtual-machines", "Virtual machines and instruction execution"),
+            ("binary-and-storage", "Binary numbers and storage"),
+            ("octal-and-hex", "Octal and hexadecimal"),
+            ("arithmetic", "Arithmetic with a fixed number of bits"),
+            ("signed-integers", "Signed integers and complements"),
+            ("decimal-codes", "Binary-coded decimal"),
+            ("text-and-images", "Characters, strings and bitmaps"),
+            ("boolean-logic", "Boolean operations and truth tables"),
+            ("revision", "Revision questions"),
+            ("sources", "Course materials"),
+        ),
+    },
+    "csc311": {
+        "course_code": "CSC 311",
+        "label": "Module 1",
+        "description": "Information systems, from their history to how they work.",
+        "topics": (
+            ("introduction", "What is an information system?"),
+            ("history", "History of communication and information systems"),
+            ("data-information-knowledge", "Data, information and knowledge"),
+            ("quality", "Information quality and value"),
+            ("information-flow", "Decisions and information flow"),
+            ("critical-thinking", "Sources and critical thinking"),
+            ("components", "Systems and their components"),
+            ("classifications-and-models", "System types and models"),
+            ("system-performance", "System performance"),
+            ("revision", "Revision questions"),
+            ("sources", "Course materials"),
+        ),
+    },
+}

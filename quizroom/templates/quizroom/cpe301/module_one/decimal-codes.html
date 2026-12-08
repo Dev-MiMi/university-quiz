@@ -1,0 +1,17 @@
+<p>A calculator display shows <strong>45</strong>. It could store one binary integer for the whole value, or store a code for each decimal digit on the display. Those choices produce different bits.</p>
+<div class="reader-callout">
+  <p>In <mark>8421 binary-coded decimal (BCD)</mark>, each decimal digit gets its own four-bit group. Inside a group the bits have weights 8, 4, 2 and 1. The valid groups run from <code>0000</code> for 0 through <code>1001</code> for 9.</p>
+</div>
+<h2>Encode and decode a number</h2>
+<ol class="reader-steps">
+  <li><strong>Split the decimal digits.</strong> In 45, encode 4 as <code>0100</code> and 5 as <code>0101</code>. Together they give <strong>0100 0101</strong> in unsigned packed BCD.</li>
+  <li><strong>Check the interpretation.</strong> In ordinary binary, decimal 45 is <code>0010 1101</code> (2Dh). In BCD, the byte written 45h represents decimal digits 4 and 5. If that same byte is read as an ordinary binary integer, it means 4 × 16 + 5 = 69.</li>
+  <li><strong>Keep zero digits.</strong> In BCD, 305 is <code>0011 0000 0101</code>. The middle group holds a real decimal zero. A group such as <code>1101</code> cannot represent a single 8421 decimal digit because its value is 13.</li>
+</ol>
+<p>There are six four-bit patterns left over after encoding 0–9. This makes decimal digits easy to recover but uses space less efficiently for large integers. Ordinary binary addition also needs an adjustment to produce valid BCD digits. For example, 8 + 7 gives binary <code>1111</code>. Adding <code>0110</code> gives <code>1 0101</code>, a decimal carry of 1 and a units digit of 5. The BCD representation of 15 is <strong>0001 0101</strong>.</p>
+<details><summary>Why do the classroom notes call this code “8421” and also mention Excess-3?</summary><p>The digits in <strong>8421</strong> name the four position weights. For example, 5 uses the 4 and the 1, giving <code>0101</code>. The notes also name other weighted codes, including 2421. <strong>Excess-3</strong> follows a different rule. Add 3 to each decimal digit and then write that sum in four-bit binary. Thus digit 5 becomes 8, or <code>1000</code>. To decode it, read the four-bit value and subtract 3.</p></details>
+
+<h2>Packed, zoned and historical codes</h2>
+<p>In <strong>unsigned packed BCD</strong>, two digits fit in a byte. The computer-codes reading also shows an IBM <strong>signed packed decimal</strong> convention. Each digit takes one nibble and the last nibble holds a sign, commonly C for positive and D for negative. The bytes <code>34 5D</code> therefore encode −345. In the reading’s <strong>zoned decimal</strong> convention, each digit occupies a whole byte. The same −345 is <code>F3 F4 D5</code>. The D in the final byte supplies the sign.</p>
+<p>The readings also use the name BCD for a historical <strong>six-bit alphanumeric character code</strong> with zone and digit fields. Six bits allow 64 different symbols. In a question, look for whether the item being encoded is a decimal digit or a character from that historical set.</p>
+<details><summary>What does 1001 0010 represent in unsigned BCD? What about ordinary binary?</summary><p>The BCD digits are 9 and 2, giving <strong>92</strong>. As an unsigned binary byte the same pattern is 92h, which is 9 × 16 + 2 = <strong>146</strong>. The bit pattern alone cannot decide which meaning is intended.</p></details>

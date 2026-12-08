@@ -1,0 +1,28 @@
+<p>A <mark>character encoding</mark> gives a program rules for representing text. A debugger might show a memory byte as <code>41h</code>. Read as an unsigned integer, it is 65. Read as an ASCII character, it is the letter <strong>A</strong>.</p>
+
+<h2>ASCII and strings of digits</h2>
+<p><strong>ASCII</strong> stands for American Standard Code for Information Interchange. It assigns 128 values, numbered 0–127, using seven bits. A program commonly stores each in an eight-bit byte. Uppercase A is <code>41h</code> (65), lowercase a is <code>61h</code> (97), a space is <code>20h</code>, and the digit ‘0’ is <code>30h</code>. Some values control an action, such as line feed (<code>0Ah</code>). Older eight-bit extensions and Windows code pages can give the upper 128 values different meanings.</p>
+<table class="reader-table">
+  <caption>Three ways to store something displayed as 45</caption>
+  <thead><tr><th scope="col">Meaning</th><th scope="col">Bytes in hex</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">One binary integer</th><td><code>2D</code></td></tr>
+    <tr><th scope="row">Two packed BCD digits</th><td><code>45</code></td></tr>
+    <tr><th scope="row">ASCII text “45”</th><td><code>34 35</code></td></tr>
+  </tbody>
+</table>
+<p>A <strong>string</strong> is a sequence of characters. In a <strong>null-terminated</strong> ASCII string, an extra zero byte marks the end. “45” then occupies three bytes, <code>34 35 00</code>. The terminator <code>00h</code> and the printable digit ‘0’ (<code>30h</code>) are different byte values. To turn the text “45” into an integer, subtract the code for ‘0’ from each digit code to get 4 and 5, then calculate 4 × 10 + 5.</p>
+<p>A <strong>digit string</strong> can spell a number in any base. For decimal 45 you could send the hex text “2D”, which occupies two ASCII bytes, <code>32h 44h</code>. Sending “00101101” as ASCII uses eight bytes before a terminator, one for each visible digit. Sending the binary integer 45 takes one byte, <code>2Dh</code>. A receiver needs to know which format the sender used.</p>
+
+<h2>EBCDIC and Unicode</h2>
+<p><strong>EBCDIC</strong> stands for Extended Binary Coded Decimal Interchange Code. It is an IBM family of eight-bit character encodings. For example, in a common EBCDIC code page, uppercase A is <code>C1h</code> and ‘0’ is <code>F0h</code>. A <strong>collating sequence</strong> is an ordering of characters. Sorting by raw character codes can produce different orders. In ASCII ‘0’ comes before ‘A’. In this EBCDIC example ‘A’ comes before ‘0’.</p>
+<p><strong>Unicode</strong> gives characters code points that can be represented using encodings such as UTF-8, UTF-16 and UTF-32. For example, the precomposed letter <strong>ẹ</strong>, used in Yorùbá, is <code>U+1EB9</code>. Its UTF-8 encoding uses three bytes, <code>E1 BA B9</code>. Its UTF-16 representation uses one 16-bit unit, <code>1EB9</code>. UTF-16 uses two units for some other code points. UTF-32 uses one 32-bit unit per code point. The number of visible characters alone does not tell you the byte count.</p>
+
+<h2>Read bits as an image</h2>
+<p>A <mark>bitmap</mark> is a grid of picture elements called <strong>pixels</strong>. Suppose 1 means a dark pixel and 0 a light pixel. Each line below gives one row of a small image. The third row is dark all the way across.</p>
+<pre class="reader-calculation"><code>00100
+00100
+11111
+00100
+00100</code></pre>
+<p>This plus sign uses 5 × 5 × 1 = <strong>25 bits</strong> of pixel data. If the whole grid is packed continuously into bytes, you need four whole bytes. For a tightly packed, uncompressed image, the pixel data in bits is <strong>width × height × bits per pixel</strong>. A file may also store headers, a colour table or padding at the end of each row.</p>

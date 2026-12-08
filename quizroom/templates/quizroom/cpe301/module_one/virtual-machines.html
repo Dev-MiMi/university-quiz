@@ -1,0 +1,27 @@
+<p>A <mark>virtual machine</mark> in the Chapter 1 model is the machine a programmer sees at one level of a computer. It has a set of operations that make sense at that level. The levels below supply the work needed to perform them. This idea explains how an expression such as <code>total = a + b</code> can eventually cause electrical circuits to add two values.</p>
+
+<h2>The four levels used in the lecture</h2>
+<dl class="reader-definitions">
+  <div><dt>Level 4 · High-level language</dt><dd>The programmer describes a task using variables, expressions and functions. A compiler can turn one expression into several simpler operations.</dd></div>
+  <div><dt>Level 3 · Assembly language</dt><dd>The programmer sees named registers and instructions such as <code>ADD</code>. An assembler encodes these instructions.</dd></div>
+  <div><dt>Level 2 · Instruction set architecture (ISA)</dt><dd>The ISA defines what machine instructions do, which registers a program can use, and how the processor handles operands. An x86 processor must produce the result its ISA specifies for an encoded addition.</dd></div>
+  <div><dt>Level 1 · Digital logic</dt><dd>Gates, registers and their connections implement the operations. Electronic circuits hold the input bits, compute a sum and store the result.</dd></div>
+</dl>
+<p>The textbook also uses <strong>L0 and L1</strong> for a simpler two-language example. There L0 means the lower language and L1 the language built above it. The numbered four-level diagram gives actual names to the layers.</p>
+
+<h2>Translation and interpretation</h2>
+<p>With <strong>translation</strong>, a tool converts a program into another form before the translated code runs. An assembler translating an x86 routine is one example. With <strong>interpretation</strong>, a running program examines an instruction in the source or intermediate language and performs its operation, then goes on to the next.</p>
+<p>Both can appear in one system. A Java compiler translates source into <strong>bytecode</strong>, the instructions of the Java virtual machine. A JVM on the target computer can interpret the bytecode or compile frequently used parts into native machine code. The course’s <strong>8086 emulator</strong> is another example of software providing a machine’s behaviour, in this case the registers and instructions of the 8086.</p>
+
+<h2>What happens when the processor executes ADD?</h2>
+<p>In the <mark>von Neumann model</mark>, memory holds both program instructions and data. The CPU contains a <strong>control unit</strong> that directs the work, an <strong>arithmetic logic unit (ALU)</strong> that performs operations, and registers that hold values close to the ALU. Input and output devices exchange data with the system. The address, data and control buses carry locations, values and signals such as “read”.</p>
+<figure class="reader-diagram">
+  <figcaption>The instruction cycle for <code>ADD AL, 5</code></figcaption>
+  <ol>
+    <li><strong>Fetch.</strong> The instruction pointer identifies the next instruction. The CPU reads its bytes from memory.</li>
+    <li><strong>Decode.</strong> The control unit identifies addition, the AL register and the immediate value 5.</li>
+    <li><strong>Execute.</strong> The ALU adds the values. The CPU writes the result to AL, updates the arithmetic flags and continues.</li>
+  </ol>
+</figure>
+<p>In the classroom diagram, <strong>MAR</strong> means memory address register and <strong>MDR</strong> means memory data register. On a read, the address selects a location and the value from that location enters the MDR. On a write, the address selects the destination and the MDR supplies the value.</p>
+<p>During an instruction fetch in this model, the <strong>program counter (PC)</strong>, also called the instruction pointer, supplies the address. The instruction read from memory goes to the <strong>instruction register (IR)</strong> for decoding. The PC advances to the next instruction. A jump can then change the address that will be fetched next.</p>

@@ -1,0 +1,33 @@
+<p>A <mark>bit</mark> can hold 0 or 1. Digital circuits can reliably distinguish two signal states, so two symbols are enough to record a switch state. To record a count such as 45, we combine several bits and give each position a weight.</p>
+
+<h2>Read the positions from the right</h2>
+<p>The <strong>base</strong>, or radix, tells you how many digit values a system uses. Decimal uses ten. In decimal 45, the 4 contributes four tens and the 5 contributes five ones. Binary uses two. Starting at the right, its place values are <strong>1, 2, 4, 8, 16, 32, 64, 128</strong>. Moving one place left doubles the weight.</p>
+<div class="reader-callout reader-example">
+  <h2>Why does 0010 1101 mean 45?</h2>
+  <ol class="reader-steps">
+    <li>Read the bits from right to left. The rightmost bit is <strong>bit 0</strong> and has weight 1. The 1s in this byte occupy positions 0, 2, 3 and 5.</li>
+    <li>Add their weights. <strong>1 + 4 + 8 + 32 = 45</strong>. A 0 contributes nothing at its position.</li>
+    <li>Read the width separately. <code>101101</code> and <code>00101101</code> have the same unsigned value. The second spelling shows all eight bits of the register. The space in <code>0010 1101</code> groups the digits for reading.</li>
+  </ol>
+</div>
+<p>The <strong>least significant bit (LSB)</strong> is the rightmost bit. For an integer its weight is 1, so an LSB of 1 means an odd number. The <strong>most significant bit (MSB)</strong> is at the left of the stated width. In a byte it is bit 7, with unsigned weight 128.</p>
+
+<h2>Convert decimal back to binary</h2>
+<p>Repeatedly divide the whole number by 2 and keep each remainder. For 45, the quotients are 22, 11, 5, 2, 1 and 0. The remainders in that order are <code>1, 0, 1, 1, 0, 1</code>. The first remainder belongs in the ones position, so read the remainders backwards to get <strong>101101₂</strong>. The subscript 2 identifies the base. Checking the weights takes you back to 45.</p>
+
+<h2>How many values can fit?</h2>
+<p>Each extra bit doubles the possible patterns. For <strong>n bits</strong> there are <strong>2<sup>n</sup> patterns</strong>. Unsigned counting begins at zero, so the largest value is <strong>2<sup>n</sup> − 1</strong>. Eight bits give 256 patterns and can hold the integers 0 through 255.</p>
+<table class="reader-table">
+  <caption>x86 storage units</caption>
+  <thead><tr><th scope="col">Name</th><th scope="col">Bits</th><th scope="col">Bytes</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Nibble</th><td>4</td><td>½</td></tr>
+    <tr><th scope="row">Byte</th><td>8</td><td>1</td></tr>
+    <tr><th scope="row">Word</th><td>16</td><td>2</td></tr>
+    <tr><th scope="row">Doubleword</th><td>32</td><td>4</td></tr>
+    <tr><th scope="row">Quadword</th><td>64</td><td>8</td></tr>
+    <tr><th scope="row">Double quadword</th><td>128</td><td>16</td></tr>
+  </tbody>
+</table>
+<p>These are x86 names. For example, ten x86 words need <strong>10 × 2 = 20 bytes</strong>. In the textbook’s binary memory-size examples, 2<sup>10</sup> bytes is 1,024 bytes, also called a <strong>kibibyte (KiB)</strong>. A decimal kilobyte (kB) is 1,000 bytes. Use the unit definition given in a question.</p>
+<details><summary>How many bits do you need to label 40 different seats?</summary><p>Five bits give 32 patterns. Six give 64, enough for 40 labels. The smallest sufficient width is <strong>6 bits</strong>.</p></details>

@@ -1,0 +1,23 @@
+<p>A register has a fixed number of places. Before doing arithmetic, write down its <mark>width</mark> and the <mark>base</mark> you are using. The base determines when to carry or borrow. The width determines which digits the register can keep.</p>
+
+<h2>Add from the right</h2>
+<p>In binary, 0 + 0 gives 0 and 0 + 1 gives 1. For 1 + 1, write 0 and carry 1 to the next column because two is written <code>10₂</code>. If there is already a carry, 1 + 1 + 1 gives <code>11₂</code>. Write 1 and carry 1.</p>
+<div class="reader-callout reader-example">
+  <h2>Add 13 and 7 in a four-bit register</h2>
+  <pre class="reader-calculation"><code>  1101
++ 0111
+------
+ 10100</code></pre>
+  <ol class="reader-steps">
+    <li>At bit 0, 1 + 1 gives 0 with a carry. At bit 1, 0 + 1 + that carry gives 0 and another carry.</li>
+    <li>At bit 2, 1 + 1 + 1 gives 1 with a carry. At bit 3, 1 + 0 + 1 gives 0 with a final carry.</li>
+    <li>The full unsigned sum is 20. The register keeps the rightmost four bits, <strong>0100</strong>, and there is a <strong>carry out</strong> of 1. An unsigned four-bit register holds only 0 through 15.</li>
+  </ol>
+</div>
+
+<h2>Add and subtract in hex</h2>
+<p>For <strong>2Dh + 17h</strong>, add the low digits D and 7. Their decimal sum is 13 + 7 = 20, or one group of 16 with 4 left over. Write 4, carry 1 and add the high digits 2 + 1 + 1 = 4. The result is <strong>44h</strong>. Checking in decimal gives 45 + 23 = 68.</p>
+<p>For <strong>50h − 2Dh</strong>, the low digit 0 needs to subtract D. Borrow one group of 16 from the 5. The low digit now gives 16 − 13 = 3 and the high digit gives 4 − 2 = 2. The difference is <strong>23h</strong>, or 35 in decimal. In binary subtraction, a borrowed group is worth two in the next column to its right.</p>
+<p>Subtraction also measures a distance in memory. If one block starts at <code>0190h</code> and the next starts at <code>01ACh</code>, their starting addresses differ by <strong>1Ch = 28 bytes</strong>. A block filling that space occupies 28 byte positions, from <code>0190h</code> through <code>01ABh</code> inclusive.</p>
+
+<details><summary>Does a carry out tell you that a signed answer is wrong?</summary><p>Carry out answers a question about <strong>unsigned addition</strong>. For signed two’s-complement addition, overflow occurs when two operands with the same sign produce a stored result with the opposite sign. For example, four-bit <code>0111 + 0001 = 1000</code> has no carry out. Unsigned 7 + 1 fits, but signed four-bit +8 exceeds the maximum of +7.</p></details>

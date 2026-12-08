@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#19261f">
-  <title>{{ page.title }} | CSC 311 Module 1 | Quizroom</title>
+  <title>{{ page.title }} | {{ guide.course_code }} {{ guide.label }} | Quizroom</title>
   <script src="{% static 'quizroom/theme.js' %}"></script>
   <link rel="stylesheet" href="{% static 'quizroom/styles.css' %}">
   <link rel="stylesheet" href="{% static 'quizroom/study.css' %}">
@@ -32,9 +32,9 @@
     </div>
   </div>
 
-  <main class="reader-width reader-main" data-current-topic="{{ page.slug }}"{% if is_entry %} data-study-entry{% endif %}>
+  <main class="reader-width reader-main" data-course="{{ course }}" data-current-topic="{{ page.slug }}"{% if is_entry %} data-study-entry{% endif %}>
     <div class="reader-toolbar">
-      <p class="reader-course"><a href="{% url 'home' %}#course/csc311"><i class="icon icon-back" aria-hidden="true"></i> CSC 311</a><span aria-hidden="true">·</span> Module 1</p>
+      <p class="reader-course"><a href="{% url 'home' %}#course/{{ course }}"><i class="icon icon-back" aria-hidden="true"></i> {{ guide.course_code }}</a><span aria-hidden="true">·</span> {{ guide.label }}</p>
       {% if is_entry %}
         <a class="button button-secondary" id="resume-reading" hidden>Continue reading <i class="icon icon-arrow" aria-hidden="true"></i></a>
       {% endif %}

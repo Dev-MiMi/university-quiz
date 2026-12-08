@@ -1,16 +1,20 @@
 (() => {
-  const key = "quizroom.reading.csc311.module-1";
   const reader = document.querySelector("[data-current-topic]");
+  const key = `quizroom.reading.${reader.dataset.course}.module-1`;
   const currentTopic = reader.dataset.currentTopic;
   const isEntry = reader.hasAttribute("data-study-entry");
   const topicLinks = document.querySelectorAll("[data-study-topic]");
   const topics = new Map(Array.from(topicLinks, (link) => [link.dataset.studyTopic, link.href]));
   const readingTopics = [...topics.keys()].filter((topic) => topic !== "sources");
-  const linkedTopic = isEntry && topics.get(location.hash.slice(1));
+  if (isEntry) {
+    function followTopicHash() {
+      const linkedTopic = topics.get(location.hash.slice(1));
+      if (linkedTopic) location.replace(linkedTopic);
+      return Boolean(linkedTopic);
+    }
 
-  if (linkedTopic) {
-    location.replace(linkedTopic);
-    return;
+    if (followTopicHash()) return;
+    window.addEventListener("hashchange", followTopicHash);
   }
 
   const contents = document.querySelector("#guide-contents");

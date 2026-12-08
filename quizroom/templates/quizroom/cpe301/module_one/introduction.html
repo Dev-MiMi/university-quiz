@@ -1,0 +1,28 @@
+<p>Suppose a register holds a count of 40 students. Five more arrive. In Python you might write <code>count = count + 5</code>. In CPE 301 you look one level closer at the hardware. Where is the count held? Which instruction changes it? How large a result will fit?</p>
+<p><strong>Basic Concepts</strong> is the Chapter 1 reading for Weeks 1–2. We will follow the same count, 45, from an assembly instruction to the bits stored in memory and the characters shown on a screen.</p>
+
+<div class="reader-callout">
+  <p>A <mark>register</mark> is a small storage location inside the processor. <strong>Assembly language</strong> lets you express a processor’s instructions using readable names. <strong>Machine language</strong> is the binary encoding the processor can execute. This course uses the Intel x86 family, beginning with the 8086.</p>
+</div>
+
+<h2>Read an instruction</h2>
+<pre class="reader-calculation"><code>MOV AL, 40
+ADD AL, 5</code></pre>
+<ol class="reader-steps">
+  <li><strong>Load a starting value.</strong> <code>AL</code> is an 8-bit register on the 8086. <code>MOV AL, 40</code> copies the decimal value 40 into it.</li>
+  <li><strong>Do the arithmetic.</strong> In Intel syntax the destination comes first. <code>ADD AL, 5</code> adds 5 to the current contents of AL and stores 45 back in AL. The 5 is an <strong>immediate</strong>, a value written in the instruction itself.</li>
+  <li><strong>Identify the parts.</strong> <code>ADD</code> is a <strong>mnemonic</strong>, the name a programmer writes for an operation. The <strong>opcode</strong> is the part of a machine instruction that identifies the operation. <code>AL</code> and <code>5</code> are <strong>operands</strong>, the items the operation uses.</li>
+</ol>
+<p>An ordinary assembly instruction generally maps to one machine instruction. A high-level statement can require several instructions. Assembly source can also contain a <strong>label</strong> that names a location, a <strong>comment</strong> that explains the code to a reader, or a <strong>directive</strong> that tells the assembler how to lay out the program. For example, <code>count BYTE 40</code> reserves one byte and gives it an initial value.</p>
+<p>For a concrete machine encoding, the two x86 bytes <code>B0h 28h</code> mean <code>MOV AL, 40</code>. B0h identifies the instruction that loads an immediate byte into AL. The next byte, 28h, supplies the value, since 2 × 16 + 8 = 40.</p>
+
+<h2>How the source becomes a running program</h2>
+<dl class="reader-definitions">
+  <div><dt>Assembler</dt><dd>Reads the assembly source and encodes its instructions in an object file. The file can still refer to routines defined elsewhere.</dd></div>
+  <div><dt>Linker</dt><dd>Combines object files and any needed library routines. It connects references to their definitions and can produce an executable.</dd></div>
+  <div><dt>Loader</dt><dd>Places the executable in memory and transfers control to its starting point.</dd></div>
+  <div><dt>Debugger</dt><dd>Lets you pause and step through a running program. To check the example, inspect AL after each instruction. Its decimal value should change from 40 to 45.</dd></div>
+</dl>
+
+<h2>When is assembly a good choice?</h2>
+<p>A device driver may need an instruction specific to its processor. An embedded device might have so little memory that the size of a routine matters. Assembly gives the programmer control over those details. It also ties the code to an <strong>instruction set</strong>. Moving x86 code to an ARM processor usually requires rewriting that part. A team building a large application for many devices can keep most of it in a high-level language and use assembly where measurement or hardware requirements justify it.</p>

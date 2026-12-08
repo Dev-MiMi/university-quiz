@@ -1,6 +1,7 @@
 const screen = document.querySelector("#screen");
 const navigation = document.querySelectorAll("[data-section]");
 const heroArt = document.querySelector("#hero-art").innerHTML;
+const studyGuides = JSON.parse(document.querySelector("#study-guides").textContent);
 const banks = JSON.parse(document.querySelector("#question-banks").textContent);
 const archivedQuestions = JSON.parse(document.querySelector("#archived-questions").textContent);
 const withAnswer = (question) => ({ ...question, correct: question.correct_index });
@@ -166,15 +167,16 @@ function practiceLink() {
 }
 
 function studyGuide(course) {
-  if (course.id !== "csc311") return "";
+  const guide = studyGuides[course.id];
+  if (!guide) return "";
 
   return `<section class="study-guide-card" aria-labelledby="study-guide-heading">
     <span class="topic-icon tone-lilac" aria-hidden="true">${icon("notebook")}</span>
     <div class="study-guide-copy">
-      <h2 id="study-guide-heading">Module 1 study guide</h2>
-      <p>Information systems, from their history to how they work.</p>
+      <h2 id="study-guide-heading">${escapeHtml(guide.label)} study guide</h2>
+      <p>${escapeHtml(guide.description)}</p>
     </div>
-    ${buttonLink(escapeHtml(screen.dataset.csc311StudyUrl), "Read Module 1", "arrow")}
+    ${buttonLink(escapeHtml(guide.url), `Read ${escapeHtml(guide.label)}`, "arrow")}
   </section>`;
 }
 

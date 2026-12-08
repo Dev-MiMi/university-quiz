@@ -27,7 +27,8 @@
     {% include 'quizroom/theme_toggle.html' %}
   </aside>
 
-  <main class="main" id="screen" tabindex="-1" data-csc311-study-url="{% url 'csc311_module_one' %}"></main>
+  <main class="main" id="screen" tabindex="-1"></main>
+  {{ study_guides|json_script:"study-guides" }}
   {{ question_banks|json_script:"question-banks" }}
   {{ archived_questions|json_script:"archived-questions" }}
 
