@@ -36,6 +36,7 @@ TEMPLATES = [
 ]
 STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
+TEXTBOOK_DIRECTORY = os.environ.get("QUIZROOM_TEXTBOOK_DIR")
 if not DEBUG:
     STORAGES = {
         "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},

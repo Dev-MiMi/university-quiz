@@ -173,10 +173,10 @@ function studyGuide(course) {
   return `<section class="study-guide-card" aria-labelledby="study-guide-heading">
     <span class="topic-icon tone-lilac" aria-hidden="true">${icon("notebook")}</span>
     <div class="study-guide-copy">
-      <h2 id="study-guide-heading">${escapeHtml(guide.label)} study guide</h2>
+      <h2 id="study-guide-heading">${escapeHtml(guide.label)} textbook reading</h2>
       <p>${escapeHtml(guide.description)}</p>
     </div>
-    ${buttonLink(escapeHtml(guide.url), `Read ${escapeHtml(guide.label)}`, "arrow")}
+    ${buttonLink(escapeHtml(guide.url), "Read the textbook", "arrow")}
   </section>`;
 }
 

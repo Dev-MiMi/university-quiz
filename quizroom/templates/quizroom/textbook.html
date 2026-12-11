@@ -1,0 +1,86 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#19261f">
+  <title>{{ guide.course_code }} {{ guide.label }} | {{ book.title }} | Quizroom</title>
+  <script src="{% static 'quizroom/theme.js' %}"></script>
+  <link rel="stylesheet" href="{% static 'quizroom/styles.css' %}">
+  <link rel="stylesheet" href="{% static 'quizroom/study.css' %}">
+  <link rel="stylesheet" href="{% static 'quizroom/textbook.css' %}">
+  <script type="module" src="{% static 'quizroom/textbook.mjs' %}"></script>
+  <script type="module" src="{% static 'quizroom/highlights.mjs' %}"></script>
+</head>
+<body>
+  <a class="skip-link" href="#book-heading">Skip to textbook</a>
+  <header class="reader-header">
+    <div class="reader-width reader-header-inner">
+      <a class="brand" href="{% url 'home' %}" aria-label="Quizroom home"><span class="brand-mark" aria-hidden="true"><i class="icon icon-cards"></i></span><span>quizroom<span class="brand-period">.</span></span></a>
+      {% include 'quizroom/theme_toggle.html' %}
+    </div>
+  </header>
+  <div class="reader-progress" id="book-progress" hidden>
+    <div class="reader-width reader-progress-inner">
+      <label for="pages-read">Reading progress</label>
+      <progress id="pages-read" max="100" value="0"></progress><span id="percent-read" aria-hidden="true">0%</span>
+      <a href="#book-contents" id="show-book-contents">Contents</a>
+    </div>
+  </div>
+  <main class="reader-width reader-main" id="book-reader" data-course="{{ course }}" data-library="{% static 'quizroom/vendor/pdfjs-4.10.38/pdf.min.mjs' %}" data-worker="{% static 'quizroom/vendor/pdfjs-4.10.38/pdf.worker.min.mjs' %}">
+    <div class="reader-toolbar">
+      <p class="reader-course"><a href="{% url 'home' %}#course/{{ course }}"><i class="icon icon-back" aria-hidden="true"></i>{{ guide.course_code }}</a><span aria-hidden="true">·</span>{{ guide.label }}</p>
+      <a id="book-resume" class="button button-secondary" hidden></a>
+    </div>
+    <div class="reader-layout">
+      <aside class="reader-sidebar">
+        <details id="book-contents" class="reader-contents">
+          <summary>Contents</summary>
+          <nav aria-label="Textbook sections">
+            <ol>
+              {% for title, first, last in book.sections %}
+                <li><a href="?page={{ first }}" data-book-page="{{ first }}" data-last="{{ last }}"{% if first <= page.number and page.number <= last %} aria-current="location"{% endif %}>{{ title }} <small>p{% if first != last %}p{% endif %}. {{ first }}{% if first != last %}–{{ last }}{% endif %}</small></a></li>
+              {% endfor %}
+            </ol>
+          </nav>
+          <p class="reader-progress-note">{{ book.scope }}</p>
+        </details>
+      </aside>
+      <div class="reader-column">
+        <article class="book-panel" aria-labelledby="book-heading">
+          <header class="book-heading">
+            <p>{{ book.credit }}</p>
+            <h1 id="book-heading" tabindex="-1">{{ book.title }}</h1>
+            <p id="book-section">{{ page.section }}</p>
+          </header>
+          <nav class="book-nav" aria-label="Textbook pages">
+            <a class="button button-secondary" id="previous-page"{% if previous_page %} href="?page={{ previous_page.number }}" rel="prev"{% else %} aria-disabled="true"{% endif %}>Previous</a>
+            <span id="print-folio" aria-live="polite">Printed p. {{ page.number }}</span>
+            <a class="button" id="next-page"{% if next_page %} href="?page={{ next_page.number }}" rel="next"{% else %} aria-disabled="true"{% endif %}>Next</a>
+          </nav>
+          <div class="book-options">
+            <label id="zoom-control" hidden>Zoom <select id="book-zoom"><option value="1">Fit width</option><option value="1.5">150%</option><option value="2">200%</option><option value="2.5">250%</option></select></label>
+            <button type="button" class="text-button" id="show-highlights" hidden>Highlights (<span id="highlight-count">0</span>)</button>
+            <a id="open-original" href="{{ open_url }}">Open PDF</a>
+          </div>
+          <p class="book-status" id="book-status" role="status" hidden></p>
+          <noscript><p class="book-status">Open the PDF to read this passage. Printed page {{ page.number }} is page {{ page.source }} in the full PDF.</p></noscript>
+          <div id="book-window" class="book-window" aria-label="Textbook page" tabindex="0"></div>
+          <div id="selection-actions" class="selection-actions" hidden>
+            <button type="button" class="button" id="highlight-selection">Highlight or add a note</button>
+          </div>
+          <p id="book-position" class="book-position">Reading page {{ page_number }} of {{ pages|length }} · Full PDF page {{ page.source }}</p>
+          <details class="book-source">
+            <summary>Textbook file</summary>
+            <p>Read from the shared textbook or choose the full book or the Quizroom selection saved on your device.</p>
+            <a href="{{ original_url }}">Open the full textbook in Drive</a>
+            <label id="choose-label" hidden>Choose a PDF from this device <input type="file" id="choose-book" accept=".pdf,application/pdf"></label>
+          </details>
+        </article>
+      </div>
+    </div>
+  </main>
+  {% include 'quizroom/highlights.html' %}
+  {{ reader_data|json_script:"textbook-data" }}
+</body>
+</html>

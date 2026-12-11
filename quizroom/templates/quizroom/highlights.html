@@ -1,0 +1,29 @@
+<dialog id="highlight-editor" class="book-dialog" aria-labelledby="highlight-title">
+  <form id="highlight-form">
+    <h2 id="highlight-title">Save highlight</h2>
+    <blockquote id="selected-words"></blockquote>
+    <fieldset class="highlight-colors">
+      <legend>Highlight colour</legend>
+      <label><input type="radio" name="highlight-color" value="yellow" checked><i data-color="yellow"></i>Yellow</label>
+      <label><input type="radio" name="highlight-color" value="green"><i data-color="green"></i>Green</label>
+      <label><input type="radio" name="highlight-color" value="pink"><i data-color="pink"></i>Pink</label>
+      <label><input type="radio" name="highlight-color" value="blue"><i data-color="blue"></i>Blue</label>
+    </fieldset>
+    <label for="highlight-note">Note or research question <small>(optional)</small></label>
+    <textarea id="highlight-note" rows="3"></textarea>
+    <p id="annotation-error" role="alert" hidden></p>
+    <div class="highlight-actions">
+      <button type="submit" class="button">Save</button>
+      <button type="button" class="button button-secondary" id="cancel-highlight">Cancel</button>
+      <button type="button" class="text-button" id="delete-highlight" hidden>Delete highlight</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="saved-highlights" class="book-dialog" aria-labelledby="saved-title">
+  <div class="highlight-list-heading">
+    <h2 id="saved-title">{{ guide.course_code }} highlights</h2>
+    <button type="button" class="button button-secondary" id="close-highlights">Close</button>
+  </div>
+  <p id="highlight-hint">Select words on a textbook page, then choose “Highlight or add a note”. Your highlights are saved in this browser.</p>
+  <ol id="highlight-list"></ol>
+</dialog>
