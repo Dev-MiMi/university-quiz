@@ -34,6 +34,38 @@ function readSaved() {
   document.querySelector("#highlight-count").textContent = items.size;
 }
 
+// Text offsets keep marks attached to words as an online passage reflows on a phone.
+function anchoredRange(text, item) {
+  if (!Number.isInteger(item.start)) return null;
+  const contents = text.textContent;
+  let start = item.start;
+  if (contents.slice(start, start + item.quote.length) !== item.quote) {
+    start = contents.indexOf(item.quote);
+    if (start < 0 || contents.indexOf(item.quote, start + 1) >= 0) return null;
+  }
+  const end = start + item.quote.length;
+  const walker = document.createTreeWalker(text, NodeFilter.SHOW_TEXT);
+  const range = document.createRange();
+  let position = 0;
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    const next = position + node.length;
+    if (start >= position && start < next) range.setStart(node, start - position);
+    if (end > position && end <= next) {
+      range.setEnd(node, end - position);
+      return range;
+    }
+    position = next;
+  }
+  return null;
+}
+
+function markRects(item, sheet) {
+  const text = sheet.querySelector(".web-text");
+  if (!text) return item.rects;
+  const range = anchoredRange(text, item);
+  return range ? rectangleList(range, sheet) : [];
+}
+
 function drawMarks() {
   const sheet = pane.querySelector(".book-sheet");
   if (!sheet) return;
@@ -48,7 +80,7 @@ function drawMarks() {
   let target;
   for (const item of items.values()) {
     if (item.page !== Number(pane.dataset.page)) continue;
-    for (const [x, y, width, height] of item.rects) {
+    for (const [x, y, width, height] of markRects(item, sheet)) {
       const mark = document.createElement("i");
       mark.className = "book-mark";
       mark.dataset.color = item.color;
@@ -102,6 +134,14 @@ function captureSelection() {
       const rects = rectangleList(range, text.parentElement);
       if (rects.length) {
         captured = {page: Number(pane.dataset.page), quote, rects, color: "yellow", note: ""};
+        if (text.classList.contains("web-text")) {
+          const before = range.cloneRange();
+          before.selectNodeContents(text);
+          before.setEnd(range.startContainer, range.startOffset);
+          const exact = range.cloneContents().textContent;
+          captured.quote = exact.trim();
+          captured.start = before.cloneContents().textContent.length + exact.length - exact.trimStart().length;
+        }
       }
     }
   }
@@ -166,7 +206,7 @@ function showList() {
     swatch.dataset.color = item.color;
     const quote = document.createElement("p");
     quote.textContent = item.quote;
-    li.append(swatch, `Printed p. ${item.page} · ${item.color}`, quote);
+    li.append(swatch, `${reader.dataset.pageLabel} ${item.page} · ${item.color}`, quote);
     if (item.note) {
       const comment = document.createElement("p");
       comment.textContent = item.note;
@@ -200,6 +240,10 @@ actions.addEventListener("pointerdown", event => event.preventDefault());
 document.querySelector("#highlight-selection").addEventListener("click", () => { if (selection) openEditor(selection); });
 pane.addEventListener("bookpagechange", () => { actions.hidden = true; selection = null; });
 pane.addEventListener("bookpagerendered", drawMarks);
+if (reader.dataset.web === "true") {
+  new ResizeObserver(drawMarks).observe(pane);
+  pane.addEventListener("load", drawMarks, true);
+}
 pane.addEventListener("click", event => {
   if (!window.getSelection()?.isCollapsed) return;
   const sheet = pane.querySelector(".book-sheet");

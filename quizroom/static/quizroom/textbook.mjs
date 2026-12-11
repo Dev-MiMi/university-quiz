@@ -11,7 +11,7 @@ const fileOptions = document.querySelector(".book-source");
 const sourceLink = document.querySelector("#open-original");
 const progressKey = `quizroom.reading.${data.course}.textbook-${data.module}`;
 const isEntry = () => !new URL(location.href).searchParams.has("page");
-const library = import(reader.dataset.library).then(module => {
+const library = !data.web && import(reader.dataset.library).then(module => {
   module.GlobalWorkerOptions.workerSrc = reader.dataset.worker;
   return module;
 });
@@ -23,6 +23,7 @@ let loadingTask;
 let fileUrl;
 let renderVersion = 0;
 let activeRender;
+let passageRequest;
 let sourceVersion = 0;
 let paneWidth = 0;
 
@@ -80,9 +81,9 @@ function setPageLink(selector, targetIndex) {
 function updateLinks() {
   const page = pages[index];
   document.querySelector("#book-section").textContent = page.section;
-  document.querySelector("#print-folio").textContent = (data.packet ? "Page " : "Printed p. ") + page.number;
+  document.querySelector("#print-folio").textContent = (data.web || data.packet ? "Page " : "Printed p. ") + page.number;
   document.querySelector("#book-position").textContent =
-    `Reading page ${index + 1} of ${pages.length}` + (data.packet ? "" : ` · Full PDF page ${page.source}`);
+    `Reading page ${index + 1} of ${pages.length}` + (data.web || data.packet ? "" : ` · Full PDF page ${page.source}`);
   setPageLink("#previous-page", index - 1);
   setPageLink("#next-page", index + 1);
   for (const link of contents.querySelectorAll("[data-book-page]")) {
@@ -94,18 +95,19 @@ function updateLinks() {
   }
   const useSelection = (fileUrl || book) ? isSelection : Boolean(data.selection);
   const url = fileUrl || (useSelection ? data.selection : data.original);
-  sourceLink.href = url + "#page=" + (useSelection ? index + 1 : page.source);
+  sourceLink.href = data.web ? page.url + "#" + page.anchor : url + "#page=" + (useSelection ? index + 1 : page.source);
   updateProgress();
 }
 
 function cancelRender() {
   renderVersion++;
   activeRender?.cancel();
+  passageRequest?.abort();
 }
 
 async function renderPage() {
   cancelRender();
-  if (!book) return;
+  if (!book && !data.web) return;
   const version = renderVersion;
   const current = pages[index];
   pane.replaceChildren();
@@ -114,6 +116,19 @@ async function renderPage() {
   pane.setAttribute("aria-busy", "true");
   report("Opening page " + current.number + "…");
   try {
+    if (data.web) {
+      passageRequest = new AbortController();
+      const {loadPassage} = await import(reader.dataset.passageReader);
+      if (version !== renderVersion) return;
+      const sheet = await loadPassage(current, passageRequest.signal);
+      if (version !== renderVersion) return;
+      pane.replaceChildren(sheet);
+      pane.setAttribute("aria-busy", "false");
+      pane.dispatchEvent(new Event("bookpagerendered"));
+      report("");
+      recordPage();
+      return;
+    }
     const page = await book.getPage(isSelection ? index + 1 : current.source);
     if (version !== renderVersion) return;
     const base = page.getViewport({scale: 1});
@@ -168,7 +183,7 @@ async function renderPage() {
     if (version !== renderVersion) return;
     pane.setAttribute("aria-busy", "false");
     if (!pane.firstChild) {
-      report("This page could not be displayed. Open the PDF or choose a copy from your device.");
+      report(data.web ? "The textbook did not load. Use Open in textbook, or reload to try again." : "This page could not be displayed. Open the PDF or choose a copy from your device.");
       fileOptions.open = true;
     }
   }
@@ -264,15 +279,16 @@ contents.open = wide.matches || location.hash === "#book-contents";
 wide.addEventListener("change", () => { contents.open = wide.matches; });
 document.querySelector("#show-book-contents").addEventListener("click", () => { contents.open = true; });
 zoom.addEventListener("change", renderPage);
-document.querySelector("#choose-label").hidden = false;
+document.querySelector("#choose-label").hidden = Boolean(data.web);
 document.querySelector("#choose-book").addEventListener("change", event => {
   const file = event.target.files[0];
   if (file) loadBook(file);
 });
 new ResizeObserver(entries => {
   const width = Math.round(entries[0].contentRect.width);
-  if (paneWidth && paneWidth !== width) renderPage();
+  if (!data.web && paneWidth && paneWidth !== width) renderPage();
   paneWidth = width;
 }).observe(reader.querySelector(".book-panel"));
 updateLinks();
-loadBook();
+if (data.web) renderPage();
+else loadBook();

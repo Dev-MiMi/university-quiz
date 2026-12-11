@@ -1,5 +1,9 @@
 """Course sources and assigned readings. Textbook ranges use printed page numbers."""
 
+from .numerical_readings import READINGS as NUMERICAL_READINGS
+from .structure_readings import READINGS as STRUCTURE_READINGS
+
+
 COURSES = {
     "cpe301": {
         "code": "CPE 301",
@@ -25,17 +29,28 @@ COURSES = {
         "pdf_bytes": 24300628,
         "fingerprint": "a285cabd3aadf8658278506abf61e219",
     },
+    "csc307": {
+        "code": "CSC 307", "name": "Numerical Computations I", "unit": "Topic",
+        "title": "Fundamentals of Numerical Computation",
+        "credit": "Tobin A. Driscoll and Richard J. Braun · MATLAB edition",
+    },
     "csc315": {
         "code": "CSC 315",
         "name": "Data Structures and Analysis of Algorithms",
         "unit": "Topic",
         "title": "CSC 315 lecture readings",
+        "catalog_title": "Computer Algorithms (Baase and Van Gelder), lectures and C/C++ practicals",
+        "further_reading": (
+            "Design and Analysis of Algorithms · S. R. Jena and S. Patro",
+            "Computer Algorithms: Introduction to Design and Analysis · Sara Baase and Allen Van Gelder",
+        ),
         "credit": "Lectures 1a and 1b · supplementary CSC 305 slides",
     },
 }
 
 
 READINGS = {
+    "csc307": NUMERICAL_READINGS,
     "cpe301": {
         1: {
             "title": "Basic concepts",
@@ -275,11 +290,14 @@ READINGS = {
                 ("Worked CSC 305 SQL exercise", "https://drive.google.com/file/d/1mXcbAgJgxH_qAbYKS5ryFPJh3Nbdhi59/view"),
             ),
         },
+        **STRUCTURE_READINGS,
     },
 }
 
 
 def reading_pages(course, reading):
+    if "web_pages" in reading:
+        return reading["web_pages"]
     offset = COURSES[course].get("pdf_offset", 0)
     clips = reading.get("clips", {})
     return [
@@ -294,4 +312,5 @@ def selection_name(course, module):
 
 
 def selection_title(course, module):
-    return f'{course.upper()} · {COURSES[course]["title"]} · Assigned Topic {module} reading'
+    title = READINGS[course][module].get("source_title", COURSES[course]["title"])
+    return f"{course.upper()} · {title} · Assigned Topic {module} reading"
