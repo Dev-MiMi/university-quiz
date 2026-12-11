@@ -190,8 +190,7 @@ async function loadBook(file) {
     if (version !== sourceVersion) return;
     loadingTask = getDocument({
       url: fileUrl || data.selection || data.download,
-      isEvalSupported: false, enableXfa: false, disableAutoFetch: true,
-      disableStream: true, rangeChunkSize: 262144,
+      isEvalSupported: false, enableXfa: false,
     });
     const loaded = await loadingTask.promise;
     if (version !== sourceVersion) return;

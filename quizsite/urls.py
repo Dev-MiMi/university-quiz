@@ -1,7 +1,7 @@
 from django.urls import path
 
 from quizroom.study_guides import STUDY_GUIDES
-from quizroom.views import health, home, module_one, textbook, textbook_file
+from quizroom.views import health, home, module_one, textbook, textbook_file, textbook_source
 
 
 urlpatterns = [
@@ -14,6 +14,7 @@ for course in STUDY_GUIDES:
     urlpatterns += [
         path(prefix, textbook, {"course": course}, name=f"{course}_module_one"),
         path(f"{prefix}selection.pdf", textbook_file, {"course": course}, name=f"{course}_textbook_file"),
+        path(f"{prefix}source.pdf", textbook_source, {"course": course}, name=f"{course}_textbook_source"),
         path(f"{prefix}notes/", module_one, {"course": course}, name=f"{course}_notes"),
         path(f"{prefix}<slug:topic>/", module_one, {"course": course}, name=f"{course}_module_one_topic"),
     ]

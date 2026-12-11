@@ -1,10 +1,13 @@
 import json
 from pathlib import Path
+from urllib.error import URLError
+from urllib.request import Request, urlopen
 
 from django.conf import settings
 from django.http import FileResponse, Http404, HttpResponse
 from django.shortcuts import render
 from django.urls import reverse
+from django.views.decorators.http import require_safe
 
 from .study_guides import STUDY_GUIDES
 from .textbooks import TEXTBOOKS, reading_pages
@@ -73,6 +76,30 @@ def textbook_file(request, course):
     return response
 
 
+@require_safe
+def textbook_source(request, course):
+    """Stream the course's shared source PDF through the site's own origin."""
+    book = TEXTBOOKS[course]
+    url = f'https://drive.usercontent.google.com/download?id={book["drive_id"]}&export=download&confirm=t'
+    headers = {"Accept-Encoding": "identity", "User-Agent": "Quizroom/1.0"}
+    try:
+        source = urlopen(Request(url, method=request.method, headers=headers), timeout=20)
+    except (URLError, OSError):
+        return HttpResponse("The shared textbook is unavailable.", status=502, content_type="text/plain")
+
+    if source.status != 200 or source.headers.get("Content-Length") != str(book["pdf_bytes"]):
+        source.close()
+        return HttpResponse("The source PDF did not match this edition.", status=502, content_type="text/plain")
+    response_headers = {"Accept-Ranges": "none", "Content-Length": str(book["pdf_bytes"]),
+                        "Cache-Control": "private, max-age=86400"}
+    if request.method == "HEAD":
+        source.close()
+        return HttpResponse(headers=response_headers, content_type="application/pdf")
+    response = FileResponse(source, headers=response_headers, content_type="application/pdf")
+    response.block_size = 65536
+    return response
+
+
 def textbook(request, course):
     book = TEXTBOOKS[course]
     pages = reading_pages(book)
@@ -84,7 +111,7 @@ def textbook(request, course):
 
     drive_id = book["drive_id"]
     original = f"https://drive.google.com/file/d/{drive_id}/view"
-    download = f"https://drive.usercontent.google.com/download?id={drive_id}&export=download&confirm=t"
+    download = reverse(f"{course}_textbook_source")
     selection = reverse(f"{course}_textbook_file") if _selection_file(course) else None
     return render(request, "quizroom/textbook.html", {
         "course": course,

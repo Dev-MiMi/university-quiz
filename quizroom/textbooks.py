@@ -7,6 +7,7 @@ TEXTBOOKS = {
         "drive_id": "1lSOOrdohWYqxEg0F33mOvXg_R_QH0E_9",
         "pdf_offset": 35,
         "full_length": 873,
+        "pdf_bytes": 12061106,
         "fingerprint": "2f7d8d2f97904cfd7d50a8a0201fe442",
         "scope": "Chapter 1, Basic Concepts, sections 1.1–1.4. The reading ends after the Boolean expressions section review on printed page 26.",
         "sections": (
@@ -26,6 +27,7 @@ TEXTBOOKS = {
         "drive_id": "1IWIFp9SApjertLrAbXdoYYmt3ajy8W90",
         "pdf_offset": 47,
         "full_length": 705,
+        "pdf_bytes": 24300628,
         "fingerprint": "a285cabd3aadf8658278506abf61e219",
         "scope": "Chapter 1 supplies the core reading. Chapters 2, 6, 7 and 12 supply the passages on organizational boundaries, communication, Internet history and models. Figure 1.8 and Table 7.1 are the book’s two timelines. The lecture’s Pascal and Hollerith chronology and its four-part classification of models have no matching account in this edition.",
         "sections": (
