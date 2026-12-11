@@ -6,11 +6,13 @@ from urllib.request import Request, urlopen
 from django.conf import settings
 from django.http import FileResponse, Http404, HttpResponse
 from django.shortcuts import render
+from django.templatetags.static import static
 from django.urls import reverse
 from django.views.decorators.http import require_safe
 
+from .pdf_selections import SourceUnavailable, cached_selection, source_url
 from .study_guides import STUDY_GUIDES
-from .textbooks import TEXTBOOKS, reading_pages
+from .textbooks import COURSES, READINGS, reading_pages, selection_name, selection_title
 
 
 BANK_DIRECTORY = Path(__file__).with_name("question_banks")
@@ -25,11 +27,15 @@ def home(request):
         "archived_questions": archived_questions,
         "study_guides": {
             course: {
-                "label": guide["label"],
-                "description": f'{TEXTBOOKS[course]["title"]} · {TEXTBOOKS[course]["credit"]}',
-                "url": reverse(f"{course}_module_one"),
+                "code": source["code"], "name": source["name"], "source": source["title"],
+                "readings": [
+                    {"label": f'{source["unit"]} {number}', "title": reading["title"],
+                     "schedule": reading.get("schedule", ""),
+                     "url": reverse("reading", args=[course, number])}
+                    for number, reading in READINGS[course].items()
+                ],
             }
-            for course, guide in STUDY_GUIDES.items()
+            for course, source in COURSES.items()
         },
     })
 
@@ -59,19 +65,34 @@ def module_one(request, course, topic=None):
     })
 
 
-def _selection_file(course):
+def _reading(course, module):
+    try:
+        return READINGS[course][module]
+    except KeyError:
+        raise Http404("Reading not found")
+
+
+def _selection_file(course, module, reading):
+    if "static_pdf" in reading:
+        return Path(__file__).parent / "static" / reading["static_pdf"]
     if settings.TEXTBOOK_DIRECTORY:
-        path = Path(settings.TEXTBOOK_DIRECTORY) / f"{course.upper()}-Topic-1-Textbook.pdf"
+        path = Path(settings.TEXTBOOK_DIRECTORY) / selection_name(course, module)
         if path.is_file():
             return path
     return None
 
 
-def textbook_file(request, course):
-    path = _selection_file(course)
+@require_safe
+def textbook_file(request, course, module=1):
+    reading = _reading(course, module)
+    path = _selection_file(course, module, reading)
     if path is None:
-        raise Http404("Textbook selection unavailable")
-    response = FileResponse(path.open("rb"), content_type="application/pdf", filename=path.name)
+        try:
+            path = cached_selection(course, module, reading)
+        except SourceUnavailable:
+            return HttpResponse("The assigned PDF is temporarily unavailable.", status=502, content_type="text/plain")
+    filename = path.name if "static_pdf" in reading else selection_name(course, module)
+    response = FileResponse(path.open("rb"), content_type="application/pdf", filename=filename)
     response["Cache-Control"] = "private, max-age=3600"
     return response
 
@@ -79,8 +100,8 @@ def textbook_file(request, course):
 @require_safe
 def textbook_source(request, course):
     """Stream the course's shared source PDF through the site's own origin."""
-    book = TEXTBOOKS[course]
-    url = f'https://drive.usercontent.google.com/download?id={book["drive_id"]}&export=download&confirm=t'
+    book = COURSES[course]
+    url = source_url(book)
     headers = {"Accept-Encoding": "identity", "User-Agent": "Quizroom/1.0"}
     try:
         source = urlopen(Request(url, method=request.method, headers=headers), timeout=20)
@@ -100,22 +121,29 @@ def textbook_source(request, course):
     return response
 
 
-def textbook(request, course):
-    book = TEXTBOOKS[course]
-    pages = reading_pages(book)
+def textbook(request, course, module=1):
+    reading = _reading(course, module)
+    book = COURSES[course]
+    pages = reading_pages(course, reading)
     try:
         number = int(request.GET.get("page", pages[0]["number"]))
         index = next(i for i, p in enumerate(pages) if p["number"] == number)
     except (ValueError, StopIteration):
         raise Http404("Page outside the assigned reading")
 
-    drive_id = book["drive_id"]
-    original = f"https://drive.google.com/file/d/{drive_id}/view"
-    download = reverse(f"{course}_textbook_source")
-    selection = reverse(f"{course}_textbook_file") if _selection_file(course) else None
+    packet = reading.get("static_pdf")
+    if packet:
+        original = download = selection = static(packet)
+    else:
+        original = f'https://drive.google.com/file/d/{book["drive_id"]}/view'
+        download = reverse(f"{course}_textbook_source")
+        selection = reverse("reading_file", args=[course, module])
     return render(request, "quizroom/textbook.html", {
-        "course": course,
-        "guide": STUDY_GUIDES[course],
+        "course": course, "module": module, "reading": reading,
+        "label": f'{book["unit"]} {module}',
+        "previous_reading": READINGS[course].get(module - 1),
+        "next_reading": READINGS[course].get(module + 1),
+        "previous_module": module - 1, "next_module": module + 1,
         "book": book,
         "pages": pages,
         "page": pages[index],
@@ -123,11 +151,12 @@ def textbook(request, course):
         "previous_page": pages[index - 1] if index else None,
         "next_page": pages[index + 1] if index + 1 < len(pages) else None,
         "original_url": original,
-        "open_url": f"{selection}#page={index + 1}" if selection else f'{original}#page={pages[index]["source"]}',
+        "open_url": f"{selection}#page={index + 1}",
         "reader_data": {
-            "course": course, "pages": pages, "index": index, "fullLength": book["full_length"],
+            "course": course, "module": module, "pages": pages, "index": index,
+            "fullLength": book.get("full_length"), "packet": bool(packet),
             "selection": selection, "original": original, "download": download,
-            "fingerprint": book["fingerprint"],
+            "fingerprint": book.get("fingerprint"), "selectionTitle": selection_title(course, module),
         },
     })
 

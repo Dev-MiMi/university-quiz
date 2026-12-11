@@ -18,3 +18,8 @@ for course in STUDY_GUIDES:
         path(f"{prefix}notes/", module_one, {"course": course}, name=f"{course}_notes"),
         path(f"{prefix}<slug:topic>/", module_one, {"course": course}, name=f"{course}_module_one_topic"),
     ]
+
+urlpatterns += [
+    path("study/<slug:course>/module-<int:module>/", textbook, name="reading"),
+    path("study/<slug:course>/module-<int:module>/selection.pdf", textbook_file, name="reading_file"),
+]

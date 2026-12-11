@@ -6,7 +6,7 @@ const saved = document.querySelector("#saved-highlights");
 const form = document.querySelector("#highlight-form");
 const error = document.querySelector("#annotation-error");
 const note = document.querySelector("#highlight-note");
-const prefix = `quizroom.annotations.${reader.dataset.course}.module-1.`;
+const prefix = `quizroom.annotations.${reader.dataset.course}.module-${reader.dataset.module}.`;
 const colours = new Set(["yellow", "green", "pink", "blue"]);
 let items = new Map();
 let selection;

@@ -13,9 +13,9 @@ python manage.py runserver
 
 Open <http://127.0.0.1:8000/>. Pick a course in Overview or Practice. Start a 10-question mixed quiz, practice by topic, or take all the questions for the selected course. CSC 311 also offers a separate quiz for each slide deck. Complete a quiz to review mistakes and retry them or open the attempt again in History.
 
-Choose **Read the textbook** in either course to read its assigned passages on the original pages. Select text to highlight it and add a note. **Highlights → Go to passage** reopens the marked text. Reading progress and annotations are stored per course in the browser for the current site address.
+Choose a course under **Overview**, then open a topic under **Course readings**. CPE 301 has eight syllabus topics, CSC 311 has six modules, and CSC 315 has a lecture reading for Topic 1. Select text to highlight it and add a note. **Highlights → Go to passage** reopens the marked text. The browser saves progress and highlights separately for each reading.
 
-The reader opens the shared Drive textbook by default. To serve the smaller selections from a local copy, set `QUIZROOM_TEXTBOOK_DIR` to the folder containing `CPE301-Topic-1-Textbook.pdf` and `CSC311-Topic-1-Textbook.pdf` when starting Django. On the phone the selections are in `Download/Quizroom`.
+The server builds each CPE 301 and CSC 311 reading from the shared edition and caches the PDF. To use saved selections, set `QUIZROOM_TEXTBOOK_DIR` to their folder before starting Django. The filename pattern is `CPE301-Topic-2-Textbook.pdf` or `CSC311-Topic-2-Textbook.pdf`, with the assigned topic number. On the phone the selections are in `Download/Quizroom`. The CSC 315 lecture selection is included with the site.
 
 The Django template is in `quizroom/templates/quizroom/`, and styles and frontend behavior are in `quizroom/static/quizroom/`. The question banks and their source references are in `quizroom/question_banks/`.
 

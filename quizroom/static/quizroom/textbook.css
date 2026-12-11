@@ -27,6 +27,10 @@
 .book-source p { margin-bottom: 8px; }
 .book-source label { display: block; margin-top: 13px; }
 .book-source input { display: block; max-width: 100%; margin-block: 5px 12px; }
+.book-source a { text-decoration: underline; text-underline-offset: .16em; }
+.book-source a + p { margin-top: 8px; }
+.reading-neighbors { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; margin-top: 16px; }
+.reading-neighbors a { color: var(--green); font-size: .875rem; padding-block: 8px; }
 #book-contents small { color: var(--muted); white-space: nowrap; }
 .selection-actions { position: fixed; z-index: 3; bottom: max(16px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); white-space: nowrap; }
 .selection-actions .button { border: 2px solid var(--paper); box-shadow: 0 3px 14px #0004; }

@@ -27,6 +27,9 @@ const courses = banks.map((bank) => {
   };
 });
 const coursesById = new Map(courses.map((course) => [course.id, course]));
+for (const [id, guide] of Object.entries(studyGuides)) {
+  if (!coursesById.has(id)) coursesById.set(id, {id, course_code: guide.code, course_name: guide.name});
+}
 const quizzesById = new Map();
 const sampleLabel = "Study Skills · Sample course";
 quizzesById.set("mixed", { name: "Mixed practice", label: sampleLabel, questions: sampleQuestions });
@@ -155,7 +158,7 @@ function topicList(course) {
 
 function courseLinks(page) {
   return `<nav class="course-picker" aria-label="Courses">
-    ${courses.map((course) => `<a href="#${page}/${course.id}" ${course === activeCourse ? 'aria-current="page"' : ""}>
+    ${Array.from(coursesById.values()).filter(course => page !== "practice" || course.questions).map((course) => `<a href="#${page}/${course.id}" ${course === activeCourse ? 'aria-current="page"' : ""}>
       <strong>${escapeHtml(course.course_code)}</strong>
       <span>${escapeHtml(course.course_name)}</span>
     </a>`).join("")}
@@ -163,7 +166,7 @@ function courseLinks(page) {
 }
 
 function practiceLink() {
-  return `#practice/${activeCourse.id}`;
+  return `#practice/${activeCourse.questions ? activeCourse.id : courses[0].id}`;
 }
 
 function studyGuide(course) {
@@ -173,15 +176,24 @@ function studyGuide(course) {
   return `<section class="study-guide-card" aria-labelledby="study-guide-heading">
     <span class="topic-icon tone-lilac" aria-hidden="true">${icon("notebook")}</span>
     <div class="study-guide-copy">
-      <h2 id="study-guide-heading">${escapeHtml(guide.label)} textbook reading</h2>
-      <p>${escapeHtml(guide.description)}</p>
+      <h2 id="study-guide-heading">Course readings</h2>
+      <p>${escapeHtml(guide.source)}</p>
     </div>
-    ${buttonLink(escapeHtml(guide.url), "Read the textbook", "arrow")}
+    <ul class="course-readings">${guide.readings.map(reading => `<li><a href="${escapeHtml(reading.url)}">
+      <small>${escapeHtml(reading.label)}${reading.schedule ? " · " + escapeHtml(reading.schedule) : ""}</small>
+      <strong>${escapeHtml(reading.title)}</strong>${icon("arrow")}
+    </a></li>`).join("")}</ul>
   </section>`;
+}
+
+function renderReadingCourse(course, page) {
+  screen.innerHTML = `${heading(escapeHtml(course.course_code), escapeHtml(course.course_name))}
+    ${courseLinks(page)}${studyGuide(course)}`;
 }
 
 function renderOverview() {
   const course = activeCourse;
+  if (!course.questions) return renderReadingCourse(course, "course");
   const courseAttempts = attempts.filter((attempt) => quizzesById.get(attempt.topic).course === course);
   const answers = courseAttempts.flatMap((attempt) => attempt.answers).filter(({ choice }) => choice !== null);
   const accuracy = answers.length ? `${percentage(score(answers), answers.length)}%` : "—";
@@ -209,6 +221,7 @@ function renderOverview() {
 
 function renderPractice() {
   const course = activeCourse;
+  if (!course.questions) return renderReadingCourse(course, "course");
   screen.innerHTML = `
     <div class="page-heading practice-heading">
       <div><h1>Practice</h1><p>${escapeHtml(course.label)} · ${escapeHtml(course.title)}</p></div>

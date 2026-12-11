@@ -4,7 +4,7 @@ services:
     runtime: python
     plan: free
     buildCommand: pip install -r requirements-deploy.txt && python manage.py collectstatic --noinput
-    startCommand: gunicorn --bind 0.0.0.0:$PORT quizsite.wsgi:application
+    startCommand: gunicorn --threads 2 --timeout 120 --bind 0.0.0.0:$PORT quizsite.wsgi:application
     healthCheckPath: /health/
     envVars:
       - key: DJANGO_DEBUG

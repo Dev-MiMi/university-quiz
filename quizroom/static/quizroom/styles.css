@@ -259,7 +259,7 @@ button { font: inherit; }
 
 .course-picker {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
   gap: 10px;
   margin-bottom: 18px;
 }
@@ -429,6 +429,12 @@ button { font: inherit; }
 .study-guide-copy { flex: 1 1 190px; }
 .study-guide-copy h2 { font-size: 16px; font-weight: 650; }
 .study-guide-copy p { margin-top: 4px; color: var(--muted); font-size: 13px; line-height: 1.4; }
+.course-readings { flex: 1 0 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr)); gap: 4px 16px; margin: 0; padding: 0; list-style: none; }
+.course-readings a { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 3px 10px; height: 100%; padding: 9px 5px; border-top: 1px solid var(--line); }
+.course-readings small { color: var(--muted); font-size: .75rem; }
+.course-readings strong { grid-column: 1; font-size: .9rem; font-weight: 600; }
+.course-readings .icon { grid-column: 2; grid-row: 1 / 3; color: var(--green); }
+.course-readings a:hover { background: var(--subtle); }
 .topic-group + .topic-group { margin-top: 25px; }
 .module-heading {
   display: flex;

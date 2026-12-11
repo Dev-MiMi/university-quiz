@@ -9,7 +9,7 @@ const resume = document.querySelector("#book-resume");
 const zoom = document.querySelector("#book-zoom");
 const fileOptions = document.querySelector(".book-source");
 const sourceLink = document.querySelector("#open-original");
-const progressKey = `quizroom.reading.${data.course}.textbook-1`;
+const progressKey = `quizroom.reading.${data.course}.textbook-${data.module}`;
 const isEntry = () => !new URL(location.href).searchParams.has("page");
 const library = import(reader.dataset.library).then(module => {
   module.GlobalWorkerOptions.workerSrc = reader.dataset.worker;
@@ -80,9 +80,9 @@ function setPageLink(selector, targetIndex) {
 function updateLinks() {
   const page = pages[index];
   document.querySelector("#book-section").textContent = page.section;
-  document.querySelector("#print-folio").textContent = "Printed p. " + page.number;
+  document.querySelector("#print-folio").textContent = (data.packet ? "Page " : "Printed p. ") + page.number;
   document.querySelector("#book-position").textContent =
-    `Reading page ${index + 1} of ${pages.length} · Full PDF page ${page.source}`;
+    `Reading page ${index + 1} of ${pages.length}` + (data.packet ? "" : ` · Full PDF page ${page.source}`);
   setPageLink("#previous-page", index - 1);
   setPageLink("#next-page", index + 1);
   for (const link of contents.querySelectorAll("[data-book-page]")) {
@@ -92,8 +92,9 @@ function updateLinks() {
       link.removeAttribute("aria-current");
     }
   }
-  const url = fileUrl || data.selection || data.original;
-  sourceLink.href = url + "#page=" + ((fileUrl ? isSelection : data.selection) ? index + 1 : page.source);
+  const useSelection = (fileUrl || book) ? isSelection : Boolean(data.selection);
+  const url = fileUrl || (useSelection ? data.selection : data.original);
+  sourceLink.href = url + "#page=" + (useSelection ? index + 1 : page.source);
   updateProgress();
 }
 
@@ -111,7 +112,7 @@ async function renderPage() {
   pane.dataset.page = current.number;
   pane.dispatchEvent(new Event("bookpagechange"));
   pane.setAttribute("aria-busy", "true");
-  report("Opening printed page " + current.number + "…");
+  report("Opening page " + current.number + "…");
   try {
     const page = await book.getPage(isSelection ? index + 1 : current.source);
     if (version !== renderVersion) return;
@@ -178,7 +179,7 @@ async function loadBook(file) {
   cancelRender();
   book = null;
   pane.replaceChildren();
-  report("Opening the textbook…");
+  report("Opening the reading…");
   const oldTask = loadingTask;
   loadingTask = null;
   if (oldTask) await oldTask.destroy();
@@ -188,18 +189,25 @@ async function loadBook(file) {
   try {
     const { getDocument } = await library;
     if (version !== sourceVersion) return;
-    loadingTask = getDocument({
-      url: fileUrl || data.selection || data.download,
-      isEvalSupported: false, enableXfa: false,
-    });
-    const loaded = await loadingTask.promise;
+    const open = url => getDocument({url, isEvalSupported: false, enableXfa: false});
+    loadingTask = open(fileUrl || data.selection || data.download);
+    let loaded;
+    try {
+      loaded = await loadingTask.promise;
+    } catch (error) {
+      if (version !== sourceVersion || file || data.selection === data.download) throw error;
+      await loadingTask.destroy();
+      if (version !== sourceVersion) return;
+      loadingTask = open(data.download);
+      loaded = await loadingTask.promise;
+    }
     if (version !== sourceVersion) return;
     isSelection = loaded.numPages === pages.length;
     if (file) {
       const { info } = await loaded.getMetadata();
       if (version !== sourceVersion) return;
       const matches = isSelection
-        ? info.Title?.startsWith(data.course.toUpperCase() + " · ")
+        ? info.Title === data.selectionTitle
         : loaded.fingerprints[0] === data.fingerprint;
       if (!matches) throw new Error("edition");
     }
@@ -214,10 +222,11 @@ async function loadBook(file) {
     if (fileUrl) URL.revokeObjectURL(fileUrl);
     fileUrl = null;
     updateLinks();
+    sourceLink.href = data.original + "#page=" + pages[index].source;
     fileOptions.open = true;
     report(error.message === "edition"
-      ? "Choose the listed edition or the Quizroom PDF for this course."
-      : "The textbook could not be opened here. Open the PDF or choose a copy from your device.");
+      ? "Choose the source edition or the PDF for this reading."
+      : "The reading could not be opened here. Open the PDF or choose a copy from your device.");
   }
 }
 

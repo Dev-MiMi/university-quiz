@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#19261f">
-  <title>{{ guide.course_code }} {{ guide.label }} | {{ book.title }} | Quizroom</title>
+  <title>{{ book.code }} {{ label }} · {{ reading.title }} | Quizroom</title>
   <script src="{% static 'quizroom/theme.js' %}"></script>
   <link rel="stylesheet" href="{% static 'quizroom/styles.css' %}">
   <link rel="stylesheet" href="{% static 'quizroom/study.css' %}">
@@ -13,7 +13,7 @@
   <script type="module" src="{% static 'quizroom/highlights.mjs' %}"></script>
 </head>
 <body>
-  <a class="skip-link" href="#book-heading">Skip to textbook</a>
+  <a class="skip-link" href="#book-heading">Skip to reading</a>
   <header class="reader-header">
     <div class="reader-width reader-header-inner">
       <a class="brand" href="{% url 'home' %}" aria-label="Quizroom home"><span class="brand-mark" aria-hidden="true"><i class="icon icon-cards"></i></span><span>quizroom<span class="brand-period">.</span></span></a>
@@ -27,35 +27,35 @@
       <a href="#book-contents" id="show-book-contents">Contents</a>
     </div>
   </div>
-  <main class="reader-width reader-main" id="book-reader" data-course="{{ course }}" data-library="{% static 'quizroom/vendor/pdfjs-4.10.38/pdf.min.mjs' %}" data-worker="{% static 'quizroom/vendor/pdfjs-4.10.38/pdf.worker.min.mjs' %}">
+  <main class="reader-width reader-main" id="book-reader" data-course="{{ course }}" data-module="{{ module }}" data-library="{% static 'quizroom/vendor/pdfjs-4.10.38/pdf.min.mjs' %}" data-worker="{% static 'quizroom/vendor/pdfjs-4.10.38/pdf.worker.min.mjs' %}">
     <div class="reader-toolbar">
-      <p class="reader-course"><a href="{% url 'home' %}#course/{{ course }}"><i class="icon icon-back" aria-hidden="true"></i>{{ guide.course_code }}</a><span aria-hidden="true">·</span>{{ guide.label }}</p>
+      <p class="reader-course"><a href="{% url 'home' %}#course/{{ course }}"><i class="icon icon-back" aria-hidden="true"></i>{{ book.code }}</a><span aria-hidden="true">·</span>{{ label }}</p>
       <a id="book-resume" class="button button-secondary" hidden></a>
     </div>
     <div class="reader-layout">
       <aside class="reader-sidebar">
         <details id="book-contents" class="reader-contents">
           <summary>Contents</summary>
-          <nav aria-label="Textbook sections">
+          <nav aria-label="Reading sections">
             <ol>
-              {% for title, first, last in book.sections %}
+              {% for title, first, last in reading.sections %}
                 <li><a href="?page={{ first }}" data-book-page="{{ first }}" data-last="{{ last }}"{% if first <= page.number and page.number <= last %} aria-current="location"{% endif %}>{{ title }} <small>p{% if first != last %}p{% endif %}. {{ first }}{% if first != last %}–{{ last }}{% endif %}</small></a></li>
               {% endfor %}
             </ol>
           </nav>
-          <p class="reader-progress-note">{{ book.scope }}</p>
+          {% if reading.scope %}<p class="reader-progress-note">{{ reading.scope }}</p>{% endif %}
         </details>
       </aside>
       <div class="reader-column">
         <article class="book-panel" aria-labelledby="book-heading">
           <header class="book-heading">
-            <p>{{ book.credit }}</p>
-            <h1 id="book-heading" tabindex="-1">{{ book.title }}</h1>
+            <p>{{ book.title }} · {{ book.credit }}</p>
+            <h1 id="book-heading" tabindex="-1">{{ reading.title }}</h1>
             <p id="book-section">{{ page.section }}</p>
           </header>
-          <nav class="book-nav" aria-label="Textbook pages">
+          <nav class="book-nav" aria-label="Reading pages">
             <a class="button button-secondary" id="previous-page"{% if previous_page %} href="?page={{ previous_page.number }}" rel="prev"{% else %} aria-disabled="true"{% endif %}>Previous</a>
-            <span id="print-folio" aria-live="polite">Printed p. {{ page.number }}</span>
+            <span id="print-folio" aria-live="polite">{% if reading.static_pdf %}Page{% else %}Printed p.{% endif %} {{ page.number }}</span>
             <a class="button" id="next-page"{% if next_page %} href="?page={{ next_page.number }}" rel="next"{% else %} aria-disabled="true"{% endif %}>Next</a>
           </nav>
           <div class="book-options">
@@ -64,19 +64,30 @@
             <a id="open-original" href="{{ open_url }}">Open PDF</a>
           </div>
           <p class="book-status" id="book-status" role="status" hidden></p>
-          <noscript><p class="book-status">Open the PDF to read this passage. Printed page {{ page.number }} is page {{ page.source }} in the full PDF.</p></noscript>
-          <div id="book-window" class="book-window" aria-label="Textbook page" tabindex="0"></div>
+          <noscript><p class="book-status">Open the PDF to read this passage.</p></noscript>
+          <div id="book-window" class="book-window" aria-label="Reading page" tabindex="0"></div>
           <div id="selection-actions" class="selection-actions" hidden>
             <button type="button" class="button" id="highlight-selection">Highlight or add a note</button>
           </div>
-          <p id="book-position" class="book-position">Reading page {{ page_number }} of {{ pages|length }} · Full PDF page {{ page.source }}</p>
+          <p id="book-position" class="book-position">Reading page {{ page_number }} of {{ pages|length }}{% if not reading.static_pdf %} · Full PDF page {{ page.source }}{% endif %}</p>
           <details class="book-source">
-            <summary>Textbook file</summary>
-            <p>Read from the shared textbook or choose the full book or the Quizroom selection saved on your device.</p>
-            <a href="{{ original_url }}">Open the full textbook in Drive</a>
+            <summary>Reading sources and PDF</summary>
+            {% if reading.static_pdf %}
+              <p>{{ reading.scope }}</p>
+            {% else %}
+              <a href="{{ original_url }}">Open the full textbook in Drive</a>
+            {% endif %}
+            {% for name, url in reading.references %}<p><a href="{{ url }}">{{ name }}</a></p>{% endfor %}
+            {% if reader_data.selection %}<p><a href="{{ reader_data.selection }}" download>Download this reading</a></p>{% endif %}
             <label id="choose-label" hidden>Choose a PDF from this device <input type="file" id="choose-book" accept=".pdf,application/pdf"></label>
           </details>
         </article>
+        {% if previous_reading or next_reading %}
+          <nav class="reading-neighbors" aria-label="Course readings">
+            {% if previous_reading %}<a href="{% url 'reading' course previous_module %}">← {{ book.unit }} {{ previous_module }} · {{ previous_reading.title }}</a>{% endif %}
+            {% if next_reading %}<a href="{% url 'reading' course next_module %}">{{ book.unit }} {{ next_module }} · {{ next_reading.title }} →</a>{% endif %}
+          </nav>
+        {% endif %}
       </div>
     </div>
   </main>
