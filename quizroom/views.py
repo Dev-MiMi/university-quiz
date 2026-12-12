@@ -1,17 +1,16 @@
 import json
-from functools import lru_cache
 from pathlib import Path
 from urllib.error import URLError
 from urllib.request import Request, urlopen
 
 from django.conf import settings
 from django.http import FileResponse, Http404, HttpResponse
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 from django.templatetags.static import static
 from django.urls import reverse
 from django.views.decorators.http import require_safe
 
-from .numerical_readings import BOOK_URL
+from .numerical_readings import LEGACY_PASSAGE_COUNTS
 from .pdf_selections import SourceUnavailable, cached_selection, source_url
 from .study_guides import STUDY_GUIDES
 from .textbooks import COURSES, READINGS, reading_pages, selection_name, selection_title
@@ -87,10 +86,10 @@ def _selection_file(course, module, reading):
 @require_safe
 def textbook_file(request, course, module=1):
     reading = _reading(course, module)
-    if "web_pages" in reading:
-        raise Http404("This reading is an online textbook passage")
     path = _selection_file(course, module, reading)
     if path is None:
+        if COURSES[course].get("device_pdf"):
+            raise Http404("Choose your textbook PDF in the reader")
         try:
             path = cached_selection(course, module, reading)
         except SourceUnavailable:
@@ -131,19 +130,22 @@ def textbook(request, course, module=1):
     pages = reading_pages(course, reading)
     try:
         number = int(request.GET.get("page", pages[0]["number"]))
-        index = next(i for i, p in enumerate(pages) if p["number"] == number)
-    except (ValueError, StopIteration):
+    except ValueError:
+        raise Http404("Page outside the assigned reading")
+    index = next((i for i, p in enumerate(pages) if p["number"] == number), None)
+    # Old CSC 307 links used passage numbers. Open the new topic at its beginning.
+    if index is None and course == "csc307" and 1 <= number <= LEGACY_PASSAGE_COUNTS[module - 1]:
+        return redirect("reading", course=course, module=module)
+    if index is None:
         raise Http404("Page outside the assigned reading")
 
-    packet = reading.get("static_pdf")
-    web = "web_pages" in reading
-    if web:
-        pages = [{**p, "fallback": reverse("numerical_chapter", args=[p["url"].rstrip("/").split("/")[-1]])}
-                 for p in pages]
-        original = pages[index]["url"] + "#" + pages[index]["anchor"]
-        download = selection = None
-    elif packet:
+    device_pdf = book.get("device_pdf")
+    if packet := reading.get("static_pdf"):
         original = download = selection = static(packet)
+    elif device_pdf:
+        original = download = selection = (
+            reverse("reading_file", args=[course, module]) if _selection_file(course, module, reading) else None
+        )
     else:
         original = f'https://drive.google.com/file/d/{book["drive_id"]}/view'
         download = reverse(f"{course}_textbook_source")
@@ -154,7 +156,7 @@ def textbook(request, course, module=1):
         "previous_reading": READINGS[course].get(module - 1),
         "next_reading": READINGS[course].get(module + 1),
         "previous_module": module - 1, "next_module": module + 1,
-        "book": book, "web": web,
+        "book": book, "printed_pages": bool(book.get("pdf_offset")),
         "source_title": reading.get("source_title", book["title"]),
         "source_credit": reading.get("credit", book["credit"]),
         "pages": pages,
@@ -163,44 +165,15 @@ def textbook(request, course, module=1):
         "previous_page": pages[index - 1] if index else None,
         "next_page": pages[index + 1] if index + 1 < len(pages) else None,
         "original_url": original,
-        "open_url": original if web else f"{selection}#page={index + 1}",
+        "open_url": f"{selection}#page={index + 1}" if selection else "#choose-label",
         "reader_data": {
             "course": course, "module": module, "pages": pages, "index": index,
-            "fullLength": book.get("full_length"), "packet": bool(packet), "web": web,
+            "fullLength": book.get("full_length"), "printedPages": bool(book.get("pdf_offset")),
             "selection": selection, "original": original, "download": download,
             "fingerprint": book.get("fingerprint"), "selectionTitle": selection_title(course, module),
+            "devicePdf": device_pdf,
         },
     })
-
-
-@lru_cache(maxsize=24)
-def _online_chapter(url):
-    if settings.TEXTBOOK_DIRECTORY:
-        slug = url.rstrip("/").rsplit("/", 1)[-1]
-        saved = Path(settings.TEXTBOOK_DIRECTORY) / "FNC-MATLAB" / f"{slug}.html"
-        if saved.is_file() and saved.stat().st_size <= 4_000_000:
-            chapter = saved.read_bytes()
-            if b"<article" in chapter:
-                return chapter
-    with urlopen(Request(url, headers={"User-Agent": "Quizroom/1.0"}), timeout=12) as source:
-        chapter = source.read(4_000_001)
-    if len(chapter) > 4_000_000 or b"<article" not in chapter:
-        raise ValueError("Missing textbook chapter")
-    return chapter
-
-
-@require_safe
-def numerical_chapter(request, slug):
-    url = f"{BOOK_URL}{slug}/"
-    if not any(p["url"] == url for topic in READINGS["csc307"].values() for p in topic["web_pages"]):
-        raise Http404("Section outside the assigned readings")
-    try:
-        html = _online_chapter(url)
-    except (OSError, ValueError):
-        return HttpResponse("The textbook could not be reached.", status=502, content_type="text/plain")
-    # The client extracts the assigned passage as inert text; this route never serves executable HTML.
-    return HttpResponse(html, content_type="text/plain; charset=utf-8",
-                        headers={"Cache-Control": "private, max-age=3600", "X-Content-Type-Options": "nosniff"})
 
 
 def health(request):

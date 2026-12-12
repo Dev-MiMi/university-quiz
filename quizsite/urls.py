@@ -1,12 +1,11 @@
 from django.urls import path
 
 from quizroom.study_guides import STUDY_GUIDES
-from quizroom.views import health, home, module_one, numerical_chapter, textbook, textbook_file, textbook_source
+from quizroom.views import health, home, module_one, textbook, textbook_file, textbook_source
 
 
 urlpatterns = [
     path("", home, name="home"),
-    path("study/csc307/source/<slug:slug>/", numerical_chapter, name="numerical_chapter"),
     path("health/", health, name="health"),
 ]
 

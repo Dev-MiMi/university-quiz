@@ -7,6 +7,8 @@ const form = document.querySelector("#highlight-form");
 const error = document.querySelector("#annotation-error");
 const note = document.querySelector("#highlight-note");
 const prefix = `quizroom.annotations.${reader.dataset.course}.module-${reader.dataset.module}.`;
+const edition = reader.dataset.edition;
+const previousSource = reader.dataset.previousSource;
 const colours = new Set(["yellow", "green", "pink", "blue"]);
 let items = new Map();
 let selection;
@@ -26,44 +28,12 @@ function readSaved() {
               typeof entry.quote === "string" && typeof entry.note === "string" &&
               Array.isArray(entry.rects) && entry.rects.length &&
               entry.rects.every(rect => Array.isArray(rect) && rect.length === 4 && rect.every(Number.isFinite))) {
-          items.set(id, {...entry, id});
+          items.set(id, {...entry, id, edition: entry.edition || ""});
         }
       } catch { /* Other saved highlights can still be opened. */ }
     }
   } catch { /* The save dialog reports when the browser disallows storage. */ }
   document.querySelector("#highlight-count").textContent = items.size;
-}
-
-// Text offsets keep marks attached to words as an online passage reflows on a phone.
-function anchoredRange(text, item) {
-  if (!Number.isInteger(item.start)) return null;
-  const contents = text.textContent;
-  let start = item.start;
-  if (contents.slice(start, start + item.quote.length) !== item.quote) {
-    start = contents.indexOf(item.quote);
-    if (start < 0 || contents.indexOf(item.quote, start + 1) >= 0) return null;
-  }
-  const end = start + item.quote.length;
-  const walker = document.createTreeWalker(text, NodeFilter.SHOW_TEXT);
-  const range = document.createRange();
-  let position = 0;
-  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-    const next = position + node.length;
-    if (start >= position && start < next) range.setStart(node, start - position);
-    if (end > position && end <= next) {
-      range.setEnd(node, end - position);
-      return range;
-    }
-    position = next;
-  }
-  return null;
-}
-
-function markRects(item, sheet) {
-  const text = sheet.querySelector(".web-text");
-  if (!text) return item.rects;
-  const range = anchoredRange(text, item);
-  return range ? rectangleList(range, sheet) : [];
 }
 
 function drawMarks() {
@@ -79,8 +49,8 @@ function drawMarks() {
   layer.replaceChildren();
   let target;
   for (const item of items.values()) {
-    if (item.page !== Number(pane.dataset.page)) continue;
-    for (const [x, y, width, height] of markRects(item, sheet)) {
+    if (item.edition !== edition || item.page !== Number(pane.dataset.page)) continue;
+    for (const [x, y, width, height] of item.rects) {
       const mark = document.createElement("i");
       mark.className = "book-mark";
       mark.dataset.color = item.color;
@@ -134,14 +104,6 @@ function captureSelection() {
       const rects = rectangleList(range, text.parentElement);
       if (rects.length) {
         captured = {page: Number(pane.dataset.page), quote, rects, color: "yellow", note: ""};
-        if (text.classList.contains("web-text")) {
-          const before = range.cloneRange();
-          before.selectNodeContents(text);
-          before.setEnd(range.startContainer, range.startOffset);
-          const exact = range.cloneContents().textContent;
-          captured.quote = exact.trim();
-          captured.start = before.cloneContents().textContent.length + exact.length - exact.trimStart().length;
-        }
       }
     }
   }
@@ -173,7 +135,7 @@ function closeEditor() {
 
 function writeChange(remove) {
   const item = {...editing, id: editing.id || crypto.randomUUID(), note: note.value.trim(),
-    color: new FormData(form).get("highlight-color")};
+    color: new FormData(form).get("highlight-color"), edition: editing.edition ?? edition};
   try {
     if (remove) localStorage.removeItem(prefix + item.id);
     else localStorage.setItem(prefix + item.id, JSON.stringify(item));
@@ -206,18 +168,23 @@ function showList() {
     swatch.dataset.color = item.color;
     const quote = document.createElement("p");
     quote.textContent = item.quote;
-    li.append(swatch, `${reader.dataset.pageLabel} ${item.page} · ${item.color}`, quote);
+    const current = item.edition === edition;
+    const location = current ? reader.dataset.pageLabel : `${previousSource} · Passage`;
+    li.append(swatch, `${location} ${item.page} · ${item.color}`, quote);
     if (item.note) {
       const comment = document.createElement("p");
       comment.textContent = item.note;
       li.append(comment);
     }
-    li.append(button("Go to passage", () => {
-      saved.close();
-      jumpTo = item.id;
-      if (Number(pane.dataset.page) === item.page && pane.querySelector(".book-sheet")) drawMarks();
-      else reader.dispatchEvent(new CustomEvent("openbookpage", {detail: item.page}));
-    }), button("Edit highlight", () => openEditor(item)));
+    if (current) {
+      li.append(button("Go to passage", () => {
+        saved.close();
+        jumpTo = item.id;
+        if (Number(pane.dataset.page) === item.page && pane.querySelector(".book-sheet")) drawMarks();
+        else reader.dispatchEvent(new CustomEvent("openbookpage", {detail: item.page}));
+      }));
+    }
+    li.append(button("Edit highlight", () => openEditor(item)));
     list.append(li);
   }
 }
@@ -240,10 +207,6 @@ actions.addEventListener("pointerdown", event => event.preventDefault());
 document.querySelector("#highlight-selection").addEventListener("click", () => { if (selection) openEditor(selection); });
 pane.addEventListener("bookpagechange", () => { actions.hidden = true; selection = null; });
 pane.addEventListener("bookpagerendered", drawMarks);
-if (reader.dataset.web === "true") {
-  new ResizeObserver(drawMarks).observe(pane);
-  pane.addEventListener("load", drawMarks, true);
-}
 pane.addEventListener("click", event => {
   if (!window.getSelection()?.isCollapsed) return;
   const sheet = pane.querySelector(".book-sheet");
@@ -252,7 +215,7 @@ pane.addEventListener("click", event => {
   const x = (event.clientX - page.left) / page.width;
   const y = (event.clientY - page.top) / page.height;
   for (const item of items.values()) {
-    if (item.page === Number(pane.dataset.page) &&
+    if (item.edition === edition && item.page === Number(pane.dataset.page) &&
         item.rects.some(([left, top, w, h]) => x >= left && x <= left + w && y >= top && y <= top + h)) {
       openEditor(item);
       break;

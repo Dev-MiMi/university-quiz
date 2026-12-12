@@ -31,8 +31,13 @@ COURSES = {
     },
     "csc307": {
         "code": "CSC 307", "name": "Numerical Computations I", "unit": "Topic",
-        "title": "Fundamentals of Numerical Computation",
-        "credit": "Tobin A. Driscoll and Richard J. Braun · MATLAB edition",
+        "title": "Applied Numerical Methods with MATLAB for Engineers and Scientists",
+        "credit": "Steven C. Chapra · 4th edition",
+        "pdf_offset": 17, "full_length": 714,
+        "fingerprint": "43012022f16b238e8f0fa799510d4934",
+        "edition_key": "chapra4",
+        "device_pdf": "5_2022_05_24!09_18_28_PM.pdf",
+        "previous_source": "FNC Book",
     },
     "csc315": {
         "code": "CSC 315",
@@ -296,8 +301,6 @@ READINGS = {
 
 
 def reading_pages(course, reading):
-    if "web_pages" in reading:
-        return reading["web_pages"]
     offset = COURSES[course].get("pdf_offset", 0)
     clips = reading.get("clips", {})
     return [

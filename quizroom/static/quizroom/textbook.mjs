@@ -9,9 +9,13 @@ const resume = document.querySelector("#book-resume");
 const zoom = document.querySelector("#book-zoom");
 const fileOptions = document.querySelector(".book-source");
 const sourceLink = document.querySelector("#open-original");
-const progressKey = `quizroom.reading.${data.course}.textbook-${data.module}`;
+const fileInput = document.querySelector("#choose-book");
+const editionSuffix = reader.dataset.edition ? "." + reader.dataset.edition : "";
+const progressKey = `quizroom.reading.${data.course}.textbook-${data.module}${editionSuffix}`;
+const deviceBookKey = data.course + editionSuffix;
+const deviceLibrary = data.devicePdf ? import(reader.dataset.deviceLibrary) : null;
 const isEntry = () => !new URL(location.href).searchParams.has("page");
-const library = !data.web && import(reader.dataset.library).then(module => {
+const library = import(reader.dataset.library).then(module => {
   module.GlobalWorkerOptions.workerSrc = reader.dataset.worker;
   return module;
 });
@@ -23,7 +27,6 @@ let loadingTask;
 let fileUrl;
 let renderVersion = 0;
 let activeRender;
-let passageRequest;
 let sourceVersion = 0;
 let paneWidth = 0;
 
@@ -81,9 +84,9 @@ function setPageLink(selector, targetIndex) {
 function updateLinks() {
   const page = pages[index];
   document.querySelector("#book-section").textContent = page.section;
-  document.querySelector("#print-folio").textContent = (data.web || data.packet ? "Page " : "Printed p. ") + page.number;
+  document.querySelector("#print-folio").textContent = reader.dataset.pageLabel + " " + page.number;
   document.querySelector("#book-position").textContent =
-    `Reading page ${index + 1} of ${pages.length}` + (data.web || data.packet ? "" : ` · Full PDF page ${page.source}`);
+    `Reading page ${index + 1} of ${pages.length}` + (data.printedPages ? ` · Full PDF page ${page.source}` : "");
   setPageLink("#previous-page", index - 1);
   setPageLink("#next-page", index + 1);
   for (const link of contents.querySelectorAll("[data-book-page]")) {
@@ -95,19 +98,19 @@ function updateLinks() {
   }
   const useSelection = (fileUrl || book) ? isSelection : Boolean(data.selection);
   const url = fileUrl || (useSelection ? data.selection : data.original);
-  sourceLink.href = data.web ? page.url + "#" + page.anchor : url + "#page=" + (useSelection ? index + 1 : page.source);
+  sourceLink.href = url ? url + "#page=" + (useSelection ? index + 1 : page.source) : "#choose-label";
+  sourceLink.textContent = url ? "Open PDF" : "Choose textbook PDF";
   updateProgress();
 }
 
 function cancelRender() {
   renderVersion++;
   activeRender?.cancel();
-  passageRequest?.abort();
 }
 
 async function renderPage() {
   cancelRender();
-  if (!book && !data.web) return;
+  if (!book) return;
   const version = renderVersion;
   const current = pages[index];
   pane.replaceChildren();
@@ -116,19 +119,6 @@ async function renderPage() {
   pane.setAttribute("aria-busy", "true");
   report("Opening page " + current.number + "…");
   try {
-    if (data.web) {
-      passageRequest = new AbortController();
-      const {loadPassage} = await import(reader.dataset.passageReader);
-      if (version !== renderVersion) return;
-      const sheet = await loadPassage(current, passageRequest.signal);
-      if (version !== renderVersion) return;
-      pane.replaceChildren(sheet);
-      pane.setAttribute("aria-busy", "false");
-      pane.dispatchEvent(new Event("bookpagerendered"));
-      report("");
-      recordPage();
-      return;
-    }
     const page = await book.getPage(isSelection ? index + 1 : current.source);
     if (version !== renderVersion) return;
     const base = page.getViewport({scale: 1});
@@ -183,13 +173,13 @@ async function renderPage() {
     if (version !== renderVersion) return;
     pane.setAttribute("aria-busy", "false");
     if (!pane.firstChild) {
-      report(data.web ? "The textbook did not load. Use Open in textbook, or reload to try again." : "This page could not be displayed. Open the PDF or choose a copy from your device.");
+      report("This page could not be displayed. Open the PDF or choose a copy from your device.");
       fileOptions.open = true;
     }
   }
 }
 
-async function loadBook(file) {
+async function loadBook(file, remember = false) {
   const version = ++sourceVersion;
   cancelRender();
   book = null;
@@ -227,6 +217,15 @@ async function loadBook(file) {
       if (!matches) throw new Error("edition");
     }
     if (!isSelection && loaded.numPages !== data.fullLength) throw new Error("edition");
+    if (remember && deviceLibrary && !isSelection) {
+      try {
+        const {storeTextbook} = await deviceLibrary;
+        await storeTextbook(deviceBookKey, file);
+      } catch {
+        // The reader can still open the file when browser storage is unavailable.
+      }
+      if (version !== sourceVersion) return;
+    }
     book = loaded;
     fileOptions.open = false;
     document.querySelector("#zoom-control").hidden = false;
@@ -237,12 +236,32 @@ async function loadBook(file) {
     if (fileUrl) URL.revokeObjectURL(fileUrl);
     fileUrl = null;
     updateLinks();
-    sourceLink.href = data.original + "#page=" + pages[index].source;
+    if (data.original && data.original !== data.selection) {
+      sourceLink.href = data.original + "#page=" + pages[index].source;
+    }
     fileOptions.open = true;
     report(error.message === "edition"
       ? "Choose the source edition or the PDF for this reading."
       : "The reading could not be opened here. Open the PDF or choose a copy from your device.");
   }
+}
+
+async function openReading() {
+  if (data.selection) {
+    await loadBook();
+    return;
+  }
+  fileOptions.open = true;
+  report("Choose " + data.devicePdf + " to open the assigned pages.");
+  let saved;
+  try {
+    const {getTextbook} = await deviceLibrary;
+    saved = await getTextbook(deviceBookKey);
+  } catch {
+    // A browser without local storage can still open the file for this visit.
+    return;
+  }
+  if (saved && !sourceVersion) await loadBook(saved);
 }
 
 function navigate(next) {
@@ -279,16 +298,22 @@ contents.open = wide.matches || location.hash === "#book-contents";
 wide.addEventListener("change", () => { contents.open = wide.matches; });
 document.querySelector("#show-book-contents").addEventListener("click", () => { contents.open = true; });
 zoom.addEventListener("change", renderPage);
-document.querySelector("#choose-label").hidden = Boolean(data.web);
-document.querySelector("#choose-book").addEventListener("change", event => {
-  const file = event.target.files[0];
-  if (file) loadBook(file);
+document.querySelector("#choose-label").hidden = false;
+sourceLink.addEventListener("click", event => {
+  if (sourceLink.getAttribute("href") !== "#choose-label") return;
+  event.preventDefault();
+  fileOptions.open = true;
+  fileInput.click();
+});
+fileInput.addEventListener("change", () => {
+  const file = fileInput.files[0];
+  fileInput.value = "";
+  if (file) loadBook(file, true);
 });
 new ResizeObserver(entries => {
   const width = Math.round(entries[0].contentRect.width);
-  if (!data.web && paneWidth && paneWidth !== width) renderPage();
+  if (paneWidth && paneWidth !== width) renderPage();
   paneWidth = width;
 }).observe(reader.querySelector(".book-panel"));
 updateLinks();
-if (data.web) renderPage();
-else loadBook();
+openReading();

@@ -27,7 +27,7 @@
       <a href="#book-contents" id="show-book-contents">Contents</a>
     </div>
   </div>
-  <main class="reader-width reader-main" id="book-reader" data-course="{{ course }}" data-module="{{ module }}" data-web="{{ web|yesno:'true,false' }}" data-page-label="{% if web or reading.static_pdf %}Page{% else %}Printed p.{% endif %}" data-passage-reader="{% static 'quizroom/web-passage.mjs' %}" data-library="{% static 'quizroom/vendor/pdfjs-4.10.38/pdf.min.mjs' %}" data-worker="{% static 'quizroom/vendor/pdfjs-4.10.38/pdf.worker.min.mjs' %}">
+  <main class="reader-width reader-main" id="book-reader" data-course="{{ course }}" data-module="{{ module }}" data-edition="{{ book.edition_key|default:'' }}" data-previous-source="{{ book.previous_source|default:'' }}" data-page-label="{% if printed_pages %}Printed p.{% else %}Page{% endif %}" data-library="{% static 'quizroom/vendor/pdfjs-4.10.38/pdf.min.mjs' %}" data-worker="{% static 'quizroom/vendor/pdfjs-4.10.38/pdf.worker.min.mjs' %}"{% if book.device_pdf %} data-device-library="{% static 'quizroom/device-textbook.mjs' %}"{% endif %}>
     <div class="reader-toolbar">
       <p class="reader-course"><a href="{% url 'home' %}#course/{{ course }}"><i class="icon icon-back" aria-hidden="true"></i>{{ book.code }}</a><span aria-hidden="true">·</span>{{ label }}</p>
       <a id="book-resume" class="button button-secondary" hidden></a>
@@ -55,24 +55,24 @@
           </header>
           <nav class="book-nav" aria-label="Reading pages">
             <a class="button button-secondary" id="previous-page"{% if previous_page %} href="?page={{ previous_page.number }}" rel="prev"{% else %} aria-disabled="true"{% endif %}>Previous</a>
-            <span id="print-folio" aria-live="polite">{% if web or reading.static_pdf %}Page{% else %}Printed p.{% endif %} {{ page.number }}</span>
+            <span id="print-folio" aria-live="polite">{% if printed_pages %}Printed p.{% else %}Page{% endif %} {{ page.number }}</span>
             <a class="button" id="next-page"{% if next_page %} href="?page={{ next_page.number }}" rel="next"{% else %} aria-disabled="true"{% endif %}>Next</a>
           </nav>
           <div class="book-options">
             <label id="zoom-control" hidden>Zoom <select id="book-zoom"><option value="1">Fit width</option><option value="1.5">150%</option><option value="2">200%</option><option value="2.5">250%</option></select></label>
             <button type="button" class="text-button" id="show-highlights" hidden>Highlights (<span id="highlight-count">0</span>)</button>
-            <a id="open-original" href="{{ open_url }}"{% if web %} target="_blank" rel="noopener noreferrer"{% endif %}>{% if web %}Open in textbook{% else %}Open PDF{% endif %}</a>
+            <a id="open-original" href="{{ open_url }}">{% if reader_data.selection %}Open PDF{% else %}Choose textbook PDF{% endif %}</a>
           </div>
           <p class="book-status" id="book-status" role="status" hidden></p>
-          <noscript><p class="book-status"><a href="{{ open_url }}">Open the assigned passage</a> to read it at its source.</p></noscript>
+          <noscript><p class="book-status">{% if reader_data.selection %}<a href="{{ open_url }}">Open the assigned PDF</a>{% else %}Enable JavaScript to read the assigned pages from a PDF on your device.{% endif %}</p></noscript>
           <div id="book-window" class="book-window" aria-label="Reading page" tabindex="0"></div>
           <div id="selection-actions" class="selection-actions" hidden>
             <button type="button" class="button" id="highlight-selection">Highlight or add a note</button>
           </div>
-          <p id="book-position" class="book-position">Reading page {{ page_number }} of {{ pages|length }}{% if not web and not reading.static_pdf %} · Full PDF page {{ page.source }}{% endif %}</p>
+          <p id="book-position" class="book-position">Reading page {{ page_number }} of {{ pages|length }}{% if printed_pages %} · Full PDF page {{ page.source }}{% endif %}</p>
           <details class="book-source">
-            <summary>Reading sources{% if not web %} and PDF{% endif %}</summary>
-            {% if web or reading.static_pdf %}
+            <summary>Reading sources and PDF</summary>
+            {% if reading.static_pdf or book.device_pdf %}
               <p>{{ reading.scope }}</p>
             {% else %}
               <a href="{{ original_url }}">Open the full textbook in Drive</a>
@@ -82,6 +82,7 @@
               <ul>{% for citation in book.further_reading %}<li>{{ citation }}</li>{% endfor %}</ul>{% endif %}
             {% for name, url in reading.references %}<p><a href="{{ url }}">{{ name }}</a></p>{% endfor %}
             {% if reader_data.selection %}<p><a href="{{ reader_data.selection }}" download>Download this reading</a></p>{% endif %}
+            {% if book.device_pdf %}<p>Use the 714-page fourth edition you downloaded. Your browser keeps the PDF on this device.</p>{% endif %}
             <label id="choose-label" hidden>Choose a PDF from this device <input type="file" id="choose-book" accept=".pdf,application/pdf"></label>
           </details>
         </article>

@@ -1,105 +1,115 @@
-"""Assigned passages in the authors' MATLAB edition, in handbook and teaching order."""
+"""CSC 307 readings in Chapra's fourth edition. Ranges use printed page numbers."""
 
-BOOK_URL = "https://fncbook.com/matlab/"
 CLASS_NOTES = "https://drive.google.com/file/d/1pZ5MK7FSq8J4N4u3kzJ0fGpSMHZ-nOS4/view"
 LAB_MANUAL = "https://drive.google.com/file/d/1oBsB0HRkt8VkP32sfTacGeKr98STj1vD/view"
+LINEAR_HANDOUT = "https://drive.google.com/file/d/1FVA8AtcpqYxyGaJgMv-aBXneJBZKtX9z/view"
+WEEK_ONE = "quizroom/readings/CSC307-Week-1-Lecture.pdf"
+LEGACY_PASSAGE_COUNTS = (4, 10, 6, 5, 7, 11, 7)
 
-# Each entry selects one heading and its complete passage on the authors' website.
-TOPICS = {
-    1: ("Numerical data representation and floating-point arithmetic", "Weeks 1–2",
-        "Read how a computer represents and rounds numbers. The Week 1 lecture also works through number-base conversions, signed and unsigned integers, and the CPU’s role in calculation.",
-        (("floating-point", (
-            ("section-intro-floating-point", "Representing numbers in a computer"),
-            ("precision-and-accuracy", "Precision, accuracy and significant digits"),
-            ("double-precision", "Double precision and the range of machine numbers"),
-            ("floating-point-arithmetic", "Arithmetic with rounded operands"),
-        )),),
-        (("Class notes · numbers, storage and machine arithmetic", CLASS_NOTES),
-         ("OAU laboratory manual · number systems and machine precision", LAB_MANUAL))),
-    2: ("Numerical error, stability and convergence", "Weeks 3–4",
-        "Start with the sensitivity of a problem, then examine the stability of an algorithm and the convergence of successive approximations.",
-        (("conditioning", (
-            ("section-intro-conditioning", "What it means for a problem to be sensitive"),
-            ("condition-numbers", "Condition numbers"),
-            ("section-conditioning-errors", "Estimating numerical errors"),
-        )), ("stability", (
-            ("section-intro-stability", "Stable and unstable algorithms"),
-            ("case-study", "A case study in loss of accuracy"),
-            ("backward-error", "Backward error"),
-        )), ("fixed-point", (
-            ("section-nonlineqn-fixed-point", "Fixed-point iteration"),
-            ("series-analysis", "How the error changes between iterations"),
-            ("linear-convergence", "Recognizing linear convergence"),
-            ("contraction-maps", "When convergence is guaranteed"),
-        ))), (("OAU laboratory manual · errors and error propagation", LAB_MANUAL),)),
-    3: ("Formulating and designing numerical algorithms", "Week 5",
-        "Follow a problem from a polynomial expression to an algorithm, a MATLAB function and an estimate of the work it performs.",
-        (("algorithms", (
-            ("section-intro-algorithms", "Choosing a procedure for the same calculation"),
-            ("algorithms-as-code", "Horner’s method as an algorithm and as code"),
-            ("writing-your-own-functions", "Designing and writing numerical functions"),
-        )), ("efficiency", (
-            ("section-linsys-efficiency", "Measuring computational work"),
-            ("asymptotic-analysis", "How cost grows with problem size"),
-            ("flop-counting", "Counting floating-point operations"),
-        ))), (("OAU laboratory manual · algorithms for evaluating polynomials", LAB_MANUAL),)),
-    4: ("MATLAB or Octave for engineering applications", "Week 6",
-        "Use the MATLAB edition for the worked calculations. The OAU lab manual provides the course’s GNU Octave commands and experiments.",
-        (("setup", (("section-setup-matlab", "Setting up MATLAB for the examples"),)),
-         ("matrices", (("vector-and-matrix-basics", "Entering and manipulating vectors and matrices"),
-                       ("row-and-column-operations", "Computing with rows and columns"))),
-         ("rootproblem", (("section-nonlineqn-rootproblem", "Modelling vibrations of a circular drum"),)),
-         ("polyinterp", (("interpolation-as-a-linear-system", "Using measured data to fit a polynomial"),))),
-        (("OAU laboratory manual · Octave functions and laboratory tasks", LAB_MANUAL),)),
-    5: ("Newton’s method for nonlinear systems", "Week 7",
-        "Begin with a single unknown, then use a Jacobian matrix to solve several nonlinear equations together.",
-        (("newton", (
-            ("section-nonlineqn-newton", "Newton’s method for one equation"),
-            ("convergence", "Quadratic convergence"),
-            ("implementation", "Implementing and stopping the iteration"),
-        )), ("newtonsys", (
-            ("section-nonlineqn-newtonsys", "Systems of nonlinear equations"),
-            ("linear-model", "The Jacobian and the linear model"),
-            ("the-multidimensional-newton-iteration", "Updating several unknowns together"),
-            ("implementation", "A worked MATLAB implementation for systems"),
-        ))), (("Class notes · Newton–Raphson, scanned pages 43–44", CLASS_NOTES),)),
-    6: ("Numerical solution of linear systems", "Week 8",
-        "Work from triangular systems to Gaussian elimination, LU factorization and row pivoting. The course handout also illustrates Jacobi iteration.",
-        (("linear-systems", (("section-linsys-linear-systems", "Writing a system as Ax = b"),
-                             ("dont-use-the-inverse", "Solving the system in MATLAB"),
-                             ("section-linsys-triangular", "Forward and backward substitution"),
-                             ("implementation", "Implementing triangular solves"))),
-         ("lu", (("triangular-product", "Products of triangular factors"),
-                 ("triangular-factorization", "Building an LU factorization"),
-                 ("section-lu-gausselim", "Gaussian elimination and the solution"))),
-         ("pivoting", (("section-linsys-pivoting", "Why an algorithm needs row pivoting"),
-                       ("choosing-a-pivot", "Choosing a pivot row"), ("permutations", "Keeping track of row exchanges"),
-                       ("linear-systems", "Solving a pivoted system")))),
-        (("CSC 307 handout · Gaussian elimination and Jacobi iteration",
-          "https://drive.google.com/file/d/1FVA8AtcpqYxyGaJgMv-aBXneJBZKtX9z/view"),)),
-    7: ("Numerical computation of eigenvalues and eigenvectors", "Weeks 9–10",
-        "Read the eigenvalue equation and characteristic polynomial, then trace how power iteration estimates an eigenvalue and its eigenvector.",
-        (("evd", (("section-matrixanaly-evd", "Eigenvalues, eigenvectors and characteristic polynomials"),
-                  ("complex-matrices", "Complex eigenvalues and matrix operations"),
-                  ("eigenvalue-decomposition", "Eigenvalue decomposition and MATLAB eig"))),
-         ("power", (("section-krylov-power", "Estimating an eigenvector by repeated multiplication"),
-                    ("dominant-eigenvalue", "The dominant eigenvalue"), ("algorithm", "The power method, step by step"),
-                    ("convergence-rate", "Convergence of the power method")))),
-        (("Class notes · characteristic polynomial and power method", CLASS_NOTES),)),
+READINGS = {
+    1: {
+        "title": "Numerical data representation and floating-point arithmetic",
+        "schedule": "Weeks 1–2",
+        "scope": "Start with how computers solve numerical problems, then follow how bits store integers and fractions. The Week 1 notes give extra practice converting between binary, octal, decimal and hexadecimal.",
+        "sections": (
+            ("Why use a computer for numerical work?", 1, 2),
+            ("Binary notation, integer storage and the sign bit", 106, 107),
+            ("Floating-point representation, precision and range", 108, 111),
+            ("Arithmetic with rounded numbers", 112, 114),
+        ),
+        "clips": {2: (0, .615), 106: (.452, 1), 114: (0, .603)},
+        "lecture_pdf": WEEK_ONE, "lecture_page": 3,
+        "references": (("Class notes · numbers, storage and machine arithmetic", CLASS_NOTES),
+                       ("OAU lab manual · number systems and machine precision", LAB_MANUAL)),
+    },
+    2: {
+        "title": "Numerical error, stability and convergence",
+        "schedule": "Weeks 3–4",
+        "scope": "Measure approximation errors, see how they accumulate, and test whether repeated calculations converge. Euler’s method provides a worked example of a calculation becoming unstable.",
+        "sections": (
+            ("Accuracy, precision and measuring error", 99, 105),
+            ("How rounding introduces error", 106, 113),
+            ("Truncation error and Taylor approximations", 114, 124),
+            ("Total error, error control and uncertain data", 125, 131),
+            ("When fixed-point iteration converges or diverges", 165, 169),
+            ("How sensitive is a linear system to errors?", 292, 297),
+            ("Stability and step size in Euler’s method", 585, 586),
+        ),
+        "clips": {131: (0, .651), 165: (.653, 1), 169: (0, .179),
+                  292: (.780, 1), 297: (0, .349), 585: (.343, 1), 586: (0, .194)},
+        "references": (("OAU lab manual · errors and error propagation", LAB_MANUAL),),
+    },
+    3: {
+        "title": "Formulating and designing numerical algorithms",
+        "schedule": "Week 5",
+        "scope": "Follow a model from a physical problem to a sequence of calculations, write the algorithm in MATLAB, then count the work in an elimination algorithm. The lab manual applies algorithm design and flowcharts to Horner’s polynomial method.",
+        "sections": (
+            ("From a physical problem to a numerical model", 4, 12),
+            ("Writing reusable scripts and functions", 53, 61),
+            ("Designing decisions, loops and nested steps", 65, 81),
+            ("Building and generalizing a numerical solver", 87, 90),
+            ("Counting operations in an algorithm", 258, 261),
+        ),
+        "clips": {12: (0, .197), 61: (0, .398), 65: (.557, 1), 81: (0, .550),
+                  87: (.327, 1), 258: (.845, 1), 261: (0, .139)},
+        "references": (("OAU lab manual · polynomial algorithms, flowcharts and Horner’s method", LAB_MANUAL),),
+    },
+    4: {
+        "title": "MATLAB or Octave for engineering applications",
+        "schedule": "Week 6",
+        "scope": "Enter data, perform calculations, draw graphs and write MATLAB programs. The circuit case study uses these tools to find currents and voltages. Use the linked lecture and labs for the course’s GNU Octave exercises.",
+        "sections": (
+            ("The MATLAB environment and storing values", 27, 35),
+            ("Mathematical operations and built-in functions", 36, 41),
+            ("Plotting and exploring measured data", 42, 48),
+            ("Writing programs and handling input and output", 53, 65),
+            ("Solving a system in MATLAB and analysing a circuit", 238, 243),
+        ),
+        "clips": {65: (0, .557), 238: (.722, 1)},
+        "lecture_pdf": WEEK_ONE, "lecture_page": 19,
+        "references": (("OAU lab manual · Octave programs and practical tasks", LAB_MANUAL),),
+    },
+    5: {
+        "title": "Newton’s method for nonlinear systems",
+        "schedule": "Week 7",
+        "scope": "Derive Newton’s update for one equation, extend it to simultaneous equations with a Jacobian matrix, and follow the iterations through a chemical-equilibrium example.",
+        "sections": (
+            ("Newton–Raphson for one equation", 169, 174),
+            ("Setting up simultaneous nonlinear equations", 312, 313),
+            ("Newton–Raphson for systems and the Jacobian", 314, 319),
+            ("Solving a chemical-equilibrium problem", 320, 322),
+        ),
+        "clips": {169: (.179, 1), 174: (0, .844), 312: (.387, 1)},
+        "references": (("Class notes · Newton–Raphson, scanned pages 43–44", CLASS_NOTES),),
+    },
+    6: {
+        "title": "Numerical solution of linear systems",
+        "schedule": "Week 8",
+        "scope": "Solve systems by elimination and substitution, factor a matrix into L and U, then compare Jacobi and Gauss–Seidel iteration. The class handout also identifies Gauss–Jordan elimination and works a Jacobi example.",
+        "sections": (
+            ("Writing a system as a matrix equation", 227, 237),
+            ("Solving a system using MATLAB", 238, 240),
+            ("Small systems and elimination", 248, 253),
+            ("Gaussian elimination and back substitution", 254, 260),
+            ("Choosing a pivot and exchanging rows", 261, 264),
+            ("LU factorization and triangular solves", 274, 283),
+            ("Gauss–Seidel, Jacobi iteration and convergence", 305, 312),
+        ),
+        "clips": {240: (0, .624), 264: (0, .635), 283: (0, .499), 312: (0, .387)},
+        "references": (("CSC 307 handout · Gaussian elimination and worked Jacobi iteration", LINEAR_HANDOUT),),
+    },
+    7: {
+        "title": "Numerical computation of eigenvalues and eigenvectors",
+        "schedule": "Weeks 9–10",
+        "scope": "Build the characteristic equation, calculate eigenvectors and trace the power method. Check the results with MATLAB’s eig function, then use them to analyse a building under earthquake loading.",
+        "sections": (
+            ("Eigenvalues, eigenvectors and the characteristic equation", 326, 330),
+            ("Interpreting vibration modes", 331, 332),
+            ("Computing the dominant eigenvalue and eigenvector", 333, 335),
+            ("Checking eigenpairs with MATLAB’s eig function", 336, 336),
+            ("Eigenvalues and earthquakes", 337, 339),
+            ("Practice with eigenvalues and eigenvectors", 340, 342),
+        ),
+        "references": (("Class notes · characteristic polynomial and power method", CLASS_NOTES),),
+    },
 }
-
-
-def make_reading(title, schedule, scope, chapters, references):
-    pages = []
-    for slug, passages in chapters:
-        for anchor, label in passages:
-            pages.append({"number": len(pages) + 1, "section": label, "url": f"{BOOK_URL}{slug}/", "anchor": anchor})
-    return {"title": title, "schedule": schedule, "scope": scope, "references": references,
-            "web_pages": pages, "sections": [(p["section"], p["number"], p["number"]) for p in pages]}
-
-
-READINGS = {number: make_reading(*topic) for number, topic in TOPICS.items()}
-
-for number, page in ((1, 3), (4, 19)):
-    READINGS[number]["lecture_pdf"] = "quizroom/readings/CSC307-Week-1-Lecture.pdf"
-    READINGS[number]["lecture_page"] = page

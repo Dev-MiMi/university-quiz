@@ -71,7 +71,11 @@ def write_selection(course, module, reading, source, destination):
             page = writer.add_page(pdf.pages[entry["source"] - 1], excluded_keys=["/Annots", "/AA", "/B"])
             top, bottom = entry["clip"]
             if top or bottom != 1:
-                box = page.cropbox
+                # Match the visible page used by PDF.js, even when a print bleed box extends past it.
+                media, crop = page.mediabox, page.cropbox
+                left, lower = max(media.left, crop.left), max(media.bottom, crop.bottom)
+                right, upper = min(media.right, crop.right), min(media.top, crop.top)
+                box = RectangleObject((left, lower, right, upper)) if left < right and lower < upper else media
                 page.cropbox = RectangleObject((box.left, box.top - box.height * bottom,
                                                 box.right, box.top - box.height * top))
             if not i or entry["section"] != pages[i - 1]["section"]:
