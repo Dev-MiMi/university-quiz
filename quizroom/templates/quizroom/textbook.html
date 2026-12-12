@@ -70,6 +70,7 @@
             <button type="button" class="button" id="highlight-selection">Highlight or add a note</button>
           </div>
           <p id="book-position" class="book-position">Reading page {{ page_number }} of {{ pages|length }}{% if printed_pages %} · Full PDF page {{ page.source }}{% endif %}</p>
+          {% include 'quizroom/practice_exercises.html' %}
           <details class="book-source">
             <summary>Reading sources and PDF</summary>
             {% if reading.static_pdf or book.device_pdf %}

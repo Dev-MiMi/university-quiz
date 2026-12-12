@@ -12,6 +12,7 @@ from django.views.decorators.http import require_safe
 
 from .numerical_readings import LEGACY_PASSAGE_COUNTS
 from .pdf_selections import SourceUnavailable, cached_selection, source_url
+from .practice_exercises import practice_exercises, reading_exercises
 from .study_guides import STUDY_GUIDES
 from .textbooks import COURSES, READINGS, reading_pages, selection_name, selection_title
 
@@ -62,6 +63,7 @@ def module_one(request, course, topic=None):
         "previous_page": pages[index - 1] if index > 0 else None,
         "next_page": pages[index + 1] if index + 1 < len(pages) else None,
         "topic_template": f"quizroom/{course}/module_one/{selected}.html",
+        "exercises": practice_exercises(course, selected),
         "is_entry": topic is None,
     })
 
@@ -157,6 +159,7 @@ def textbook(request, course, module=1):
         "next_reading": READINGS[course].get(module + 1),
         "previous_module": module - 1, "next_module": module + 1,
         "book": book, "printed_pages": bool(book.get("pdf_offset")),
+        "exercises": reading_exercises(course, module),
         "source_title": reading.get("source_title", book["title"]),
         "source_credit": reading.get("credit", book["credit"]),
         "pages": pages,

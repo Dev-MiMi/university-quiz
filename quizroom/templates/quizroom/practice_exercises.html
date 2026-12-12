@@ -1,0 +1,19 @@
+{% if exercises %}
+<section class="reader-exercises" aria-labelledby="practice-exercises-heading">
+  <h2 id="practice-exercises-heading">Practice exercises</h2>
+  <p class="reader-exercises-source">{{ exercises.source }}</p>
+  <ol class="reader-exercises-list">
+    {% for item in exercises.items %}
+      <li>
+        <p>{{ item.question }}</p>
+        {% if item.answer %}
+          <details>
+            <summary>Show answer</summary>
+            <p>{{ item.answer }}</p>
+          </details>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endif %}
