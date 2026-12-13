@@ -88,6 +88,128 @@ READINGS = {
             ),
             "clips": {26: (0, .80)},
         },
+        2: {
+            "title": "ER and EER modeling",
+            "schedule": "Module 2 · Chapters 4 and 6",
+            "scope": "Chapter 4, printed pages 105–123, covers the entity relationship model: entities, attributes, relationships, connectivity and cardinality, existence dependence, relationship strength, weak entities, participation, degree, and recursive relationships. Chapter 6, printed pages 194–205, adds the extended model: supertypes and subtypes, the specialization hierarchy, inheritance, the subtype discriminator, disjoint/overlapping and completeness constraints, entity clustering, and primary-key selection. The lecture's ER-diagram symbols and cardinality notation match this treatment.",
+            "sections": (
+                ("Entities and the entity relationship model", 105, 105),
+                ("Attributes and their kinds", 106, 110),
+                ("Relationships", 111, 111),
+                ("Connectivity and cardinality", 111, 112),
+                ("Existence dependence and relationship strength", 113, 116),
+                ("Weak entities", 116, 118),
+                ("Relationship participation", 118, 120),
+                ("Relationship degree and recursive relationships", 120, 123),
+                ("Supertypes and subtypes (Chapter 6)", 194, 196),
+                ("Inheritance and the subtype discriminator (Chapter 6)", 196, 197),
+                ("Disjoint, overlapping and completeness constraints (Chapter 6)", 197, 200),
+                ("Entity clustering (Chapter 6)", 200, 201),
+                ("Selecting primary keys (Chapter 6)", 201, 205),
+            ),
+        },
+        3: {
+            "title": "Record storage, file organization and indexes",
+            "schedule": "Module 3 · Chapters 3 and 11",
+            "scope": "Chapter 3, printed page 91, and Chapter 11, printed pages 445–456, cover how records are reached quickly: I/O units and blocks, what an index is, unique indexes and primary keys, hash, B-tree and bitmap indexes, data sparsity and index selectivity, and using indexes to optimise access. This edition does not use the lecture's heap, sorted-file and hash-file taxonomy of primary file organisation; it explains fast record access through indexes, which is what this reading presents.",
+            "sections": (
+                ("Components of an index (Chapter 3)", 91, 91),
+                ("Basic DBMS architecture and I/O (Chapter 11)", 445, 446),
+                ("Indexes and query optimization (Chapter 11)", 451, 452),
+                ("Hash, B-tree and bitmap indexes (Chapter 11)", 452, 453),
+                ("Optimizer choices and index use (Chapter 11)", 453, 455),
+                ("Index selectivity and conditional expressions (Chapter 11)", 455, 456),
+            ),
+            "clips": {456: (0, .80)},
+        },
+        4: {
+            "title": "Database languages and SQL",
+            "schedule": "Module 4 · Chapters 7 and 8",
+            "scope": "Chapter 7, printed pages 225–280, covers SQL as a data definition and data manipulation language: creating databases, the schema and data types, creating tables, constraints, indexes, adding and changing rows, SELECT with restrictions, operators, ordering, unique values, grouping, functions and joins. Chapter 8, printed pages 298–300, adds set operators such as UNION. The reading leaves out the end-of-chapter problems.",
+            "sections": (
+                ("Introduction to SQL: DDL and DML", 225, 226),
+                ("Creating the database and the schema", 229, 230),
+                ("Data types and creating table structures", 230, 235),
+                ("SQL constraints", 235, 238),
+                ("SQL indexes", 239, 240),
+                ("Adding, updating and deleting rows", 240, 246),
+                ("Select queries and conditional restrictions", 247, 251),
+                ("Arithmetic and logical operators", 251, 253),
+                ("Special operators and nulls", 253, 257),
+                ("Ordering, unique values and grouping", 263, 273),
+                ("Joining database tables, aliases and recursive joins", 274, 280),
+                ("Set operators: UNION and UNION ALL (Chapter 8)", 298, 300),
+            ),
+            "clips": {280: (0, .55)},
+        },
+        5: {
+            "title": "Query optimization",
+            "schedule": "Module 5 · Chapter 11",
+            "scope": "Chapter 11, printed pages 443–471, covers database performance tuning and query optimization: performance-tuning concepts, DBMS architecture, parsing, execution and fetching phases, indexes and query optimization, data sparsity and index selectivity, optimizer choices (rule-based and cost-based), hints, conditional expressions, query formulation and a worked optimization example.",
+            "sections": (
+                ("Database performance-tuning concepts", 443, 446),
+                ("The query processing phases", 449, 450),
+                ("Query processing bottlenecks", 450, 451),
+                ("Indexes and query optimization", 451, 453),
+                ("Optimizer choices: rule-based and cost-based", 453, 455),
+                ("Hints, index selectivity and conditional expressions", 455, 459),
+                ("Query formulation and tuning", 459, 462),
+                ("A query optimization example", 462, 471),
+            ),
+            "clips": {471: (0, .45)},
+        },
+        6: {
+            "title": "QBE and fourth-generation environments",
+            "schedule": "Module 6 · Chapter 8 and QBE handout",
+            "scope": "This edition has no dedicated QBE section, so the QBE method itself is presented on the study-notes page from the course's Query-by-Example handout. The textbook reading here covers the matching topic that is in the book: embedding non-procedural SQL queries in a procedural host language, from Chapter 8, printed pages 359–363, including the run-time and processing mismatches, the preprocessor and compilation steps, and the SQL communication area.",
+            "sections": (
+                ("Embedding SQL in a host language (Chapter 8)", 359, 360),
+                ("Preprocessing, compiling and linking embedded SQL (Chapter 8)", 361, 361),
+                ("The SQL communication area and status (Chapter 8)", 362, 363),
+            ),
+            "clips": {363: (0, .55)},
+        },
+        7: {
+            "title": "Database security and authorization",
+            "schedule": "Module 7 · Chapter 15",
+            "scope": "Chapter 15, printed pages 626–630, covers security: the three security goals (confidentiality, integrity, availability), security policies, security vulnerabilities and their measures, and authorization management — user access management, GRANT and REVOKE, physical access control, view definition, and DBMS usage monitoring.",
+            "sections": (
+                ("Security and the three security goals", 626, 627),
+                ("Security policies", 627, 627),
+                ("Security vulnerabilities and measures", 627, 629),
+                ("Authorization management and user access", 629, 630),
+            ),
+            "clips": {630: (0, .45)},
+        },
+        8: {
+            "title": "Data warehousing and data mining",
+            "schedule": "Module 8 · Chapter 13",
+            "scope": "Chapter 13, printed pages 514–564, covers the need for data analysis, business intelligence, and decision support data (operational versus decision support data), the data warehouse and data marts, the star schema, online analytical processing (OLAP), and data mining with its four phases. The reading ends before the end-of-chapter problems.",
+            "sections": (
+                ("The need for data analysis", 514, 515),
+                ("Business intelligence", 515, 520),
+                ("Decision support data", 520, 523),
+                ("The data warehouse and data marts", 523, 530),
+                ("Online analytical processing (OLAP)", 530, 541),
+                ("Data mining and its phases", 553, 556),
+                ("Data mining techniques and knowledge", 556, 564),
+            ),
+            "clips": {564: (0, .55)},
+        },
+        9: {
+            "title": "Object Query Language",
+            "schedule": "Module 9 · Appendix G",
+            "scope": "Appendix G, printed pages 171–216 (shown page numbers), covers the object-oriented data model — objects, object identity, classes and inheritance — the object-oriented database management system and its rules, and the object query language (OQL), including why it is less standardised than SQL. Because the appendix numbers its pages separately, this reading sets its own page offset.",
+            "pdf_offset": 729,
+            "sections": (
+                ("The object-oriented data model", 170, 174),
+                ("Objects, identity and composite objects", 182, 186),
+                ("The OODBMS and its rules", 198, 203),
+                ("OODBMS advantages and disadvantages", 211, 213),
+                ("The object query language (OQL)", 214, 216),
+            ),
+            "clips": {170: (.20, 1)},
+        },
     },
     "csc307": NUMERICAL_READINGS,
     "cpe301": {
@@ -335,7 +457,7 @@ READINGS = {
 
 
 def reading_pages(course, reading):
-    offset = COURSES[course].get("pdf_offset", 0)
+    offset = reading.get("pdf_offset", COURSES[course].get("pdf_offset", 0))
     clips = reading.get("clips", {})
     return [
         {"number": n, "source": n + offset, "section": title, "clip": clips.get(n, (0, 1))}
