@@ -29,6 +29,18 @@ COURSES = {
         "pdf_bytes": 24300628,
         "fingerprint": "a285cabd3aadf8658278506abf61e219",
     },
+    "csc305": {
+        "code": "CSC 305",
+        "name": "Introduction to Database Systems",
+        "unit": "Module",
+        "title": "Database Systems: Design, Implementation, and Management",
+        "credit": "Peter Rob and Carlos Coronel · 8th edition",
+        "drive_id": "1atuAmVo83G5T2TH9AN815WtLalEDSSVY",
+        "pdf_offset": 29,
+        "full_length": 1119,
+        "pdf_bytes": 56194575,
+        "fingerprint": "99de98dce9d3df1120691b26de6bf5b1",
+    },
     "csc307": {
         "code": "CSC 307", "name": "Numerical Computations I", "unit": "Topic",
         "title": "Applied Numerical Methods with MATLAB for Engineers and Scientists",
@@ -55,6 +67,25 @@ COURSES = {
 
 
 READINGS = {
+    "csc305": {
+        1: {
+            "title": "Database systems and their users",
+            "schedule": "Module 1 · Chapter 1",
+            "scope": "Chapter 1, printed pages 4–26. The reading starts with the introduction, follows data versus information and the role of the DBMS, reviews file-system problems, then describes the components of a database system and how the DBMS works.",
+            "sections": (
+                ("Introduction", 4, 4),
+                ("Data versus information", 5, 6),
+                ("Introducing the database and the DBMS", 6, 9),
+                ("Why database design is important", 10, 10),
+                ("File systems and their problems", 10, 17),
+                ("Database systems", 18, 19),
+                ("The database system environment", 19, 21),
+                ("DBMS functions", 21, 25),
+                ("Managing the database system", 25, 26),
+            ),
+            "clips": {26: (0, .80)},
+        },
+    },
     "csc307": NUMERICAL_READINGS,
     "cpe301": {
         1: {

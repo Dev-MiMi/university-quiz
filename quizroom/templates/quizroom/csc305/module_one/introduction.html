@@ -1,0 +1,38 @@
+<p>A database is a shared, integrated computer structure that stores a collection of end-user data, the raw facts of interest to the end user, and metadata, the data about data through which those raw facts are integrated and managed. The metadata describe each data element's name and type, whether it may be left empty, and the relationships that link it to other data. Because of this self-description, a database is often called a collection of self-describing data.</p>
+<p>A <mark>database management system</mark> (DBMS) is a collection of programs that manages the database structure and controls access to the data stored in the database. The DBMS serves as the intermediary between the user and the database: the database structure is stored as a collection of files, and the only way to reach the data in those files is through the DBMS. It receives every application request and translates it into the complex operations needed to fulfil that request, presenting the user or the application with a single, integrated view of the data while hiding the database's internal complexity.</p>
+
+<div class="reader-callout">
+  <p><strong>Data versus information.</strong> <mark>Data</mark> are raw facts that have not yet been processed to reveal their meaning. <mark>Information</mark> is the result of processing raw data to reveal its meaning, and it requires context. A temperature of 105 means little until you know whether it is Fahrenheit or Celsius and whether it is a machine, a body, or the outside air.</p>
+</div>
+
+<h2>Why a DBMS is used</h2>
+<ul>
+  <li><strong>Improved data sharing.</strong> The DBMS lets multiple applications and users share the same well-managed data, so they can respond quickly to changes.</li>
+  <li><strong>Improved data security.</strong> The DBMS provides a framework for enforcing data privacy and security policies.</li>
+  <li><strong>Better data integration.</strong> Wider access to well-managed data promotes an integrated view of the organisation's operations and a clearer view of the big picture.</li>
+  <li><strong>Minimised data inconsistency.</strong> When different versions of the same data appear in different places, inconsistency results. A properly designed database greatly reduces that risk.</li>
+  <li><strong>Improved data access.</strong> The DBMS gives quick answers to ad hoc queries. A <strong>query</strong> is a specific request for data manipulation, and the DBMS returns the answer as the <strong>query result set</strong>.</li>
+  <li><strong>Improved decision making.</strong> Better-managed data and improved access let a manager make better decisions.</li>
+</ul>
+
+<h2>Components of a database system</h2>
+<p>The term <mark>database system</mark> refers to an organisation of components that define and regulate the collection, storage, management, and use of data. From a general management point of view it is made of five major parts.</p>
+<dl class="reader-definitions">
+  <div><dt>Hardware</dt><dd>All the system's physical devices: computers, storage devices, printers, network devices, and other equipment such as ATMs and ID readers.</dd></div>
+  <div><dt>Software</dt><dd>Operating-system software, DBMS software, and application programs and utilities. The DBMS manages the database; applications and utilities let users access and manipulate the data.</dd></div>
+  <div><dt>People</dt><dd>All users of the system. On the basis of job function they are grouped as system administrators, database administrators, database designers, systems analysts and programmers, and end users.</dd></div>
+  <div><dt>Procedures</dt><dd>The instructions and rules that govern the design and use of the database system, including how data and generated information are monitored and audited.</dd></div>
+  <div><dt>Data</dt><dd>The end-user data and metadata that the system collects, stores, and manages.</dd></div>
+</dl>
+
+<h2>Who uses the database</h2>
+<ul>
+  <li><strong>System administrators</strong> oversee the database system's general operations.</li>
+  <li><strong>Database administrators (DBAs)</strong> manage the DBMS and ensure the database functions properly.</li>
+  <li><strong>Database designers</strong> design the database structure. They are, in effect, the database architects; a poor design limits what programmers and DBAs can achieve.</li>
+  <li><strong>Systems analysts and programmers</strong> design and implement the application programs, including the screens, reports, and procedures through which end users reach the data.</li>
+  <li><strong>End users</strong> use the application programs to run daily operations. High-level end users use the information from the database to make tactical and strategic decisions.</li>
+</ul>
+
+<h2>Why database design matters</h2>
+<p>Good decisions require good information derived from raw facts, and those facts must be stored in a format that is easy to access and process. A database that is not properly designed cannot be rescued by better application programs or more dedicated administrators, so the design of the database structure is a central concern from the very first chapter onward.</p>

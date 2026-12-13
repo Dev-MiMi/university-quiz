@@ -1,4 +1,14 @@
 STUDY_GUIDES = {
+    "csc305": {
+        "course_code": "CSC 305",
+        "label": "Module 1",
+        "description": "Databases and their users, database-system architecture, and the data models behind them.",
+        "topics": (
+            ("introduction", "Databases and database users"),
+            ("revision", "Revision questions"),
+            ("sources", "Course materials"),
+        ),
+    },
     "cpe301": {
         "course_code": "CPE 301",
         "label": "Topic 1",
