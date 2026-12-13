@@ -32,10 +32,14 @@
 </div>
 
 <h2>Database system concepts and architecture</h2>
-<p>A well-designed database follows the same process as any careful engineering design: it starts at a high level of abstraction and adds detail as the design approaches implementation. In the early 1970s the American National Standards Institute (ANSI) Standards Planning and Requirements Committee (ANSI/SPARC) defined a framework of three levels of data abstraction — external, conceptual, and internal — that is still used to describe database architecture.</p>
+<p>A well-designed database follows the same process as any careful engineering design: it starts at a high level of abstraction and adds detail as the design approaches implementation. In the early 1970s the American National Standards Institute (ANSI) Standards Planning and Requirements Committee (ANSI/SPARC) defined a framework of data abstraction that is still used to describe database architecture. The book describes four levels: external, conceptual, internal, and physical.</p>
 <dl class="reader-definitions">
   <div><dt>External model</dt><dd>The end users' view of the data environment. A specific representation of an external view is an <strong>external schema</strong>, and each business unit can have its own external schema of the entities, relationships, and constraints it needs.</dd></div>
   <div><dt>Conceptual model</dt><dd>Integrates all external views into a single global view of the entire database as seen by the whole organisation, graphically represented by an ERD. Creating a conceptual model that could be implemented in any DBMS is the task of logical design.</dd></div>
-  <div><dt>Internal model</dt><dd>The representation of the database as “seen” by the DBMS once a specific DBMS has been selected. It maps the conceptual model to the DBMS and requires more or less detail depending on the data model.</dd></div>
+  <div><dt>Internal model</dt><dd>The representation of the database as “seen” by the DBMS once a specific DBMS has been selected. It maps the conceptual model to the DBMS and is software-dependent, so a change of DBMS requires the internal model to change.</dd></div>
+  <div><dt>Physical model</dt><dd>Operates at the lowest level of abstraction, describing the way data are saved on storage media such as disks or tapes. It defines the physical storage devices and the access methods required to reach the data, and is both software- and hardware-dependent.</dd></div>
 </dl>
-<p>The three levels are linked by two forms of independence. <strong>Logical independence</strong> exists because you can change the conceptual model without affecting the external models. <strong>Physical independence</strong> exists because you can change the internal model without affecting the conceptual model. Together they let the database evolve at one level without forcing changes at the others.</p>
+<p>The levels are linked by two forms of independence. <strong>Logical independence</strong> exists when you can change the internal model without affecting the conceptual model. <strong>Physical independence</strong> exists when you can change the physical model without affecting the internal model. Together they let the database change at one level without forcing changes at the levels around it.</p>
+<div class="reader-callout">
+  <p>The lecture's slide names three levels — external, conceptual, and internal. The physical model above is the fourth level that this textbook adds in Section 2.6.4, so it is included here to keep the book's treatment complete.</p>
+</div>

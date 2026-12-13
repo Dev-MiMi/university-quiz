@@ -71,7 +71,7 @@ READINGS = {
         1: {
             "title": "Database systems and their users",
             "schedule": "Module 1 · Chapters 1–2",
-            "scope": "Chapter 1, printed pages 4–26, followed by Chapter 2, printed pages 48–52 for the three levels of data abstraction. The reading covers data versus information, the database and the DBMS, types of databases, the database-system components and users, and the external, conceptual, and internal models.",
+            "scope": "Chapter 1, printed pages 4–26, followed by Chapter 2, printed pages 48–52 for the degrees of data abstraction. The reading covers data versus information, the database and the DBMS, types of databases, the database-system components and users, and the external, conceptual, internal and physical models with logical and physical independence.",
             "sections": (
                 ("Introduction", 4, 4),
                 ("Data versus information", 5, 6),
@@ -83,9 +83,10 @@ READINGS = {
                 ("DBMS functions", 21, 25),
                 ("Managing the database system", 25, 26),
                 ("Degrees of data abstraction (Chapter 2)", 48, 49),
-                ("The external, conceptual and internal models (Chapter 2)", 50, 52),
+                ("The external and conceptual models (Chapter 2)", 50, 50),
+                ("The internal and physical models (Chapter 2)", 51, 52),
             ),
-            "clips": {26: (0, .80), 52: (0, .55)},
+            "clips": {26: (0, .80)},
         },
     },
     "csc307": NUMERICAL_READINGS,
