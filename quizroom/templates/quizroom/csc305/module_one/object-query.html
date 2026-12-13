@@ -1,0 +1,22 @@
+<p>The relational model dominates business data processing, but it cannot represent every object well. The <mark>object-oriented data model (OODM)</mark> was developed to represent the real world more closely by containing both data and their relationships in a single structure called an <strong>object</strong>, and it is the basis for the <mark>object-oriented database management system (OODBMS)</mark>. This topic introduces the object model and the query language it uses.</p>
+
+<h2>Objects and classes</h2>
+<dl class="reader-definitions">
+  <div><dt>Object</dt><dd>Described by its factual content, like an entity, but — unlike an entity — it also includes information about the relationships among its facts and its relationships with other objects, giving the facts greater meaning.</dd></div>
+  <div><dt>Object identifier (OID)</dt><dd>An identity-based identifier used to establish relationships among objects, independent of the object's state. This lets the system compare objects either by their OID (identical) or by their state (equal).</dd></div>
+  <div><dt>Class</dt><dd>A collection of similar objects. Classes are arranged in a class hierarchy (or class lattice when multiple inheritance is allowed), defining superclass–subclass relationships.</dd></div>
+  <div><dt>Methods and encapsulation</dt><dd>Object-oriented design binds data and the operations on that data into one self-contained unit, unlike the relational model where operations live in external application code.</dd></div>
+  <div><dt>Inheritance</dt><dd>A subclass inherits the attributes and methods of its superclass, and can add or override its own.</dd></div>
+</dl>
+<p>Object-oriented database design is <strong>iterative and incremental</strong>. The designer identifies each real-world object and defines its internal data representation, semantic constraints, and operations; groups similar objects into classes; and implements constraints and operations through methods. This produces a more complete and meaningful description of the database than conventional design, at the cost of greater conceptual complexity.</p>
+
+<h2>The object query language (OQL)</h2>
+<p>Just as SQL is the standard query language for relational databases, an OODBMS needs a query language of comparable power. The <mark>object query language (OQL)</mark> is the database query language used by an OODBMS. One of the defining rules of an OODBMS (rule 13 in the standard guidelines) is that data query must be simple: relational DBMSs provide a standard query method through SQL, and an OODBMS must provide an OQL with similar capability.</p>
+<p>The central problem of the object model, however, is the <strong>lack of a universally accepted underlying mathematical model for data manipulation</strong>. Without a universal access standard, each implementation is forced to create its own version of OQL. Different vendors therefore produce different versions, which limits true interoperability.</p>
+<div class="reader-callout">
+  <p>Several groups are working on object-oriented standards. The <mark>Object Management Group (OMG)</mark> developed the Unified Modeling Language (UML) to facilitate modelling in an object-oriented environment — an attempt at a common notation where the query language still lacks one.</p>
+</div>
+
+<h2>Where object databases fit</h2>
+<p>The OODBMS occupies a strong niche rather than a broad market share, because the relational DBMS has incorporated many object features while keeping its conceptual simplicity. That combination — the <mark>extended relational data model</mark> — is what most business applications use today. Object databases remain strongest where the relational model fits poorly: applications needing very large amounts of data, several complex relationships, and specialised data types, such as CAD, CAM, computer-integrated manufacturing, multimedia, medical, architectural, mapping, simulation, and scientific applications.</p>
+<p>In practice, some OODBMS implementations provide extensions to relational SQL to make integration between OODBMS and RDBMS possible, so the two worlds increasingly meet.</p>

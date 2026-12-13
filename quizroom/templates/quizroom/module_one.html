@@ -60,7 +60,6 @@
         <article class="reader-section{% if page.slug == 'sources' %} reader-sources{% endif %}" id="module-guide" aria-labelledby="topic-heading" tabindex="-1">
           <h1 id="topic-heading">{{ page.title }}</h1>
           {% include topic_template %}
-          {% include 'quizroom/practice_exercises.html' %}
         </article>
         {% include 'quizroom/study_pagination.html' with label='Study navigation below notes' %}
       </div>

@@ -1,0 +1,43 @@
+<p>A conceptual data model describes the data requirements of an organisation independently of the database type. The <mark>entity relationship (ER) model</mark> is the most widely used conceptual model, and an <mark>entity relationship diagram</mark> (ERD) represents the conceptual database as viewed by the end user. An ERD depicts three main components: <strong>entities</strong>, <strong>attributes</strong>, and <strong>relationships</strong>.</p>
+<p>The <mark>extended entity relationship model</mark> (EERM), also called the enhanced entity relationship model, adds further semantic constructs to the original ER model — entity supertypes, entity subtypes, and entity clustering — and its diagram is an <strong>EER diagram</strong> (EERD).</p>
+
+<h2>Entities</h2>
+<p>An <mark>entity</mark> is a real-world object about which data are collected. Because it represents a real-world object, the words <em>entity</em> and <em>object</em> are often used interchangeably. In a college design the entities include students, classes, teachers, and classrooms. An <strong>entity set</strong> is a collection of like entities; each row of the resulting table is one entity instance or occurrence.</p>
+
+<h2>Attributes</h2>
+<p><mark>Attributes</mark> are the characteristics of an entity. Each attribute has a <strong>domain</strong>, the set of possible values it may take — for example, a grade point average is written (0,4). Several kinds of attribute appear in ER modelling.</p>
+<dl class="reader-definitions">
+  <div><dt>Required and optional</dt><dd>A <strong>required</strong> attribute must have a value (it is shown in bold); an <strong>optional</strong> attribute may be left empty.</dd></div>
+  <div><dt>Simple and composite</dt><dd>A <strong>composite</strong> attribute can be subdivided into further attributes, such as ADDRESS into street, city, state, and zip code. A <strong>simple</strong> attribute cannot be subdivided, such as age, sex, or marital status.</dd></div>
+  <div><dt>Single-valued and multivalued</dt><dd>A <strong>single-valued</strong> attribute has only one value (a person's Social Security number). A <strong>multivalued</strong> attribute can have many values (a person's several college degrees, or a car's several colours).</dd></div>
+  <div><dt>Derived</dt><dd>A <strong>derived</strong> attribute is calculated from other attributes, such as an employee's age computed from the date of birth. It need not be stored.</dd></div>
+  <div><dt>Identifiers</dt><dd>An <strong>identifier</strong> (primary key) uniquely identifies each entity instance. A <strong>composite identifier</strong> is a primary key made of more than one attribute.</dd></div>
+</dl>
+<div class="reader-callout">
+  <p>Although the conceptual model can handle multivalued attributes, a relational DBMS cannot: every column/row intersection holds a single value. The designer either splits the multivalued attribute into several new attributes or moves it into a new entity set.</p>
+</div>
+
+<h2>Relationships</h2>
+<p>A <mark>relationship</mark> is an association between entities. The entities that take part are its <strong>participants</strong>, and the relationship is named with an active or passive verb: a STUDENT takes a CLASS, a PROFESSOR teaches a CLASS. Relationships always operate in both directions, and both directions must be known to classify the relationship.</p>
+<dl class="reader-definitions">
+  <div><dt>Connectivity and cardinality</dt><dd><strong>Connectivity</strong> describes the relationship classification (1:1, 1:M, M:N). <strong>Cardinality</strong> gives the minimum and maximum number of entity occurrences on each side, such as (1,4).</dd></div>
+  <div><dt>Existence dependence</dt><dd>An entity is <strong>existence-dependent</strong> if it can exist only when associated with another entity (it has a mandatory foreign key); otherwise it is existence-independent, or strong.</dd></div>
+  <div><dt>Relationship strength</dt><dd>A <strong>strong (identifying)</strong> relationship exists when the primary key of the related entity contains a primary-key component of the parent. A <strong>weak (non-identifying)</strong> relationship exists when it does not.</dd></div>
+  <div><dt>Weak entity</dt><dd>A <strong>weak entity</strong> is both existence-dependent and has a primary key partially or totally derived from its parent — for example, DEPENDENT in "EMPLOYEE has DEPENDENT".</dd></div>
+  <div><dt>Participation</dt><dd><strong>Optional</strong> participation means an entity does not require a corresponding occurrence in the relationship; <strong>mandatory</strong> participation means it does.</dd></div>
+  <div><dt>Degree</dt><dd>The <strong>degree</strong> is the number of entities in a relationship: <strong>unary</strong> (one, a recursive relationship on the same entity set), <strong>binary</strong> (two, the most common), or <strong>ternary</strong> (three).</dd></div>
+</dl>
+<p>A <mark>recursive</mark> relationship relates occurrences of the same entity set, such as "an EMPLOYEE manages many EMPLOYEEs" or "a COURSE is a prerequisite for many COURSEs".</p>
+
+<h2>Extended ER: supertypes and subtypes</h2>
+<p>As data structures grow more complex, the EER model captures more meaning. Employees, for example, can be grouped into subtypes that share the characteristics of a common supertype. This grouping has two benefits: it avoids unnecessary nulls when some employees have characteristics others do not, and it lets a subtype take part in relationships unique to it.</p>
+<p>The supertype and subtypes are arranged in a <mark>specialization hierarchy</mark> that reflects a 1:1 relationship between the supertype and each subtype — a "is-a" relationship: a pilot is an employee, a mechanic is an employee. The hierarchy provides three capabilities:</p>
+<dl class="reader-definitions">
+  <div><dt>Inheritance</dt><dd>Each subtype inherits the attributes and relationships of its supertype, including the supertype's primary key. Subtypes carry only the attributes unique to them.</dd></div>
+  <div><dt>Subtype discriminator</dt><dd>The attribute in the supertype that determines to which subtype each occurrence belongs — for example, EMP_TYPE with values "P", "M", and "A" for pilot, mechanic, and accountant.</dd></div>
+  <div><dt>Constraints</dt><dd>A <strong>disjoint</strong> constraint means an occurrence belongs to at most one subtype; an <strong>overlapping</strong> constraint allows several. A <strong>partial</strong> completeness constraint means some supertype occurrences need not belong to any subtype; a <strong>total</strong> constraint means every occurrence must.</dd></div>
+</dl>
+<p>Implementing disjoint subtypes is based on a single discriminator value, while overlapping subtypes require one discriminator attribute per subtype. The EER model also supports <mark>entity clustering</mark>, a virtual entity that groups several interrelated entities and relationships to keep a large ERD readable.</p>
+
+<h2>Selecting primary keys</h2>
+<p>The primary key is an entity's most important characteristic: it guarantees entity integrity and, together with foreign keys, implements relationships. A <mark>natural key</mark> is a real-world identifier familiar to end users, such as an invoice number; a <mark>surrogate key</mark> is a system-assigned value used when no natural key exists or the natural key is unsuitable. A good primary key is unique, non-intelligent (factless), does not change over time, and preferably uses the fewest attributes possible.</p>

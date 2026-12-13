@@ -1,0 +1,23 @@
+<p>Data are physically stored in the database as records and blocks, and the speed with which a query is answered depends heavily on how those records are organised and how they are reached. This topic covers the ways the textbook explains fast access to records: the role of <mark>indexes</mark>, the data structures used to build them, and how the DBMS uses them to speed up searches.</p>
+
+<h2>Records, blocks and I/O</h2>
+<p>An <mark>input/output (I/O) request</mark> is a low-level read or write operation to and from a computer device such as memory or a hard disk. To move data from permanent storage (the data files) to RAM (the data cache), the DBMS issues I/O requests and waits for the replies. An I/O disk read retrieves an <strong>entire physical disk block</strong> — generally containing multiple rows — even if only one attribute of one row is used. The physical block size depends on the operating system and can be 4K, 8K, 16K, 32K, 64K, or larger. Because the DBMS always tries to minimise I/O operations, the cost of I/O is the primary factor in deciding how to access the data.</p>
+
+<h2>What an index is</h2>
+<p>An <mark>index</mark> is an ordered set of values that contains an <strong>index key</strong> and <strong>pointers</strong>; the pointers are the row IDs of the actual table rows. Conceptually it is like a book index: you look up the word (the key) and it gives you the page number (the pointer) that directs you to the right page. An <strong>index scan</strong> is more efficient than a full table scan because the index data are preordered and usually much smaller than the table.</p>
+<p>Indexes play an important role in implementing primary keys. When you declare a table's primary key, the DBMS automatically creates a <mark>unique index</mark> on the primary-key column(s): a unique index is one in which the index key can have only one associated pointer value (row). An index key can also be composed of one or more attributes, letting a query retrieve rows ordered by one attribute and, within it, by another.</p>
+
+<h2>Types of index</h2>
+<p>Most DBMSs implement indexes using one of the following data structures.</p>
+<dl class="reader-definitions">
+  <div><dt>Hash index</dt><dd>A hash algorithm creates a hash value from a key column; that value points to an entry in a hash table, which in turn points to the data row. Good for simple, fast lookups.</dd></div>
+  <div><dt>B-tree index</dt><dd>The default and most common index. It is used mainly for tables in which column values repeat a relatively small number of times, and keeps the data sorted so range searches and ordering are efficient.</dd></div>
+  <div><dt>Bitmap index</dt><dd>Uses a bitmap for each distinct value of a column, which is efficient when a column has few distinct values (low sparsity).</dd></div>
+</dl>
+<p>Whether an index is worth creating depends on the <mark>data sparsity</mark> of the column — the number of different values it can have. A STU_SEX column with only M and F values has <strong>low sparsity</strong>; a date-of-birth column has <strong>high sparsity</strong>. Searching a low-sparsity column reads a high percentage of rows anyway, so an index may be unnecessary work. <mark>Index selectivity</mark> is the measure used to decide when an index is recommended.</p>
+
+<h2>Using indexes to optimise access</h2>
+<p>Indexes speed up searching, sorting, aggregate functions, and even join operations. Given the right conditions, a query can be answered from the index alone: for example, <code>SELECT MIN(P_QOH) FROM PRODUCT</code> can read only the first entry of an ascending index on P_QOH without touching the table's data blocks.</p>
+<div class="reader-callout">
+  <p>The lecture describes this topic using the classic file-organisation vocabulary — <em>record storage</em>, <em>primary file organisation</em> (heap, sorted and hash files), and <em>dense and sparse indexes</em>. This textbook edition does not use that taxonomy; it explains fast record access through the index concepts above, which is what this page covers.</p>
+</div>

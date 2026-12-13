@@ -1,0 +1,33 @@
+<p><mark>Security</mark> refers to the activities and measures taken to ensure the confidentiality, integrity, and availability of an information system and its main asset, data. Securing data requires a comprehensive, company-wide approach: you cannot secure data without securing all the processes and systems around it — the hardware, the software, the network and its devices, the people, the procedures, and the data itself.</p>
+
+<h2>The three security goals</h2>
+<dl class="reader-definitions">
+  <div><dt>Confidentiality</dt><dd>Ensuring data are protected against unauthorised access and, when accessed by an authorised user, are used only for an authorised purpose. It safeguards against disclosure that would violate a person's or organisation's privacy.</dd></div>
+  <div><dt>Integrity</dt><dd>Ensuring data remain accurate and reliable and are not altered improperly.</dd></div>
+  <div><dt>Availability</dt><dd>Ensuring the data and the system remain accessible to authorised users when needed.</dd></div>
+</dl>
+
+<h2>Security policies and vulnerabilities</h2>
+<p>The database security officer and the database administrator work together to establish a cohesive security strategy. It begins with a <mark>security policy</mark> — a collection of standards, policies, and procedures created to guarantee the security of a system and to ensure auditing and compliance. A security audit starts by identifying the <mark>security vulnerabilities</mark> in the organisation's infrastructure and the measures to protect against them. A vulnerability is a weakness in a system component that could be exploited to allow unauthorised access or cause service disruption; its nature may be:</p>
+<ul>
+  <li><strong>Technical</strong> — a flaw in the operating system or a browser, such as buffer-overflow or SQL-injection attacks.</li>
+  <li><strong>Managerial</strong> — for example, not educating users about critical security issues.</li>
+  <li><strong>Cultural</strong> — such as hiding passwords under the keyboard or not shredding confidential reports.</li>
+  <li><strong>Procedural</strong> — not requiring complex passwords or not checking user IDs.</li>
+</ul>
+<p>When a vulnerability is left unchecked it can become a security threat, so each system component — operating system, applications, network, and people — is matched with appropriate measures such as applying patches, installing antivirus software, enforcing audit trails, and performing backups.</p>
+
+<h2>Authorization management</h2>
+<p>Protecting the data in the database is the job of <mark>authorization management</mark>, which defines procedures to protect and guarantee database security and integrity. Its procedures include user access management, view definition, DBMS access control, and DBMS usage monitoring.</p>
+<dl class="reader-definitions">
+  <div><dt>User access management</dt><dd>Limit access to the database. Define each user to the database at both the operating-system and the DBMS level, assign passwords, and define the type of authorised access — which may be read-only or may include READ, WRITE, and DELETE privileges. Access privileges are assigned through the SQL <code>GRANT</code> and <code>REVOKE</code> commands.</dd></div>
+  <div><dt>Physical access control</dt><dd>Prevent unauthorised users from directly reaching the DBMS installation through secured entrances, password-protected workstations, badges, closed-circuit video, voice recognition, or biometric technology.</dd></div>
+  <div><dt>View definition</dt><dd>The DBA defines views to control the scope of data an authorised user can see. The SQL <code>CREATE VIEW</code> command defines views, and some DBMSs offer a virtual private database that gives different users customised views.</dd></div>
+  <div><dt>DBMS usage monitoring</dt><dd>Audit logs record database activity so misuse can be detected and investigated.</dd></div>
+</dl>
+<div class="reader-callout">
+  <p><mark>Authentication</mark> proves who a user is (for example, through a password); <mark>authorization</mark> decides what that identified user may do. <code>GRANT</code> gives a privilege to a user or role; <code>REVOKE</code> takes it away.</p>
+</div>
+
+<h2>The DBA's supporting tools</h2>
+<p>Two tools support administration and security. The <mark>data dictionary</mark> stores the definition of the data — the metadata — and gives the DBMS its self-describing characteristic; it may be integrated with the DBMS or standalone, and active (updated automatically on every access) or passive. <mark>CASE tools</mark> are computer-aided software engineering tools that support database analysis and design.</p>

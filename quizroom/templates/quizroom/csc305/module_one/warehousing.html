@@ -1,0 +1,35 @@
+<p>Organisations grow and prosper as they gain a better understanding of their environment. Managers track daily transactions to evaluate how the business is performing, and by tapping into the operational database they develop strategies to meet organisational goals. This is the world of <mark>business intelligence (BI)</mark> — not a product by itself, but a framework of concepts, practices, tools, and technologies that help a business understand its capabilities and identify opportunities for competitive advantage.</p>
+<p>BI follows a repeating cycle: collect and store operational data; aggregate it into decision support data; analyse it to generate information; present that information to support decisions; make the decisions, which generate more data; and monitor the results.</p>
+
+<h2>Operational versus decision support data</h2>
+<p>The data used for day-to-day operations differ sharply from the data used for decision support. <mark>Operational data</mark> are current, real-time, atomically detailed, and stored in a highly normalised relational model. <mark>Decision support data</mark> are historical snapshots with a clear time component, summarised at high levels of aggregation, and often held in complex, non-normalised structures.</p>
+<dl class="reader-definitions">
+  <div><dt>Data currency</dt><dd>Operational data are current operations and real-time; decision support data are historic snapshots with a time component (week, month, year).</dd></div>
+  <div><dt>Granularity</dt><dd>Operational data are atomic and detailed; decision support data are summarised.</dd></div>
+  <div><dt>Data model</dt><dd>Operational data are highly normalised and mostly relational; decision support data are non-normalised and can use complex structures.</dd></div>
+</dl>
+
+<h2>The data warehouse</h2>
+<p>A <mark>data warehouse</mark> is an integrated, subject-oriented, time-variant, and non-volatile collection of data used to support strategic decision making. It is not simply a big summarised database: a complete data warehouse architecture includes a decision support data store, a data extraction and integration filter, and a specialised presentation interface. A <mark>data mart</mark> is the same idea on a smaller scale — the only difference between a data mart and a data warehouse is the size and scope of the problem being solved.</p>
+<p>In 1994 William H. Inmon and Chuck Kelley created <strong>twelve rules</strong> that define a data warehouse, among them that the data warehouse and operational environments are separated, and that warehouse data are integrated, subject-oriented, time-variant, and non-volatile.</p>
+<p>A common way to model decision support data is the <mark>star schema</mark>, which maps multidimensional data into a relational database. It has four components: facts, dimensions, attributes, and attribute hierarchies. It was developed because ER and normalisation did not yield a structure well suited to advanced analysis, and it yields an easily implemented model that still preserves the relational structures of the operational database.</p>
+
+<h2>Online analytical processing (OLAP)</h2>
+<p><mark>Online analytical processing (OLAP)</mark> is a newer generation of decision support tools that creates an advanced analysis environment supporting decision making, business modelling, and operations research. OLAP systems share four main characteristics:</p>
+<ul>
+  <li>They use <strong>multidimensional data analysis</strong> techniques.</li>
+  <li>They provide <strong>advanced database support</strong>.</li>
+  <li>They provide an <strong>easy-to-use end-user interface</strong>.</li>
+  <li>They use a <strong>client/server architecture</strong>.</li>
+</ul>
+<p>OLAP comes in relational and multidimensional forms. SQL extensions such as <code>ROLLUP</code>, used with <code>GROUP BY</code>, let a query generate subtotals for each listed column and a grand total, which is exactly the kind of aggregation that analysis needs.</p>
+
+<h2>Data mining</h2>
+<p><mark>Data mining</mark> describes a new breed of specialised decision support tools that automate data analysis and create knowledge. Banks and credit-card companies, for example, use knowledge-based analysis to detect fraud. Data form the base of the knowledge pyramid, information sits in the middle, and knowledge is at the apex.</p>
+<p>Data mining generally proceeds through four phases:</p>
+<ol class="reader-steps">
+  <li><strong>Data preparation.</strong> Identify the data sets and cleanse them of impurities. Because warehouse data are already integrated and filtered, the warehouse is usually the target for data mining.</li>
+  <li><strong>Data analysis and classification.</strong> Apply algorithms to find groupings and clusters, dependencies and links, and patterns, trends, and deviations.</li>
+  <li><strong>Knowledge acquisition.</strong> Use the analysis results, with possible user intervention, to gain knowledge that may yield competitive advantage.</li>
+  <li><strong>Prognosis.</strong> Use the knowledge to predict future behaviour and support decisions.</li>
+</ol>

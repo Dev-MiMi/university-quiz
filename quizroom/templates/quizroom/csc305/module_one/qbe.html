@@ -1,0 +1,33 @@
+<p>Not every database user writes SQL by hand. <mark>Query-by-Example (QBE)</mark> is a high-level database language that gives an alternative to SQL for querying a relational database, and it can be translated to SQL. It was developed at IBM by M. Zloof, and many databases now include QBE-like extensions. QBE is convenient because it provides a unified way to query, update, define, and control a database, while requiring little knowledge from the user and offering a simple, graphical, tabular interface.</p>
+
+<h2>How QBE works</h2>
+<p>Instead of writing text SQL commands, the user programs within two-dimensional <mark>skeleton tables</mark> — table-shaped templates on which the query is drawn. The user fills fields with either a <strong>constant</strong> (a literal value) or a <strong>variable</strong> (an example value), which is why it is called query <em>by example</em>.</p>
+<dl class="reader-definitions">
+  <div><dt>Basic queries</dt><dd>Entering variables under the columns you want prints those fields. Variables that appear only once can be omitted, and a shorthand symbol prints all fields.</dd></div>
+  <div><dt>Selections</dt><dd>Placing a constant in a field restricts the rows, such as printing all sailors whose rating is 10.</dd></div>
+  <div><dt>Ordering and grouping</dt><dd>The operators AO and DO order the answer in ascending or descending order, and UNO eliminates duplicate tuples.</dd></div>
+  <div><dt>Multiple relations</dt><dd>Placing the same variable in a join column of two tables selects tuples across both relations, such as sailors who reserved a boat on a given date and are older than 25.</dd></div>
+  <div><dt>Condition box</dt><dd>A condition box expresses conditions involving two or more columns, aggregate operations on a group, and the AND and OR operators.</dd></div>
+  <div><dt>Unnamed columns</dt><dd>An unnamed column can display information from more than one table without storing it.</dd></div>
+</dl>
+<p>Insertion, deletion, and updating are all done in the same tabular way. QBE's main contribution is its interface: a text command becomes a graphical, tabular one, the user draws the table needed directly, it is easier to learn than SQL, and users have scored higher than SQL users in paper-and-pencil testing. Its ideas have been extended to spatial QBE (retrieving objects by location) and to multimedia queries using a similarity function.</p>
+<div class="reader-callout">
+  <p>The QBE material on this page is drawn from the course's <em>Query-by-Example</em> handout, because the textbook edition does not devote a section to QBE. The fourth-generation environments the outline mentions build on the same idea of a non-procedural, easier-to-use interface.</p>
+</div>
+
+<h2>Embedding queries in a procedural language</h2>
+<p>A <mark>fourth-generation environment</mark> lets users and programmers avoid knowing the physical storage format by working at a higher level. Often, though, a query must run inside an ordinary program. <mark>Embedded SQL</mark> refers to SQL statements contained within an application programming language such as Visual Basic.NET, C#, COBOL, or Java. The language that hosts the SQL is called the <strong>host language</strong>, and embedded SQL remains the most common way to give procedural capabilities to DBMS-based applications.</p>
+<p>Mixing SQL with a procedural language requires understanding key differences between them:</p>
+<ul>
+  <li><strong>Run-time mismatch.</strong> SQL is non-procedural and interpreted, one instruction at a time, with processing on the server side; the host language is usually a compiled binary running on the client side.</li>
+  <li><strong>Processing mismatch.</strong> Conventional languages process one record at a time, while SQL works on sets of rows.</li>
+</ul>
+<p>Building such a program follows standard steps:</p>
+<ol class="reader-steps">
+  <li>The programmer writes embedded SQL inside the host-language instructions.</li>
+  <li>A <strong>preprocessor</strong> transforms the embedded SQL into DBMS- and language-specific procedure calls.</li>
+  <li>The program is compiled by the host-language compiler into an object module containing those calls.</li>
+  <li>The object code is linked with the DBMS run-time libraries, producing an executable and an access plan.</li>
+  <li>The executable runs, and the embedded SQL retrieves data from the database.</li>
+</ol>
+<p>To report success or failure, embedded SQL uses a <strong>SQL communication area</strong> holding status variables such as <code>SQLCODE</code> (0 for success, 100 for no data, a negative value for an error) and <code>SQLSTATE</code> (predefined error codes added by the SQL-92 standard).</p>

@@ -4,26 +4,62 @@
   <p>Data are raw, unprocessed facts; information is the result of processing those facts to reveal their meaning, and it needs context. The individual lab-survey responses are data; the summary showing that most customers are juniors and seniors is information.</p>
 </details>
 <details>
-  <summary>What is a database, and what two kinds of data does it store?</summary>
-  <p>A database is a shared, integrated computer structure that stores end-user data (the raw facts) and metadata (data about the data). The metadata describe each element's name, type, whether it may be empty, and how elements relate, which is why a database is called self-describing.</p>
-</details>
-<details>
   <summary>Classify databases by number of users, and give the four names this produces.</summary>
   <p>Single-user (only one user at a time; a desktop database when on a PC) and multiuser (many users at once). A multiuser database for fewer than 50 users or one department is a workgroup database; one serving the whole organisation with more than 50 users is an enterprise database. Databases can also be classified by location as centralized or distributed, and by use as operational or data warehouse.</p>
 </details>
 <details>
-  <summary>Distinguish an operational database from a data warehouse.</summary>
-  <p>An operational (transactional or production) database supports day-to-day operations, and its transactions must be recorded accurately and immediately. A data warehouse stores data used to generate information for tactical or strategic decisions, mostly drawing on historical data from operational databases.</p>
-</details>
-<details>
-  <summary>List the people who work with a database and their roles.</summary>
-  <p>System administrators oversee general operations; database administrators manage the DBMS, authorise access, and acquire resources; database designers design the structure; systems analysts and programmers build the applications; end users run daily operations and, at a high level, make tactical and strategic decisions.</p>
-</details>
-<details>
   <summary>Name the levels of the ANSI/SPARC architecture and what each describes.</summary>
-  <p>External — the end users' views of the data. Conceptual — a single global view of the entire database as seen by the whole organisation. Internal — the representation of the database as seen by the DBMS, mapping the conceptual model to a chosen DBMS. The textbook also adds the physical model — the way data are saved on storage media, defining storage devices and access methods.</p>
+  <p>External — the end users' views. Conceptual — a single global view of the entire database as seen by the whole organisation. Internal — the representation of the database as seen by the DBMS. The textbook also adds the physical model — the way data are saved on storage media. Logical independence lets the internal model change without affecting the conceptual; physical independence lets the physical model change without affecting the internal.</p>
 </details>
 <details>
-  <summary>What are logical and physical independence?</summary>
-  <p>Logical independence exists when you can change the internal model without affecting the conceptual model. Physical independence exists when you can change the physical model without affecting the internal model.</p>
+  <summary>Distinguish an entity, an attribute, and a relationship, and name four kinds of attribute.</summary>
+  <p>An entity is a real-world object about which data are collected; an attribute is a characteristic of an entity; a relationship is an association between entities. Attributes may be required or optional, simple or composite, single-valued or multivalued, and derived.</p>
+</details>
+<details>
+  <summary>What is a weak entity, and what two conditions define it?</summary>
+  <p>A weak entity is existence-dependent on a parent and has a primary key that is partially or totally derived from that parent — for example, DEPENDENT in "EMPLOYEE has DEPENDENT".</p>
+</details>
+<details>
+  <summary>How does EER modeling extend the ER model?</summary>
+  <p>EER adds entity supertypes and subtypes arranged in a specialization hierarchy, with inheritance, a subtype discriminator, and disjoint/overlapping and partial/total completeness constraints; it also supports entity clustering to keep large diagrams readable.</p>
+</details>
+<details>
+  <summary>What is an index, and when is it worth creating?</summary>
+  <p>An index is an ordered set of values made of an index key and pointers (row IDs) to the table rows. It is worth creating when it narrows a search well — measured by data sparsity and index selectivity. Common structures are hash, B-tree, and bitmap indexes.</p>
+</details>
+<details>
+  <summary>Name the two main categories of SQL statements and give an example command of each.</summary>
+  <p>Data definition language (DDL) creates and changes objects — for example <code>CREATE TABLE</code>. Data manipulation language (DML) changes and retrieves data — for example <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, and <code>DELETE</code>. SQL also has data control (DCL) commands such as <code>GRANT</code> and <code>REVOKE</code>.</p>
+</details>
+<details>
+  <summary>What do the SELECT, FROM, and WHERE clauses do?</summary>
+  <p><code>SELECT</code> lists the attributes wanted (projection), <code>FROM</code> names the tables, and <code>WHERE</code> restricts which rows are returned. Special operators such as <code>IS NULL</code>, <code>LIKE</code>, <code>BETWEEN</code>, and <code>IN</code>, and aggregate functions, refine the result.</p>
+</details>
+<details>
+  <summary>What is query optimization, and what is the primary factor in choosing an execution plan?</summary>
+  <p>Query optimization is the activity in the parsing phase where the DBMS chooses indexes, join order, and access methods to execute a query efficiently. Plans are compared by cost, and the primary factor is I/O cost, because the DBMS always tries to minimise I/O.</p>
+</details>
+<details>
+  <summary>What is QBE, and how does it differ from SQL?</summary>
+  <p>Query-by-Example is a high-level, graphical, tabular query language that works on skeleton tables using constants and variables (example values). Instead of writing text commands, the user draws the query, which makes it easier to learn; it can be translated to SQL.</p>
+</details>
+<details>
+  <summary>What is embedded SQL?</summary>
+  <p>Embedded SQL is SQL written inside a host programming language such as Java or C#. A preprocessor converts it into DBMS-specific procedure calls before compilation, and a SQL communication area (with SQLCODE and SQLSTATE) reports success or errors.</p>
+</details>
+<details>
+  <summary>What are the three goals of security, and what is authorization management?</summary>
+  <p>Confidentiality, integrity, and availability. Authorization management defines procedures to protect the database: user access management, view definition, DBMS access control, and usage monitoring, using <code>GRANT</code> and <code>REVOKE</code> to assign and remove privileges.</p>
+</details>
+<details>
+  <summary>Contrast operational data with decision support data.</summary>
+  <p>Operational data are current, real-time, atomic, and highly normalised. Decision support data are historical snapshots with a time component, summarised at high levels, and often non-normalised — held in a data warehouse or data mart.</p>
+</details>
+<details>
+  <summary>What is data mining, and what are its four phases?</summary>
+  <p>Data mining is specialised decision support software that automates analysis to create knowledge. Its four phases are data preparation, data analysis and classification, knowledge acquisition, and prognosis.</p>
+</details>
+<details>
+  <summary>What is OQL, and why is it less standard than SQL?</summary>
+  <p>The object query language is the query language of an OODBMS. Because the object model lacks a universally accepted mathematical model for data manipulation, each vendor creates its own version of OQL, which limits interoperability — unlike SQL, the single standard for relational databases.</p>
 </details>

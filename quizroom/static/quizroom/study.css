@@ -197,16 +197,6 @@
 .reader-section details p { padding-bottom: 12px; }
 .reader-sources ul { overflow-wrap: anywhere; }
 
-.reader-exercises {
-  margin-top: 22px;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
-}
-.reader-exercises-source { margin-top: 2px; color: var(--muted); font-size: .82rem; }
-.reader-exercises-list { margin-top: 12px; }
-.reader-exercises-list > li + li { margin-top: 14px; }
-.reader-exercises-list details { margin-top: 6px; }
-
 @media (max-width: 800px) {
   .reader-width { width: calc(100% - 36px); }
   .reader-layout { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 12px; }

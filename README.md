@@ -21,8 +21,6 @@ CSC 307 uses Steven C. Chapra’s *Applied Numerical Methods with MATLAB for Eng
 
 The Django template is in `quizroom/templates/quizroom/`, and styles and frontend behavior are in `quizroom/static/quizroom/`. The question banks and their source references are in `quizroom/question_banks/`.
 
-Each study topic (CPE 301, CSC 311) and each CSC 307 reading ends with a **Practice exercises** section drawn from the assigned textbook. The exercises and their textbook locations live in `quizroom/practice_exercises.py`; a topic or reading simply has no section when no exercises are defined. CSC 315's readings are scanned handout excerpts with no reproducible exercise bank, so it has no practice-exercise section.
-
 ## Deploy on Render
 
 Push this project to a GitHub repository and connect it in the Render dashboard using **New → Blueprint**. Render reads `render.yaml`, installs the deployment dependencies, collects static assets, and starts Gunicorn. It generates the Django secret key and supplies the service hostname. The free web service can take time to start after being idle.

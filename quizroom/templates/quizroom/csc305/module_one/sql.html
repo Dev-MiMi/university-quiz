@@ -1,0 +1,48 @@
+<p>Ideally, a database language lets you create database and table structures, perform basic data management (add, delete, and modify), and run complex queries that turn raw data into useful information. It must be easy to learn, require minimal effort, and be portable across RDBMSs. <mark>SQL</mark> (Structured Query Language) meets those requirements, and it functions fit into two broad categories.</p>
+<dl class="reader-definitions">
+  <div><dt>Data definition language (DDL)</dt><dd>Commands that create database objects such as tables, indexes, and views, and commands that define access rights to those objects.</dd></div>
+  <div><dt>Data manipulation language (DML)</dt><dd>Commands that insert, update, delete, and retrieve the data within the database tables.</dd></div>
+  <div><dt>Data control language (DCL)</dt><dd>Commands that control access to the data, chiefly <code>GRANT</code> and <code>REVOKE</code>, which give or remove user privileges.</dd></div>
+</dl>
+
+<h2>Creating the database and tables</h2>
+<p>Before a new RDBMS can be used you create the database structure and then the tables that hold the end-user data. Creating the database creates the physical files that will hold it, and the RDBMS automatically creates the data dictionary tables to store the metadata and a default database administrator.</p>
+<p>The <code>CREATE TABLE</code> statement defines each column, its data type, and its constraints:</p>
+<pre class="reader-calculation"><code>CREATE TABLE tablename (
+  column1  data type  [constraint] [,
+  column2  data type  [constraint] ] [,
+  PRIMARY KEY (column1 [, column2]) ] [,
+  FOREIGN KEY (column1 [, column2]) REFERENCES tablename] [,
+  CONSTRAINT constraint ] );</code></pre>
+<p>When you define a column's <mark>data type</mark>, consider how the data will be used for sorting and retrieval. Numbers that will never be added or multiplied can be stored as characters, but if the column is later sorted, character values compare differently from numeric ones — '10' sorts before '2'. The table that holds a foreign key must be created after the table it references: in a 1:M relationship the table on the "1" side is created first.</p>
+
+<h2>Constraints and integrity</h2>
+<dl class="reader-definitions">
+  <div><dt>PRIMARY KEY</dt><dd>Uniquely identifies each row. For a composite primary key, all key attributes appear in parentheses, and their order matters because indexing starts with the first attribute.</dd></div>
+  <div><dt>FOREIGN KEY</dt><dd>Links a row to a related table and enforces referential integrity — every foreign-key value must match a primary key in the referenced table.</dd></div>
+  <div><dt>ON DELETE / ON UPDATE</dt><dd>Define what happens to dependent rows when the referenced key is deleted or changed, for example <code>ON DELETE CASCADE</code> or <code>ON UPDATE CASCADE</code>. Support varies by product.</dd></div>
+  <div><dt>NOT NULL and UNIQUE</dt><dd>A <code>UNIQUE</code> index, often composite, prevents data duplication even where the primary key alone would not catch a duplicate entry.</dd></div>
+</dl>
+
+<h2>Inserting, updating and deleting rows</h2>
+<p>The data-manipulation commands change the contents of tables:</p>
+<ul>
+  <li><strong>INSERT INTO</strong> adds new rows. It can also insert rows produced by a <code>SELECT</code> subquery.</li>
+  <li><strong>UPDATE</strong> changes existing values, normally with a <code>WHERE</code> clause that chooses which rows to change.</li>
+  <li><strong>DELETE</strong> removes rows that match a condition.</li>
+</ul>
+<p>Rows may be added inside a transaction and made permanent with <code>COMMIT</code>, or undone with <code>ROLLBACK</code>.</p>
+
+<h2>Querying with SELECT</h2>
+<p>The <mark>SELECT</mark> statement returns a <strong>result set</strong> of rows. Its basic structure has three clauses: <code>SELECT</code> lists the attributes wanted (the projection), <code>FROM</code> names the tables, and <code>WHERE</code> restricts which rows are returned.</p>
+<pre class="reader-calculation"><code>SELECT P_CODE, P_DESCRIPT, P_PRICE
+FROM   PRODUCT
+WHERE  P_PRICE &lt; 50;</code></pre>
+<p>Conditions are built with comparison operators (=, &lt;, &gt;, &lt;=, &gt;=, &lt;&gt;), arithmetic operators (+, −, ×, ÷) which follow the rule of precedence, and the logical operators <code>AND</code>, <code>OR</code>, and <code>NOT</code>. Several special operators refine a search:</p>
+<dl class="reader-definitions">
+  <div><dt>IS NULL</dt><dd>Tests for a missing value. NULL is not equal to zero or blank; it is the absence of any value, so <code>V_CODE = NULL</code> does not work — you use <code>V_CODE IS NULL</code>.</dd></div>
+  <div><dt>LIKE</dt><dd>Matches a pattern; the percent sign (%) stands for any sequence of characters and the underscore (_) for a single character.</dd></div>
+  <div><dt>BETWEEN and IN</dt><dd><code>BETWEEN</code> checks a range of values; <code>IN</code> checks membership in a list.</dd></div>
+  <div><dt>Aggregate functions</dt><dd><code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, and <code>MAX</code> summarise rows, often combined with <code>GROUP BY</code> to group data and <code>ORDER BY</code> to sort the result.</dd></div>
+</dl>
+<p>Joins combine rows from several tables by matching a common attribute. A <code>SELECT</code> can join tables on a shared column, use a table alias to shorten the statement, or even join a table to itself in a <strong>recursive join</strong>. Advanced SQL also provides set operators such as <code>UNION</code> and <code>UNION ALL</code> to combine the results of two queries.</p>
