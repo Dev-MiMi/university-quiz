@@ -178,6 +178,7 @@ function studyGuide(course) {
     <div class="study-guide-copy">
       <h2 id="study-guide-heading">Course readings</h2>
       <p>${escapeHtml(guide.source)}</p>
+      ${guide.notes_url ? `<a class="button button-secondary" href="${escapeHtml(guide.notes_url)}">${icon("book")} Study notes</a>` : ""}
     </div>
     <ul class="course-readings">${guide.readings.map(reading => `<li><a href="${escapeHtml(reading.url)}">
       <small>${escapeHtml(reading.label)}${reading.schedule ? " · " + escapeHtml(reading.schedule) : ""}</small>

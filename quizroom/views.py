@@ -30,6 +30,7 @@ def home(request):
         "study_guides": {
             course: {
                 "code": source["code"], "name": source["name"], "source": source.get("catalog_title", source["title"]),
+                "notes_url": reverse(f"{course}_notes") if course in STUDY_GUIDES else "",
                 "readings": [
                     {"label": f'{source["unit"]} {number}', "title": reading["title"],
                      "schedule": reading.get("schedule", ""),
@@ -159,6 +160,7 @@ def textbook(request, course, module=1):
         "next_reading": READINGS[course].get(module + 1),
         "previous_module": module - 1, "next_module": module + 1,
         "book": book, "printed_pages": bool(book.get("pdf_offset")),
+        "notes_url": reverse(f"{course}_notes") if course in STUDY_GUIDES else None,
         "exercises": reading_exercises(course, module),
         "source_title": reading.get("source_title", book["title"]),
         "source_credit": reading.get("credit", book["credit"]),
