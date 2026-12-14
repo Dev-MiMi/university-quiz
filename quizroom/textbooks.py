@@ -122,16 +122,16 @@ READINGS = {
         3: {
             "title": "Record storage, file organization and indexes",
             "schedule": "Module 3 · Chapters 3 and 11",
-            "scope": "Chapter 3, printed page 91, and Chapter 11, printed pages 445–456, cover how records are reached quickly: I/O units and blocks, what an index is, unique indexes and primary keys, hash, B-tree and bitmap indexes, data sparsity and index selectivity, and using indexes to optimise access. This edition does not use the lecture's heap, sorted-file and hash-file taxonomy of primary file organisation; it explains fast record access through indexes, which is what this reading presents.",
+            "scope": "Chapter 3, printed pages 90–91 (§3.8), and Chapter 11, printed pages 445–456, cover how records are reached quickly: I/O units and blocks, what an index is, unique indexes and primary keys, hash, B-tree and bitmap indexes, data sparsity and index selectivity, and using indexes to optimise access. This edition does not use the lecture's heap, sorted-file and hash-file taxonomy of primary file organisation; it explains fast record access through indexes, which is what this reading presents.",
             "sections": (
-                ("Components of an index (Chapter 3)", 91, 91),
+                ("What an index is (Chapter 3, §3.8)", 90, 91),
                 ("Basic DBMS architecture and I/O (Chapter 11)", 445, 446),
                 ("Indexes and query optimization (Chapter 11)", 451, 452),
                 ("Hash, B-tree and bitmap indexes (Chapter 11)", 452, 453),
                 ("Optimizer choices and index use (Chapter 11)", 453, 455),
                 ("Index selectivity and conditional expressions (Chapter 11)", 455, 456),
             ),
-            "clips": {456: (0, .80)},
+            "clips": {90: (.46, 1), 91: (0, .69), 456: (0, .80)},
         },
         4: {
             "title": "Database languages and SQL",
