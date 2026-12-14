@@ -1,5 +1,6 @@
 """Course sources and assigned readings. Textbook ranges use printed page numbers."""
 
+from .csc317_readings import READINGS as AUTOMATA_READINGS
 from .numerical_readings import READINGS as NUMERICAL_READINGS
 from .structure_readings import READINGS as STRUCTURE_READINGS
 
@@ -62,6 +63,16 @@ COURSES = {
             "Computer Algorithms: Introduction to Design and Analysis · Sara Baase and Allen Van Gelder",
         ),
         "credit": "Lectures 1a and 1b · supplementary CSC 305 slides",
+    },
+    "csc317": {
+        "code": "CSC 317",
+        "name": "Automata Theory and Computability",
+        "unit": "Topic",
+        "title": "An Introduction to Formal Languages and Automata",
+        "credit": "Peter Linz · 6th edition",
+        "full_length": 727,
+        "edition_key": "linz6",
+        "device_pdf": "An Introduction to Formal Languages and Automata by Peter Linz.pdf",
     },
 }
 
@@ -453,6 +464,7 @@ READINGS = {
         },
         **STRUCTURE_READINGS,
     },
+    "csc317": AUTOMATA_READINGS,
 }
 
 
