@@ -49,7 +49,6 @@ COURSES = {
         "pdf_offset": 17, "full_length": 714,
         "fingerprint": "43012022f16b238e8f0fa799510d4934",
         "edition_key": "chapra4",
-        "device_pdf": "5_2022_05_24!09_18_28_PM.pdf",
         "previous_source": "FNC Book",
     },
     "csc315": {
@@ -72,7 +71,6 @@ COURSES = {
         "credit": "Peter Linz · 6th edition",
         "full_length": 727,
         "edition_key": "linz6",
-        "device_pdf": "An Introduction to Formal Languages and Automata by Peter Linz.pdf",
     },
 }
 
@@ -466,6 +464,14 @@ READINGS = {
     },
     "csc317": AUTOMATA_READINGS,
 }
+
+# The CSC 307 and CSC 317 books are served from pre-extracted packets so the
+# reader opens "Open PDF" on every device instead of asking for a local copy.
+for _course in ("csc307", "csc317"):
+    for _module, _reading in READINGS[_course].items():
+        _reading.setdefault(
+            "static_pdf", f"quizroom/readings/{_course.upper()}-Topic-{_module}-Textbook.pdf"
+        )
 
 
 def reading_pages(course, reading):
