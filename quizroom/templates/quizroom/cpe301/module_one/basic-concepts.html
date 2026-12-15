@@ -1,0 +1,98 @@
+<p>These notes summarise the CPE 301 lecture's treatment of <em>Basic Concepts</em> (Weeks 1–2, Chapter 1 of Irvine). They draw on the course introduction decks by S. Aina and S. Dandamudi, the <em>Von-Neumann Computer Model</em> notes, the Irvine Chapter 1 slides, and the supporting number-system and computer-code handouts.</p>
+<p>Suppose a register holds a count of 40 students. Five more arrive. In Python you might write <code>count = count + 5</code>. In CPE 301 you look one level closer at the hardware: where the count is held, which instruction changes it, and how large a result will fit. We follow the same count, 45, from an assembly instruction to the bits stored in memory and the characters shown on a screen.</p>
+
+<div class="reader-callout">
+  <p>A <mark>register</mark> is a small storage location inside the processor. <strong>Assembly language</strong> lets you express a processor’s instructions using readable names. <strong>Machine language</strong> is the binary encoding the processor can execute. This course uses the Intel x86 family, beginning with the 8086.</p>
+</div>
+
+<h2>Read an instruction</h2>
+<pre class="reader-calculation"><code>MOV AL, 40
+ADD AL, 5</code></pre>
+<ol class="reader-steps">
+  <li><strong>Load a starting value.</strong> <code>AL</code> is an 8-bit register on the 8086. <code>MOV AL, 40</code> copies the decimal value 40 into it.</li>
+  <li><strong>Do the arithmetic.</strong> In Intel syntax the destination comes first. <code>ADD AL, 5</code> adds 5 to the current contents of AL and stores 45 back in AL. The 5 is an <strong>immediate</strong>, a value written in the instruction itself.</li>
+  <li><strong>Identify the parts.</strong> <code>ADD</code> is a <strong>mnemonic</strong>, the name a programmer writes for an operation. The <strong>opcode</strong> is the part of a machine instruction that identifies the operation. <code>AL</code> and <code>5</code> are <strong>operands</strong>, the items the operation uses.</li>
+</ol>
+<p>An ordinary assembly instruction generally maps to one machine instruction. A high-level statement can require several instructions. Assembly source can also contain a <strong>label</strong> that names a location, a <strong>comment</strong> that explains the code to a reader, or a <strong>directive</strong> that tells the assembler how to lay out the program. For example, <code>count BYTE 40</code> reserves one byte and gives it an initial value.</p>
+<p>For a concrete machine encoding, the two x86 bytes <code>B0h 28h</code> mean <code>MOV AL, 40</code>. B0h identifies the instruction that loads an immediate byte into AL. The next byte, 28h, supplies the value, since 2 × 16 + 8 = 40.</p>
+
+<h2>How the source becomes a running program</h2>
+<dl class="reader-definitions">
+  <div><dt>Assembler</dt><dd>Reads the assembly source and encodes its instructions in an object file. The file can still refer to routines defined elsewhere.</dd></div>
+  <div><dt>Linker</dt><dd>Combines object files and any needed library routines. It connects references to their definitions and can produce an executable.</dd></div>
+  <div><dt>Loader</dt><dd>Places the executable in memory and transfers control to its starting point.</dd></div>
+  <div><dt>Debugger</dt><dd>Lets you pause and step through a running program. To check the example, inspect AL after each instruction. Its decimal value should change from 40 to 45.</dd></div>
+</dl>
+
+<h2>When is assembly a good choice?</h2>
+<p>A device driver may need an instruction specific to its processor. An embedded device might have so little memory that the size of a routine matters. Assembly gives the programmer control over those details. It also ties the code to an <strong>instruction set</strong>; moving x86 code to an ARM processor usually requires rewriting that part. A team building a large application for many devices can keep most of it in a high-level language and use assembly where measurement or hardware requirements justify it.</p>
+
+<h2>Virtual machines and the machine levels</h2>
+<p>A <mark>virtual machine</mark> in this model is the machine a programmer sees at one level of a computer. It has a set of operations that make sense at that level; the levels below supply the work needed to perform them. This is how a statement such as <code>total = a + b</code> eventually causes electrical circuits to add two values.</p>
+<dl class="reader-definitions">
+  <div><dt>Level 4 · High-level language</dt><dd>The programmer describes a task with variables, expressions and functions. A compiler can turn one expression into several simpler operations.</dd></div>
+  <div><dt>Level 3 · Assembly language</dt><dd>The programmer sees named registers and instructions such as <code>ADD</code>. An assembler encodes these instructions.</dd></div>
+  <div><dt>Level 2 · Instruction set architecture (ISA)</dt><dd>The ISA defines what machine instructions do, which registers a program can use, and how operands are handled.</dd></div>
+  <div><dt>Level 1 · Digital logic</dt><dd>Gates, registers and their connections implement the operations.</dd></div>
+</dl>
+<p>With <strong>translation</strong>, a tool converts a program into another form before the translated code runs; an assembler translating an x86 routine is one example. With <strong>interpretation</strong>, a running program examines an instruction and performs its operation, then goes on to the next. The course’s <strong>8086 emulator</strong> is an example of software providing a machine’s behaviour — the registers and instructions of the 8086.</p>
+
+<h2>Binary numbers and storage</h2>
+<p>The <strong>base</strong>, or radix, tells you how many digit values a system uses. Decimal uses ten; binary uses two. Starting at the right, the binary place values are <strong>1, 2, 4, 8, 16, 32, 64, 128</strong>; moving one place left doubles the weight. Thus <code>0010 1101</code> means <strong>1 + 4 + 8 + 32 = 45</strong>. The <strong>least significant bit (LSB)</strong> is the rightmost bit; the <strong>most significant bit (MSB)</strong> is at the left of the stated width.</p>
+<p>To convert decimal back to binary, repeatedly divide by 2 and keep each remainder; read the remainders backwards. For 45 the answer is <code>101101₂</code>. Each extra bit doubles the possible patterns: <strong>n bits give 2<sup>n</sup> patterns</strong>, and an unsigned field holds 0 through <strong>2<sup>n</sup> − 1</strong>.</p>
+<table class="reader-table">
+  <caption>x86 storage units</caption>
+  <thead><tr><th scope="col">Name</th><th scope="col">Bits</th><th scope="col">Bytes</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Nibble</th><td>4</td><td>½</td></tr>
+    <tr><th scope="row">Byte</th><td>8</td><td>1</td></tr>
+    <tr><th scope="row">Word</th><td>16</td><td>2</td></tr>
+    <tr><th scope="row">Doubleword</th><td>32</td><td>4</td></tr>
+    <tr><th scope="row">Quadword</th><td>64</td><td>8</td></tr>
+  </tbody>
+</table>
+
+<h2>Octal and hexadecimal</h2>
+<p>Long strings of bits are easy to miscopy. <mark>Octal</mark> groups bits in threes (2³ = 8); <mark>hexadecimal</mark> groups them in fours (2⁴ = 16). In hex, <strong>A–F</strong> stand for decimal 10–15; the symbol 8 is invalid in octal. To convert <code>101101₂</code> to hex, group from the right into <code>0010 1101</code>, giving <strong>2Dh</strong>. To convert to octal, group in threes as <code>101 101</code>, giving <strong>55₈</strong>. Both spell 45 in decimal.</p>
+<p>To convert 298 to hex: divide by 16 to get quotient 18, remainder 10 (A); divide 18 to get quotient 1, remainder 2; divide 1 to get 0, remainder 1. Reading remainders back gives <strong>12Ah</strong>. Check: 1 × 256 + 2 × 16 + 10 = 298.</p>
+
+<h2>Arithmetic with a fixed width</h2>
+<p>In binary, 0 + 0 = 0, 0 + 1 = 1, and 1 + 1 gives 0 with a carry of 1. A register keeps only the bits that fit its width; an extra carry out is recorded separately. In <code>1101 + 0111 = 10100</code> the full unsigned sum is 20, but a four-bit register keeps the low bits <strong>0100</strong> and reports a carry out.</p>
+<p>In hex, add low digits first and carry a group of 16: <strong>2Dh + 17h = 44h</strong> (45 + 23 = 68). For subtraction, borrow a group of 16: <strong>50h − 2Dh = 23h</strong> (80 − 45 = 35). Subtraction also measures a distance in memory — the difference between two addresses.</p>
+
+<h2>Signed integers and complements</h2>
+<p>The four bits <code>1011</code> are 11 unsigned but −5 in signed two’s complement. There are three classic encodings in four bits:</p>
+<dl class="reader-definitions">
+  <div><dt>Sign and magnitude · 1101</dt><dd>The leftmost bit is the sign (1 for negative); the rest is the magnitude. Range −7 to +7, with two zeros.</dd></div>
+  <div><dt>One’s complement · 1010</dt><dd>Invert every bit of +5 (<code>0101</code>). Range −7 to +7, with positive and negative zero.</dd></div>
+  <div><dt>Two’s complement · 1011</dt><dd>Invert <code>0101</code> to <code>1010</code>, then add 1. One zero, and <code>1000</code> represents −8. x86 uses this form.</dd></div>
+</dl>
+<p>For <strong>n-bit two’s complement</strong> the minimum is <strong>−2<sup>n−1</sup></strong> and the maximum is <strong>2<sup>n−1</sup> − 1</strong>; a signed byte holds −128 through +127. To read <code>E5h</code> (8-bit), invert and add 1 to get 27, so it is <strong>−27</strong>. Widening a signed value copies the sign bit — <strong>sign extension</strong> — so E5h becomes FFE5h and still means −27.</p>
+
+<h2>Binary-coded decimal and characters</h2>
+<p>In <mark>8421 binary-coded decimal (BCD)</mark>, each decimal digit gets its own four-bit group with weights 8, 4, 2 and 1. Decimal 45 becomes <strong>0100 0101</strong>; the same byte read as ordinary binary is 69. In <strong>packed BCD</strong> two digits fit in a byte; a signed packed form reserves a nibble for the sign (C for positive, D for negative).</p>
+<p><strong>ASCII</strong> assigns 128 values numbered 0–127 using seven bits, commonly stored one per byte. Uppercase A is <code>41h</code>, lowercase a is <code>61h</code>, and the digit ‘0’ is <code>30h</code>. A <strong>string</strong> is a sequence of characters; a <strong>null-terminated</strong> string ends with a zero byte. To turn the text “45” into an integer, subtract the code for ‘0’ from each digit code to get 4 and 5, then compute 4 × 10 + 5.</p>
+<table class="reader-table">
+  <caption>Three ways to store something displayed as 45</caption>
+  <thead><tr><th scope="col">Meaning</th><th scope="col">Bytes in hex</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">One binary integer</th><td><code>2D</code></td></tr>
+    <tr><th scope="row">Two packed BCD digits</th><td><code>45</code></td></tr>
+    <tr><th scope="row">ASCII text “45”</th><td><code>34 35</code></td></tr>
+  </tbody>
+</table>
+<p><strong>Unicode</strong> gives characters code points representable with encodings such as UTF-8, UTF-16 and UTF-32. A <strong>bitmap</strong> is a grid of <strong>pixels</strong>; for a tightly packed, uncompressed image the pixel data in bits is <strong>width × height × bits per pixel</strong>, before headers and padding.</p>
+
+<h2>Boolean operations</h2>
+<p><mark>Boolean logic</mark> describes circuits with two values, 1 for true and 0 for false. <strong>NOT</strong> is unary; <strong>AND</strong> and <strong>OR</strong> are binary. An <mark>AND</mark> needs both inputs to be 1; an inclusive <strong>OR</strong> needs at least one. A <strong>truth table</strong> lists the result for every input combination — <strong>2<sup>n</sup> rows</strong> for n inputs. Evaluate parentheses first, then <strong>NOT, then AND, then OR</strong>.</p>
+<table class="reader-table">
+  <caption>Truth table for NOT, AND and OR</caption>
+  <thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">¬A</th><th scope="col">A ∧ B</th><th scope="col">A ∨ B</th></tr></thead>
+  <tbody>
+    <tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+    <tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+    <tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+    <tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+  </tbody>
+</table>
+<p>A <mark>bitwise</mark> operation applies the rule to each pair of matching bits. A <strong>mask</strong> selects bits: ANDing 2Dh with 0Fh keeps the low four bits, giving <strong>0Dh</strong> (13). A <mark>multiplexer</mark> is a digital switch; the lecture’s rule <strong>Z = (Y ∧ S) ∨ (X ∧ ¬S)</strong> gives Z = X when S = 0 and Z = Y when S = 1.</p>

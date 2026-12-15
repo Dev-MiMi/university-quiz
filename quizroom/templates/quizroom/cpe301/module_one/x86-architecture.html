@@ -1,0 +1,30 @@
+<p>These notes summarise the CPE 301 lecture's <em>x86 processor architecture</em> material (Weeks 3–4, Chapter 2 of Irvine). Most of the architecture content in the course materials comes from the <em>Von-Neumann Computer Model</em> notes and the course introduction. The current lecture does not walk through the full Chapter 2 register set, so this page sticks close to what the lecture explains and points to the textbook where it is silent.</p>
+
+<h2>The von Neumann model</h2>
+<p>The lecture introduces the processor through the <mark>von Neumann architecture</mark>, which contains three main building blocks: the <strong>central processing unit (CPU)</strong>, <strong>memory</strong>, and <strong>input/output (I/O) devices</strong>, connected together by the <strong>system bus</strong>. The most prominent items inside the CPU are the <strong>registers</strong>, which a program can manipulate directly.</p>
+<dl class="reader-definitions">
+  <div><dt>Processing unit</dt><dd>Performs arithmetic and logic operations — the arithmetic and logic unit (ALU).</dd></div>
+  <div><dt>Control unit</dt><dd>Makes sure the other parts perform their tasks correctly and at the correct time. It determines the order in which instructions execute and controls retrieval of the proper operands.</dd></div>
+  <div><dt>Memory</dt><dd>Stores information — both data and program.</dd></div>
+  <div><dt>I/O interfaces</dt><dd>Link I/O devices (keyboard, mouse, printer, monitor) to the computer.</dd></div>
+</dl>
+
+<h2>The system bus</h2>
+<p>The components communicate through a collection of signal lines known as the <strong>system bus</strong>. Its main parts are the <strong>control bus</strong>, <strong>data bus</strong> and <strong>address bus</strong>. Each bus contains several wires that allow parallel transmission of information. The <strong>address bus</strong> identifies a memory location or an I/O device; the <strong>data bus</strong> is bidirectional and carries values; the <strong>control bus</strong> carries the signals that let the CPU communicate with memory and I/O devices.</p>
+
+<h2>Memory, I/O and word length</h2>
+<p>Memory stores program instructions and data. <strong>RAM</strong> holds the data and general-purpose programs the machine executes and is erased when power is removed; <strong>ROM</strong> is permanent and stores the initial boot-up instructions. An I/O controller provides the interface to I/O devices, taking care of low-level, device-dependent details and the electrical signalling.</p>
+<p>The <strong>ALU</strong> performs operations such as ADD, SUBTRACT, AND, OR and NOT. The size of its input quantities is often called the <strong>word length</strong> of the computer; many processors today have a word length of 32 or 64 bits. Word length does not change what a computer can compute, only how long it takes — adding two 64-bit numbers takes four adds with a 16-bit word, two with a 32-bit word and one with a 64-bit word.</p>
+
+<h2>The fetch–decode–execute cycle</h2>
+<p>The processor controls execution through the <strong>fetch–decode–execute cycle</strong>. Two registers connect the CPU to memory: the <strong>memory address register (MAR)</strong>, which is connected to the address bus and holds an instruction or data address, and the <strong>memory data register (MDR)</strong>, which is connected to the data bus and carries values to and from memory. The <strong>control unit</strong> contains the <strong>instruction register (IR)</strong> and the <strong>instruction pointer (IP)</strong>, also called the program counter (PC).</p>
+<ol class="reader-steps">
+  <li><strong>Fetch.</strong> Transfer the program counter to the MAR and increment the program counter. The memory location in the MAR is copied to the MDR, then the MDR is copied to the instruction register.</li>
+  <li><strong>Decode.</strong> The instruction in the IR is decoded; if it needs an operand, the operand is fetched and placed where needed.</li>
+  <li><strong>Execute.</strong> The operation is performed and the result stored in the specified location.</li>
+</ol>
+<p>An instruction in memory has two parts: the <strong>opcode</strong>, which identifies the operation, and the <strong>operands</strong>, the subjects of the operation (data values, registers or memory addresses). The <mark>instruction set architecture (ISA)</mark> is the numeric encoding of these instructions; it is a major design decision because caches, pipelining and superscalar designs can be added later, but the instruction set itself is very hard to change once software depends on it.</p>
+
+<div class="reader-callout">
+  <p>The lecture introduces the architecture at this level and does not work through the full Chapter 2 treatment of 32-bit and 64-bit execution modes, the individual general-purpose and segment registers, or paging. Study those parts of the prescribed textbook (Irvine, Chapter 2) directly.</p>
+</div>

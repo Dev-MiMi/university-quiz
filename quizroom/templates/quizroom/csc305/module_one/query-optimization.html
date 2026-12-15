@@ -1,27 +1,39 @@
-<p>A <mark>query optimizer</mark> is the DBMS component that analyses an SQL query and determines the most efficient way to execute it. Query optimization is the central activity of the parsing phase of query processing: the DBMS must decide which indexes to use, how to perform join operations, and which table to read first. The optimizer's objective is to find alternative ways to execute a query, evaluate the cost of each alternative, and choose the one with the lowest cost.</p>
+<p>These notes summarise the CSC 305 lecture's treatment of <em>query optimisation</em> (2024, from the <em>Query Optimization</em> handout). The lecture explains why optimisation matters, the modes and timing of optimisation, the kinds of information used, and the role of indexes in making queries fast.</p>
 
-<h2>Phases of query processing</h2>
-<p>Processing a query passes through three phases, and the first — parsing — is where optimization happens.</p>
+<h2>Why query optimisation</h2>
+<p>A <mark>query optimizer</mark> is a critical DBMS component that analyses SQL queries and determines efficient execution mechanisms. It may choose different query plans for the same query depending on the circumstances.</p>
+<p>Optimisation matters because the efficiency of the query process is important. SQL is efficient when a table has only a few records (for example 20&ndash;40 rows), but real-world tables hold tens of millions of records, where inefficient processing gives slow results. Query optimisation is the search for a way to process a given query in minimum time.</p>
+
+<h2>What optimisation decides</h2>
+<p>Evaluation is based on two choices:</p>
+<ul>
+  <li>the selection of the <strong>optimum execution order</strong> to achieve the fastest execution time;</li>
+  <li>the selection of <strong>sites</strong> to be accessed, to minimise communication costs.</li>
+</ul>
+<p>Two principles organise the discussion: the <strong>operation mode</strong> of optimisation and the <strong>timing</strong> of optimisation.</p>
+
+<h2>Operation modes</h2>
 <dl class="reader-definitions">
-  <div><dt>Parsing</dt><dd>The query is broken down and transformed into a fully equivalent but more efficient version. It is validated for syntax, checked against the data dictionary, and checked to ensure the user has the right to access the objects. The result is an access plan.</dd></div>
-  <div><dt>Execution</dt><dd>All I/O operations in the access plan are executed. The required locks are acquired and the data are retrieved from the data files into the DBMS data cache.</dd></div>
-  <div><dt>Fetching</dt><dd>The rows that match the condition are retrieved, sorted, grouped, and/or aggregated, and the result set is returned to the client, often in batches rather than all at once.</dd></div>
+  <div><dt>Automatic query optimisation</dt><dd>The most cost-effective path is found by the DBMS with no user intervention. It is more desirable for the end user but increases overhead on the DBMS.</dd></div>
+  <div><dt>Manual query optimisation</dt><dd>The optimisation selection and scheduling are done by the end user.</dd></div>
 </dl>
+
+<h2>Timing of optimisation</h2>
+<dl class="reader-definitions">
+  <div><dt>Static query optimisation</dt><dd>The optimisation strategy is selected when the query is compiled by the DBMS. It is common when SQL statements are embedded in procedural languages (C#, VB.NET); the access plan is prepared at compilation time and used by the DBMS at execution.</dd></div>
+  <div><dt>Dynamic query optimisation</dt><dd>Takes place at execution time &mdash; the access strategy is determined at run time using the most up-to-date information about the database, and may be repeated several times in the same program. Its cost is the run-time processing overhead.</dd></div>
+</dl>
+
+<h2>Optimisation information</h2>
+<p>Two kinds of information can drive the optimiser:</p>
+<dl class="reader-definitions">
+  <div><dt>Statistically based optimisation</dt><dd>Statistical information about the database (size, number of records, average access time, and so on) is used to determine the best access strategy. The optimiser can set the time to retrieve rows (first or last), and minimising row-retrieval time is used in transaction systems. Statistics may be generated dynamically (the DBMS updates them after each access) or manually (updated periodically through a user utility).</dd></div>
+  <div><dt>Rule-based optimisation</dt><dd>A set of user-defined rules determines the best access strategy; the rules are entered by the end user or database administrator.</dd></div>
+</dl>
+
+<h2>Indexing</h2>
+<p>Indexes are crucial in data access: they facilitate searching and sorting. An <mark>index</mark> is an ordered set of values that contains the <strong>index key</strong> and <strong>pointers</strong>, where the pointers are the row IDs of the actual table rows &mdash; just as a book index gives a word and the page numbers where it appears.</p>
+<p>An <strong>index scan</strong> is more efficient than a full table scan because the index data are pre-ordered and usually much smaller than the table. When performing searches it is almost always better for the DBMS to use an index to reach a table than to scan all rows sequentially.</p>
 <div class="reader-callout">
-  <p>Parsing is the most time-consuming phase. Optimisation during parsing means the query the DBMS actually runs produces exactly the same result as the one you wrote, but almost always executes faster. It only says "almost always" because the network, the client's resources, and other concurrent queries also affect performance.</p>
+  <p>The lecture's worked example: a query that filters <code>CUSTOMER</code> (14,786 rows) on <code>CUS_STATE = 'FL'</code> would, without an index, force a full-table scan and read all 14,786 rows. With an index on the state column, the DBMS reads only the relevant entries.</p>
 </div>
-
-<h2>Indexes and selectivity</h2>
-<p>Indexes are crucial in speeding up data access because they facilitate searching, sorting, aggregate functions, and joins. An index scan is usually better than a full table scan because the index is preordered and smaller than the table.</p>
-<p>Two measures guide the decision to use an index. <mark>Data sparsity</mark> is the number of different values a column can have; searching a low-sparsity column reads a high percentage of rows anyway, so an index may not help. <mark>Index selectivity</mark> measures how well an index narrows the rows, and it determines when an index is recommended. Even a low-sparsity column can benefit from an index in some cases — for example, a bitmap index can answer a query such as counting female employees much faster than scanning every full row.</p>
-
-<h2>Optimizer choices</h2>
-<p>A DBMS chooses its access plan in one of two modes.</p>
-<dl class="reader-definitions">
-  <div><dt>Rule-based optimizer</dt><dd>Uses preset rules and assigns a fixed cost to each SQL operation; the costs are added to give the cost of the execution plan. For example, a full table scan might have a set cost of 10 while a table access by row ID has a set cost of 3.</dd></div>
-  <div><dt>Cost-based optimizer</dt><dd>Uses sophisticated algorithms based on database statistics about the objects being accessed, adding processing cost, I/O cost, and resource cost (RAM and temporary space) to find the total cost of a plan.</dd></div>
-</dl>
-<p>The primary factor in choosing the plan is the <strong>I/O cost</strong>, because the DBMS always tries to minimise I/O operations. Consider a query to list all products from vendors based in Florida, joining a PRODUCT table of 7,000 rows to a VENDOR table of 300 rows. The optimizer can access the smaller VENDOR table first and use its index on state, then join, rather than scanning the larger PRODUCT table — a decision based purely on the statistics available to it.</p>
-
-<h2>Tuning the query and the database</h2>
-<p>Optimisation is only part of performance tuning. You can also tune the query itself (for example, avoiding unnecessary sorting or writing conditions that let the optimizer use an index) and tune the database (for example, choosing and maintaining indexes, and keeping statistics current). <mark>Hints</mark> are directives that can influence the optimizer's choices when its default decision is not the best one. Because not all DBMSs optimise queries the same way — Oracle, for instance, parses queries differently — you should always consult the documentation for your DBMS.</p>

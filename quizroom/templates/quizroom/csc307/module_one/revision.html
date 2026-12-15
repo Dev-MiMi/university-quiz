@@ -1,0 +1,76 @@
+<p>These revision questions are drawn from the CSC 307 lecture (2024/2025). Try each one, then open it to check your answer.</p>
+
+<details>
+  <summary>What is the difference between computing and computation in this course, and which aspect of a process does the course study?</summary>
+  <p>Computing (<em>Ìṣirò</em>) is the human mental activity &mdash; spontaneous, irreversible and unrepeatable. Computation is that activity reduced and simplified into a process through an instrument of language, so it is deliberate, interruptible, reversible and repeatable. A process has a temporal aspect (state and transition, reckoned with numbers) and a spatial aspect (location and displacement, reckoned with names). This course is concerned with the temporal process &mdash; numerical data for scientific and engineering work.</p>
+</details>
+
+<details>
+  <summary>Distinguish a constant, a quantity and a quality.</summary>
+  <p>A constant (Ẹyọ) is reckoned with regular language (first-order logic) and has exactly one logical content, expressed in one dimension. A quantity (Ìwọ̀n) is reckoned with context-neutral language (second-order logic), its binary opposites being mutually exclusive and contradictory. A quality (Òrìn) is reckoned with context-sensitive language (third-order logic), whose opposites are mutually inclusive and complementary, making it inexpressible except through self-recursion.</p>
+</details>
+
+<details>
+  <summary>Why is error inherent in storing measurement data on a digital computer? Give an example.</summary>
+  <p>Many measurements are irrational and have infinite digit renderings (e.g. 1/3 = 0.333&hellip;, √2), and a decimal fraction may be finite yet infinite in binary (1/10 = 0.000110011&hellip;₂). Because a computer has finite registers, data bus and memory, these cannot be stored exactly &mdash; error is inherent.</p>
+</details>
+
+<details>
+  <summary>State the range of an 8-bit unsigned and an 8-bit signed (two&rsquo;s complement) integer, and represent &minus;13 in 8 bits.</summary>
+  <p>Unsigned: 0 to 2&#8319;&minus;1 = 0 to 255. Signed (two&rsquo;s complement): &minus;2&#8319;&#8315;&sup1; to 2&#8319;&#8315;&sup1;&minus;1 = &minus;128 to 127. For &minus;13: positive 13 = 00001101, invert to 11110010, add 1 = 11110011.</p>
+</details>
+
+<details>
+  <summary>Distinguish fixed-point from floating-point representation.</summary>
+  <p>Fixed-point uses a predetermined fixed scaling factor (e.g. store 45.67 as 4567 with scale 100); it suits a fixed decimal scale such as finance. Floating-point stores a sign, significand and exponent, x = (&minus;1)&#7508; &times; m &times; b&#7497;, so very large and very small numbers can be represented. IEEE 754 single precision uses 1 sign bit, 8 exponent bits (bias 127) and 23 fraction bits.</p>
+</details>
+
+<details>
+  <summary>How many accurate decimal digits does an M-bit mantissa hold, and how many for M = 7?</summary>
+  <p>From log&#8321;&#8320;10&#7488; = log&#8322;2&#7484; we get K = M / 3.32, taken as its integer part. For M = 7, K = 7 / 3.32 = 2.108&hellip;, so the integer part is 2 &mdash; the machine computes accurately to 2 decimal places.</p>
+</details>
+
+<details>
+  <summary>Name the four types of abstraction error.</summary>
+  <p>Theory (defect in theoretical treatment or perspective), Assumption (poorly constructed or wrongly stated assumptions), Formulation (inadequate formulation of relations and scaling factors), and Blunder/mistake (an inadmissible step or wrong data entered).</p>
+</details>
+
+<details>
+  <summary>What are machine epsilon and machine gamma, and how are they related?</summary>
+  <p>Machine epsilon (&epsilon;) is the smallest fraction the register can store; anything smaller is stored as zero with an underflow flag. Machine gamma (&Gamma;) is the largest value the register can hold; anything larger is stored as NaN with an overflow flag. They are related by &epsilon; = (&Gamma; &minus; 1)/2.0.</p>
+</details>
+
+<details>
+  <summary>List the five arithmetic errors and give the condition for subtractive cancellation.</summary>
+  <p>Subtractive cancellation (catastrophic), negligible subtraction, negligible addition, magnification, and counter-logic. Subtractive cancellation occurs when subtracting two almost equal numbers and the result is smaller than the machine epsilon &mdash; zero is stored and underflow is raised (e.g. 25.634 &minus; 25.632 &rarr; 25.63 &minus; 25.63 = 0.0000 with 4 digits).</p>
+</details>
+
+<details>
+  <summary>How is error propagated through addition, multiplication and division?</summary>
+  <p>For x &asymp; x&#772; with error e&#8339; and y &asymp; y&#772; with error e&#8344;: addition/subtraction gives (x&#772; &plusmn; y&#772;) + (e&#8339; + e&#8344;) &mdash; error is always additive. Multiplication gives (x&#772;y&#772;) + (e&#8339;y&#772; + e&#8344;y&#772; + e&#8339;e&#8344;), with the tiny product e&#8339;e&#8344; neglected. Division expands, via the binomial series, to x&#772;/y&#772;(1 + e&#8339;/x&#772; &minus; e&#8344;/y&#772;).</p>
+</details>
+
+<details>
+  <summary>Give the general cost of evaluating a degree-n polynomial in canonical form and in Horner form, and why Horner is preferred.</summary>
+  <p>Canonical form needs n(n+1)/2 multiplications and n additions. Horner (nested) form needs only n multiplications and n additions. Horner is preferred because fewer operations means less work and less propagated error.</p>
+</details>
+
+<details>
+  <summary>Why can a polynomial approximate a function badly over a wide interval, and what remedy does the lecture recommend?</summary>
+  <p>Over wide intervals a high-degree polynomial oscillates severely, especially when the degree exceeds four; the first neglected term of the series is the error term. The lecture recommends polynomials of degree four or less, and, for wide intervals, splitting the interval and modelling each part separately &mdash; the basis of spline interpolation.</p>
+</details>
+
+<details>
+  <summary>How is an upper-triangular system solved after forward elimination?</summary>
+  <p>By back substitution: x&#8342; = (w&#8342;,&#8345;&#8330;&#8321; &minus; &Sigma; w&#8342;&#8342;x&#8342;) / w&#8342;&#8342; for j = k+1 to n, working from k = n down to 1 &mdash; solving the last unknown first and substituting upward.</p>
+</details>
+
+<details>
+  <summary>What is the convergence condition for the Jacobi iteration?</summary>
+  <p>With iteration matrix R (R&#7522;&#8342; = &minus;a&#7522;&#8342;/a&#7522;&#7522; off the diagonal, 0 on it) and X&#7522;&#8319; = c&#7522; + &Sigma; R&#7522;&#8342;X&#8342;&#8319;&#8315;&sup1;, the iteration converges if the norm of R is less than one, i.e. &Sigma;&Sigma; R&#7522;&#8342;&sup2; &lt; 1.0.</p>
+</details>
+
+<details>
+  <summary>What are the two topics the current lecture does not cover, and where should you read them?</summary>
+  <p>Newton&rsquo;s method for nonlinear systems, and the numerical computation of eigenvalues and eigenvectors. The current lecture stops at polynomials and their roots, though both are named in the Week 7 and Week 9&ndash;10 teaching plan. Read them in the prescribed textbook, Chapra&rsquo;s <em>Applied Numerical Methods with MATLAB</em>.</p>
+</details>

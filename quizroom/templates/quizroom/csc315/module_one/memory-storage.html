@@ -1,0 +1,54 @@
+<p>These notes summarise the CSC 315 material on how data lives in memory: the contiguous-versus-linked classification from the introductory lectures, the pointer-based representations in the linked-list and stack handouts, and the C++ practical on records, arrays, storage lifetime and ownership. The lecture is concerned with where a datum is stored, how long it lives, and who is responsible for releasing it.</p>
+
+<h2>Two ways to place data in memory</h2>
+<p>The introductory lecture divides the fundamental data structures by how their storage is arranged:</p>
+<dl class="reader-definitions">
+  <div><dt>Contiguous data structures</dt><dd>Store data in contiguous or adjoining sectors of memory. Examples are arrays, heaps, matrices and hash tables. Because an element&rsquo;s position follows from its index, no per-element pointer is needed, but growing the structure can require moving a whole block.</dd></div>
+  <div><dt>Linked data structures</dt><dd>Are made of distinct sectors of memory bound together by pointers. Examples are lists, trees and graphs. Each node carries the address of the next, so nodes may be scattered, and insertion needs no shifting &mdash; only the links change.</dd></div>
+</dl>
+<p>These two are the building blocks for more advanced structures; the lecture notes that advanced data structures combine them. The choice between contiguous and linked storage is the first storage decision in designing a structure, because it fixes the cost of insertion, deletion and growth.</p>
+
+<h2>Records and arrays in memory</h2>
+<p>The C++ practical opens with the <mark>record</mark>: a variable that groups fields describing one thing. A record corresponds to the lecture&rsquo;s definition of a record as a collection of data items grouped under one entity.</p>
+<pre class="reader-calculation"><code>struct Student { std::string name; int mark; };
+Student group[] = { {&quot;Ada&quot;, 78}, {&quot;Tayo&quot;, 65} };</code></pre>
+<p>An <strong>array</strong> stores elements of the same type consecutively, so the two <code>Student</code> objects sit next to each other in memory. The practical explains what this storage actually occupies:</p>
+<ul>
+  <li>Each <code>Student</code> contains a string object and an integer, and a string manages its own character storage separately.</li>
+  <li>A field may have <strong>padding</strong> for alignment, so the size of a record on a given compiler should be measured with <code>sizeof(Student)</code> rather than computed by hand.</li>
+  <li><code>sizeof(group) / sizeof(group[0])</code> gives the number of elements (here 2), because the total byte size divided by one element&rsquo;s byte size is the count.</li>
+  <li>A function that receives only a pointer to the first element loses the array&rsquo;s length, so it also needs the length passed in.</li>
+</ul>
+<p>The practical also shows the <strong>reference</strong> used to access an existing record safely: a <code>const Student&amp;</code> binds to the element without copying it, and the <code>const</code> qualifier prevents the loop from modifying it.</p>
+
+<h2>Linked structures: nodes and pointers</h2>
+<p>The linked-list handout shows the linked representation concretely. Each node is a distinct sector of memory holding a data value and a pointer to the next node; the last node&rsquo;s pointer is null. In C the node is a <code>struct</code> that contains a pointer to its own type:</p>
+<pre class="reader-calculation"><code>struct node {
+    int data;
+    int key;
+    struct node *next;
+};
+struct node *head = NULL;</code></pre>
+<p>Storage management for such a structure is manual. <code>insertFirst</code> allocates a new node with <code>malloc</code> and links it in front of the head; <code>delete</code> unlinks the target by re-pointing the predecessor&rsquo;s <code>next</code> past it and then releases the node. Reversal re-points every <code>next</code> so the chain runs backwards, and only the head pointer moves. The lesson is that in a linked structure the <em>links</em> carry the structure, so changing the structure means changing pointers, not moving blocks of memory.</p>
+<p>The stack handout makes the same point at the abstract level. A stack can be implemented on either an array or a linked list; the ADT laws (<code>top(push(x,s)) = x</code>, <code>pop(push(x,s)) = s</code>, and so on) hold regardless of which representation is used. The representation is an implementation choice hidden behind the interface.</p>
+
+<h2>Storage lifetime</h2>
+<p>The second half of the practical is about <mark>lifetime</mark> &mdash; how long a variable&rsquo;s storage exists and when it is safe to access it. The example has three kinds of storage side by side:</p>
+<pre class="reader-calculation"><code>static int visits = 0;
+void advance() {
+    int step = 2;                          // automatic storage
+    auto count = std::make_unique&lt;int&gt;(10); // dynamic storage on the heap
+    int&amp; alias = *count;                    // reference to the heap integer
+    alias += step;
+    ++visits;
+    std::cout &lt;&lt; *count &lt;&lt; ' ' &lt;&lt; visits;
+}</code></pre>
+<dl class="reader-definitions">
+  <div><dt>Automatic storage</dt><dd><code>step</code> lives only for the duration of the call, usually in the call&rsquo;s stack frame; each call gets its own copy.</dd></div>
+  <div><dt>Static storage</dt><dd><code>visits</code> keeps its value across calls, so the counter persists after the function returns.</dd></div>
+  <div><dt>Dynamic storage</dt><dd><code>count</code> owns an integer on the heap. When the function returns, the owner releases it.</dd></div>
+</dl>
+<p>The first call prints <code>12 1</code> and the second prints <code>12 2</code>: the heap integer is recreated each call (hence 12 both times), while the static counter remembers (hence 1 then 2). The practical then draws the danger: <code>alias</code> refers to the same heap integer as <code>count</code>, and once the owner releases it, a pointer or reference to that integer would <strong>dangle</strong>. Storing a pointer to a local variable after its function returns creates the same lifetime problem &mdash; the storage is gone but the address remains.</p>
+<div class="reader-callout">
+  <p><strong>Try it.</strong> The practical asks you to predict the two outputs after moving <code>visits</code> inside the function as an ordinary local initialised to zero. Both calls then print <code>12 1</code>, because each call gets a fresh local. The exercise makes the point that lifetime, not just value, decides what a program remembers.</p>
+</div>

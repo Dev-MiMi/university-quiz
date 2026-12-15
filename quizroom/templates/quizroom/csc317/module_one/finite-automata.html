@@ -1,0 +1,59 @@
+<p>These notes summarise the CSC 317 treatment of <em>deterministic and nondeterministic finite automata</em> (Dr. A. R. Iyanda). The lecture situates the finite automaton within the family of finite-state machines, gives the step-by-step method for building a deterministic one, and then contrasts the deterministic and nondeterministic models. The equivalence of the two models is textbook material, not lecture material, and is marked as a gap below.</p>
+
+<h2>Where the finite automaton sits</h2>
+<p>The lecture organises the finite-state machines into a small family tree. A <mark>finite state automaton</mark> (FSA) comes in two broad kinds:</p>
+<dl class="reader-definitions">
+  <div><dt>FSA without output (basic FSA)</dt><dd>The recognisers studied in this topic. They read an input string and answer <em>accept</em> or <em>reject</em>. They split into <strong>deterministic</strong> (DFA) and <strong>nondeterministic</strong> (NFA) machines, and the NFA in turn into the <strong>basic NFA</strong> and the <strong>&epsilon;-NFA</strong> (which may move on the empty string).</dd></div>
+  <div><dt>FSA with output (FST)</dt><dd>The <strong>transducers</strong> studied as Mealy and Moore machines in a later topic. Instead of accepting or rejecting, they produce an output string.</dd></div>
+</dl>
+
+<h2>How a machine can end</h2>
+<p>Running a machine to the end of its input has three possible outcomes, and the lecture names each:</p>
+<ul>
+  <li><strong>Halted</strong> &mdash; all the input has been read and the machine terminates in a final (accepting) state.</li>
+  <li><strong>Hanged</strong> &mdash; input remains, but the machine is stuck in a final state and cannot leave it.</li>
+  <li><strong>Crash (fail state)</strong> &mdash; the input has run out but the machine is <em>not</em> in a final state, so the string is rejected. The lecture's example is a power failure stopping a lift.</li>
+</ul>
+
+<h2>Building a DFA</h2>
+<p>A <mark>deterministic finite automaton</mark> is one in which, for each symbol of the alphabet, there is exactly one transition out of every state. The lecture sets out a fixed procedure for designing one; it is the general abstract-machine method of the previous topic, made concrete:</p>
+<ol class="reader-steps">
+  <li>Understand the problem and the behaviour of the device to be modelled.</li>
+  <li>Check the inputs and output behaviour of the system.</li>
+  <li>Check the structure of its components.</li>
+  <li>State every assumption &mdash; they must be reasonable and non-trivial (for a dispensing machine, the accepted coin types, and that there is no power failure).</li>
+  <li>Identify and label the states.</li>
+  <li>Identify and label the inputs and outputs.</li>
+  <li>Represent the behaviour formally, as a transition table or transition graph.</li>
+  <li>Write the formal model and test it on worked examples.</li>
+</ol>
+<p>The transition function of a DFA maps a state and an input symbol to a single next state, <code>&delta; : Q &times; &Sigma; &rarr; Q</code>. That single-valued mapping is exactly what "deterministic" means: from any state, a given symbol can lead to only one place.</p>
+
+<h2>DFA versus NFA</h2>
+<p>The lecture's central comparison is between the deterministic and nondeterministic accepters. Its points are collected here:</p>
+<table class="reader-table">
+  <caption>Differences between a DFA and an NFA</caption>
+  <thead><tr><th>DFA</th><th>NFA</th></tr></thead>
+  <tbody>
+    <tr><td>For each symbol there is only one transition from a state.</td><td>No rule fixes which way the machine reacts to a symbol.</td></tr>
+    <tr><td>Cannot use an empty-string transition.</td><td>Can move on the empty string (<code>&epsilon;</code>-transitions).</td></tr>
+    <tr><td>Behaves as one machine.</td><td>Behaves as many little machines computing at once.</td></tr>
+    <tr><td>The next state from a state and symbol is uniquely fixed.</td><td>A state and symbol can have many possible next states.</td></tr>
+    <tr><td>Harder to construct.</td><td>Easier to construct.</td></tr>
+    <tr><td>Rejects a string by ending in a non-accepting state.</td><td>Rejects a string only when <em>all</em> branches die.</td></tr>
+    <tr><td>Less time to run an input string.</td><td>More time to run an input string.</td></tr>
+    <tr><td>Every DFA is an NFA.</td><td>Not every NFA is a DFA.</td></tr>
+    <tr><td>Needs more space; a dead state may be required.</td><td>Needs less space; no dead state required.</td></tr>
+    <tr><td>Backtracking is allowed.</td><td>Backtracking is not always possible.</td></tr>
+    <tr><td>Transition function <code>&delta; : Q &times; &Sigma; &rarr; Q</code>.</td><td>Transition function <code>&delta; : Q &times; &Sigma; &rarr; 2<sup>Q</sup></code>.</td></tr>
+  </tbody>
+</table>
+<p>Two of these rows carry the formal difference. In a DFA the transition function returns a single state in <code>Q</code>; in an NFA it returns a <em>set</em> of states &mdash; an element of the power set <code>2<sup>Q</sup></code>, which is why one machine can be "many machines at once".</p>
+
+<h2>Worked example: a three-category model</h2>
+<p>The lecture's assignment asks for a model of attendees arriving at a workshop. Category A attendees always attend and arrive first; category B attendees may attend, and if they do they arrive before category C; category C attendees always attend but arrive last. The exercise is to build the computational model and then simulate a day with two attendees from each category.</p>
+<p>The lesson is the design method in use: the three categories become states, the arrivals become the input alphabet, and the transition table is written down before the machine is simulated. This is the same pattern as the vending-machine and string-acceptance exercises assigned in the later topics.</p>
+
+<div class="reader-callout">
+  <p><strong>Gap in the lecture.</strong> The lecture contrasts DFA and NFA but does <em>not</em> prove that they accept the same class of languages, nor give the subset construction that converts one to the other, nor discuss state minimisation. These results are in the textbook selection for this topic (Linz, Chapter 2, sections on the equivalence of deterministic and nondeterministic accepters and on reducing the number of states) and are essential for the exam.</p>
+</div>

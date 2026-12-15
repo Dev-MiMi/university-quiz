@@ -1,0 +1,43 @@
+<p>These notes summarise the CSC 317 lecture on the <em>Chomsky hierarchy</em> (Dr. A. R. Iyanda), together with the lecture's account of abstract machines and their expressive power. The hierarchy is the backbone of the course: it organises every grammar and every machine into four levels and states exactly which machine recognises which class of language. The lecture fully covers the hierarchy; it does not, however, treat the limits of computation &mdash; uncomputability and the halting problem &mdash; which are marked as a gap below.</p>
+
+<h2>The Chomsky hierarchy</h2>
+<p>The <mark>Chomsky hierarchy</mark>, defined by Noam Chomsky, classifies languages into four types. Each type has a grammar that generates it and a machine that accepts it, and each level is strictly more powerful than the one below. The simplest kind is the regular grammar, which needs no memory; each level above adds memory, and with it power.</p>
+<table class="reader-table">
+  <caption>The four types of the Chomsky hierarchy</caption>
+  <thead><tr><th>Type</th><th>Language</th><th>Grammar</th><th>Machine</th><th>Example</th></tr></thead>
+  <tbody>
+    <tr><td>Type 0</td><td>Recursively enumerable</td><td>Unrestricted grammar</td><td>Turing machine</td><td>any computable function</td></tr>
+    <tr><td>Type 1</td><td>Context-sensitive</td><td>Context-sensitive grammar</td><td>Linear-bounded automaton</td><td><code>a<sup>n</sup>b<sup>n</sup>c<sup>n</sup></code></td></tr>
+    <tr><td>Type 2</td><td>Context-free</td><td>Context-free grammar</td><td>Nondeterministic pushdown automaton</td><td><code>a<sup>n</sup>b<sup>n</sup></code></td></tr>
+    <tr><td>Type 3</td><td>Regular</td><td>Regular grammar (right-linear or left-linear)</td><td>Deterministic or nondeterministic finite-state accepter</td><td><code>a*</code></td></tr>
+  </tbody>
+</table>
+<p>The nesting is the point. A regular language is also context-free, context-sensitive and recursively enumerable; each higher class contains the lower ones and adds languages the lower ones cannot describe. The classic example <code>a<sup>n</sup>b<sup>n</sup></code> is context-free but not regular, and <code>a<sup>n</sup>b<sup>n</sup>c<sup>n</sup></code> is context-sensitive but not context-free, which is how the levels are told apart.</p>
+
+<h2>Expressive power</h2>
+<p>The lecture defines <mark>expressive power</mark> as the number of languages a machine can accept. Each machine in the hierarchy accepts its own class and every class below it:</p>
+<dl class="reader-definitions">
+  <div><dt>Finite automaton</dt><dd>Accepts the regular languages (Type 3).</dd></div>
+  <div><dt>Pushdown automaton</dt><dd>Accepts the context-free languages and, below them, the regular languages (Type 2).</dd></div>
+  <div><dt>Linear-bounded automaton</dt><dd>Accepts the context-sensitive languages and everything below (Type 1).</dd></div>
+  <div><dt>Turing machine</dt><dd>Accepts the recursively enumerable languages and everything below (Type 0) &mdash; the full expressive power of computing.</dd></div>
+</dl>
+
+<h2>Abstract machines</h2>
+<p>An <mark>abstract machine</mark> is a model of a computer system, built either as hardware or in software, so that its behaviour can be analysed precisely. It consists of inputs, outputs, an operation set and a processor, together with a <strong>memory</strong> (which stores data and programs) and an <strong>interpreter</strong> (which executes the stored instructions). A machine implemented in software is a <strong>virtual machine</strong>; one implemented in hardware is simply a machine. Turing machines are the best-known abstract machines, but the idea also covers cellular automata and systems as large as the World Wide Web.</p>
+<p>The lecture applies the same building method to every machine in the hierarchy:</p>
+<ol class="reader-steps">
+  <li>Identify the problem.</li>
+  <li>State the assumptions, which constrain the problem to what can be handled and focus it on the available environment and resources.</li>
+  <li>Identify and label the inputs, the outputs and the states.</li>
+  <li>Design the machine.</li>
+  <li>Simulate the design, for example with JFLAP.</li>
+  <li>Implement the machine, for example in Python.</li>
+</ol>
+
+<h2>Computable versus non-computable</h2>
+<p>The lecture frames the whole subject by separating <strong>computable</strong> problems, which some machine can solve, from <strong>non-computable</strong> problems, which no machine can solve. A problem, as the foundations topic defined it, is the question of whether a given string belongs to a language. Deciding whether a string is in a recursively enumerable language is, in general, harder than the lower levels &mdash; and some questions about such languages have no algorithmic answer at all.</p>
+
+<div class="reader-callout">
+  <p><strong>Gap in the lecture.</strong> The lecture fully covers the hierarchy, its machines and the definition of computability, but it does <em>not</em> develop the limits of computation: uncomputable functions, the halting problem, and the implications of uncomputability. The textbook selection for this topic (Linz, Chapters 11 and 12) covers recursive and recursively enumerable languages, the hierarchy formally, and the problems that cannot be solved by any Turing machine.</p>
+</div>

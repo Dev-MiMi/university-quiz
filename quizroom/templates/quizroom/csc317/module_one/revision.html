@@ -1,0 +1,111 @@
+<p>These revision questions follow the CSC 317 lecture material. Try each one, then open it to check your answer. Where a topic is a gap in the lecture, the answer points to the textbook rather than inventing lecture content.</p>
+
+<details>
+  <summary>Define alphabet, string, empty string and language, and give one example of each over the binary alphabet.</summary>
+  <p>An alphabet is a finite, non-empty set of symbols, e.g. <code>&Sigma; = {0, 1}</code>. A string is a finite sequence of symbols from the alphabet, e.g. <code>0100</code>. The empty string <code>&epsilon;</code> has no symbols and is the identity for concatenation. A language is a set of strings over the alphabet, <code>L &sube; &Sigma;*</code>, e.g. <code>{0, 00, 000, &hellip;}</code>.</p>
+</details>
+
+<details>
+  <summary>What is the difference between the empty language and the language containing only the empty string?</summary>
+  <p>The empty language <code>&empty;</code> contains no strings at all. The language <code>{&epsilon;}</code> contains exactly one string, the empty string. They are different languages &mdash; <code>{&epsilon;} &ne; &empty;</code>.</p>
+</details>
+
+<details>
+  <summary>What is a problem in automata theory?</summary>
+  <p>A problem is the question of deciding whether a given string belongs to a particular language: given <code>w</code> in <code>&Sigma;*</code>, decide whether <code>w</code> is in <code>L</code>. Deciding whether a string is a valid identifier or a syntactically correct program are problems in this sense.</p>
+</details>
+
+<details>
+  <summary>Name the six steps of the abstract-machine development method.</summary>
+  <p>Identify the problem; state the assumptions; identify and label the inputs, outputs and states; design the machine; simulate it (e.g. JFLAP); implement it (e.g. Python).</p>
+</details>
+
+<details>
+  <summary>What does deterministic mean about a DFA, and how does the transition function show it?</summary>
+  <p>From any state, a given input symbol leads to exactly one next state. Formally the transition function is <code>&delta; : Q &times; &Sigma; &rarr; Q</code>, returning a single state, whereas an NFA returns a set of states &mdash; <code>&delta; : Q &times; &Sigma; &rarr; 2<sup>Q</sup></code>.</p>
+</details>
+
+<details>
+  <summary>Give four differences between a DFA and an NFA.</summary>
+  <p>Any four of: a DFA has one transition per symbol, an NFA may have many; a DFA cannot use empty-string transitions, an NFA can; every DFA is an NFA, not every NFA is a DFA; an NFA is easier to construct but slower to run; a DFA may need a dead state, an NFA does not.</p>
+</details>
+
+<details>
+  <summary>Describe the three ways a finite machine can end a run.</summary>
+  <p>Halted &mdash; all input read and the machine ends in a final state. Hanged &mdash; input remains but the machine is stuck in a final state. Crash (fail state) &mdash; input is exhausted but the machine is not in a final state, so the string is rejected.</p>
+</details>
+
+<details>
+  <summary>What is a regular grammar, and what are its two forms?</summary>
+  <p>A Type 3 grammar that needs no memory. Right-linear: at most one non-terminal, at the right-hand end (<code>A &rarr; aB</code>). Left-linear: at most one non-terminal, at the left-hand end (<code>A &rarr; Ba</code>).</p>
+</details>
+
+<details>
+  <summary>State the pumping lemma and say what it is used to prove. <em>(Lecture gap.)</em></summary>
+  <p>The pumping lemma says that any sufficiently long string of a regular language contains a section that can be repeated ("pumped") any number of times and still stay in the language. It is used to prove that a language is <strong>not</strong> regular; it is not taught in the lecture and is covered in the textbook, Linz Chapter 4.</p>
+</details>
+
+<details>
+  <summary>What is a context-free grammar, and which machine recognises its language? <em>(Lecture gap on derivations.)</em></summary>
+  <p>A grammar in which every production rewrites a single non-terminal regardless of context. It is Type 2 of the Chomsky hierarchy; its language, the context-free language, is recognised by a nondeterministic pushdown automaton. Its standard example is <code>a<sup>n</sup>b<sup>n</sup></code>. Derivations, parse trees and ambiguity are textbook material.</p>
+</details>
+
+<details>
+  <summary>What three components does a pushdown automaton have, and what are the three stack operations?</summary>
+  <p>An input tape, a control unit and an unbounded stack. The stack operations are push (add a symbol at the top), pop (read and remove the top symbol) and nop (leave or replace the top).</p>
+</details>
+
+<details>
+  <summary>Give the seven-tuple definition of a pushdown automaton and say what makes it nondeterministic.</summary>
+  <p><code>P = (Q, &Sigma;, &Gamma;, &delta;, q<sub>0</sub>, &lambda;, F)</code>: states, input alphabet, stack alphabet, transition function, initial state, initial stack symbol, final states. It is nondeterministic because <code>&delta;</code> returns a set of moves and may include the empty string in its input, so several moves (or a move without consuming input) are possible.</p>
+</details>
+
+<details>
+  <summary>What are the two ways a PDA can accept a string, and how do they relate?</summary>
+  <p>By final state (ends in a final state, stack irrelevant) and by empty stack (empties its stack). They are equivalent: a language has a PDA accepting one way if and only if it has a PDA accepting the other.</p>
+</details>
+
+<details>
+  <summary>Describe the instantaneous description and the turnstile notation.</summary>
+  <p>The instantaneous description is the triple <code>(q, w, &lambda;)</code> &mdash; state, unconsumed input and stack contents. The turnstile <code>&#8866;</code> links two IDs one move apart, and <code>&#8866;*</code> means zero or more moves.</p>
+</details>
+
+<details>
+  <summary>List the four types of the Chomsky hierarchy with their grammars and machines.</summary>
+  <p>Type 0 recursively enumerable &mdash; unrestricted grammar, Turing machine. Type 1 context-sensitive &mdash; context-sensitive grammar, linear-bounded automaton. Type 2 context-free &mdash; context-free grammar, nondeterministic pushdown automaton. Type 3 regular &mdash; regular grammar, finite-state accepter.</p>
+</details>
+
+<details>
+  <summary>What is expressive power, and how does it order the machines?</summary>
+  <p>The number of languages a machine can accept. Finite automaton (regular) &lt; pushdown automaton (context-free and below) &lt; linear-bounded automaton (context-sensitive and below) &lt; Turing machine (recursively enumerable and below).</p>
+</details>
+
+<details>
+  <summary>What is an abstract machine, and how does a virtual machine differ from a plain machine?</summary>
+  <p>A model of a computer system, built in hardware or software, so its behaviour can be analysed precisely; it has a memory and an interpreter. Realised in software it is a virtual machine; realised in hardware it is simply a machine.</p>
+</details>
+
+<details>
+  <summary>State Turing's thesis and say why it cannot be proved. <em>(Lecture gap.)</em></summary>
+  <p>Turing's thesis claims that anything effectively computable is computable by a Turing machine. It cannot be proved because "effectively computable" is an informal notion; it is accepted because every formal model of computation proposed has turned out equivalent to the Turing machine. It is taught in the textbook, Linz Chapter 9.</p>
+</details>
+
+<details>
+  <summary>Define tractable and intractable, and name the classes P and NP. <em>(Lecture gap.)</em></summary>
+  <p>A problem is tractable if it can be solved in polynomial time, intractable if the known algorithms are exponential or worse. P is the class of tractable decision problems; NP is the class of problems whose proposed solutions can be checked in polynomial time. Whether P = NP is open. This is taught in the textbook, Linz Chapter 14.</p>
+</details>
+
+<details>
+  <summary>What is a transducer, and what is the difference between a Mealy and a Moore machine?</summary>
+  <p>A transducer is a finite-state machine with output, reading one tape and writing another. A Mealy machine's output depends on the present state <em>and</em> input; a Moore machine's output depends only on the present state.</p>
+</details>
+
+<details>
+  <summary>Give two differences in the size and behaviour of Mealy and Moore machines.</summary>
+  <p>A Mealy machine generally has fewer states and reacts faster to inputs; a Moore machine generally has more states and needs more time to decode its output, but its output is settled by the state alone.</p>
+</details>
+
+<details>
+  <summary>Describe the four roles a transducer can play, with one example each.</summary>
+  <p>Recogniser (accept/reject a pair of strings) &mdash; spell checker. Generator (output pairs of strings) &mdash; traffic light. Translator (read one string, write another) &mdash; ADC or DAC. Set relater (compute relations between sets).</p>
+</details>

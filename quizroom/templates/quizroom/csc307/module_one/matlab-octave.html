@@ -1,0 +1,49 @@
+<p>These notes summarise the CSC 307 lecture on using MATLAB or GNU Octave for engineering applications (Section 2.3.6 of the 2024/2025 lecture and lab manual, O. O. Odejobi). The lecture presents Octave as the course&rsquo;s open-source computing tool, shows how a polynomial is held as a coefficient array, and lists the built-in routines for evaluating, differentiating and plotting polynomials and functions.</p>
+
+<h2>Octave as the course tool</h2>
+<p>The lecture introduces <strong>Octave</strong> as open-source software, freely available for download, with extensive tutorials online. Because both MATLAB and Octave share essentially the same language, the practical work of the course is written in Octave. The lecture&rsquo;s point is that a numerical method is only real once it is coded and run, so the labs turn each algorithm into an Octave program.</p>
+
+<h2>Polynomials as coefficient arrays</h2>
+<p>To manipulate a polynomial in Octave you only need to store its <strong>coefficients</strong> in an array, highest power first. For</p>
+<pre class="reader-calculation"><code>P&#8323;(x) = a&#8320; + a&#8321;x + a&#8322;x&sup2; + a&#8323;x&sup3;</code></pre>
+<p>the coefficient array is <code>c = [a&#8323;, a&#8322;, a&#8321;, a&#8320;]</code>. The lecture stresses that <strong>every position must be filled</strong>: if a power is absent, a zero is entered in its place. Thus</p>
+<pre class="reader-calculation"><code>p&#8322;(x) = x&sup2; &minus; 5.0   &rArr;   c = [1.0, 0.0, -5.0]</code></pre>
+<p>which is the same as <code>x&sup2; + 0.0x &minus; 5.0</code>.</p>
+
+<h2>Built-in polynomial and plotting routines</h2>
+<p>The lecture lists the routines used throughout the course:</p>
+<dl class="reader-definitions">
+  <div><dt><code>polyval(c, x)</code></dt><dd>Evaluates the polynomial with coefficients <code>c</code> at the point(s) <code>x</code>.</dd></div>
+  <div><dt><code>polyout(c, x)</code></dt><dd>Prints the polynomial with coefficients <code>c</code> in the variable <code>x</code>.</dd></div>
+  <div><dt><code>roots(c)</code></dt><dd>Returns the roots of the polynomial whose coefficients are in <code>c</code>.</dd></div>
+  <div><dt><code>polyint(c)</code></dt><dd>Integrates the polynomial, returning another polynomial.</dd></div>
+  <div><dt><code>polyderiv(c)</code></dt><dd>Differentiates the polynomial, returning another polynomial.</dd></div>
+  <div><dt><code>[p, s] = polyfit(x, y, n)</code></dt><dd>Fits a degree-<code>n</code> polynomial to the data sets <code>x</code>, <code>y</code> by least squares.</dd></div>
+  <div><dt><code>plot(x, f(x))</code></dt><dd>Draws a two-dimensional x&ndash;y plot with linear axes. For example <code>x = -5.0:0.1:5.0; plot(x, sin(x))</code>.</dd></div>
+  <div><dt><code>plot3(x, y, z)</code></dt><dd>Produces a three-dimensional plot from arrays <code>x</code>, <code>y</code>, <code>z</code>.</dd></div>
+  <div><dt><code>mesh(...)</code></dt><dd>Another way to draw a three-dimensional surface, built from a <code>meshgrid</code>.</dd></div>
+</dl>
+
+<h2>Worked Octave programs</h2>
+<p>The lecture illustrates the routines with short programs. Cosine and sine are computed over one period and plotted:</p>
+<pre class="reader-calculation"><code>angles = linspace(0, 2*pi, 100);
+y = cos(angles);
+plot(angles, y);</code></pre>
+<p>A three-dimensional sine surface uses a mesh grid:</p>
+<pre class="reader-calculation"><code>x = linspace(-2, 2, 50);
+y = linspace(-2, 2, 50);
+[xx, yy] = meshgrid(x, y);
+mesh(xx, yy, 4 - (xx.^2 + yy.^2))</code></pre>
+<p>and the Horner algorithm of the previous topic is written directly as a function:</p>
+<pre class="reader-calculation"><code>function r = horner(a, x)
+  r = 0.0;
+  for i = length(a):-1:1
+    r = r*x + a(i);
+  endfor
+endfunction
+
+horner([7.0, 3.142, -1.3450, 6], 1.75)</code></pre>
+<p>The lecture also notes the <code>fplot</code> function (<code>fplot("cos", [0, 2*pi])</code>) and the <code>linspace</code> helper for specifying a range of data points. Precision can be raised with <code>format long</code>, which switches variables to double precision at the cost of slower computation.</p>
+<div class="reader-callout">
+  <p>The lecture&rsquo;s Octave material is practical and tool-focused. The formal treatment of the MATLAB environment, script and function files, input/output and the circuit case study is assigned in the textbook (Chapra, <em>Applied Numerical Methods with MATLAB</em>, Chapters 2&ndash;4); these notes present only what the lecture demonstrates.</p>
+</div>

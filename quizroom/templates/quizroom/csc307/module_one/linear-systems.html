@@ -1,0 +1,44 @@
+<p>These notes summarise the CSC 307 lecture handout <em>Solution of System of Linear Equations</em> (O. O. Odejobi). The lecture sets up a system as a matrix equation, explains why direct methods avoid the determinant and inverse, works Gaussian elimination with back substitution, and then introduces iterative methods with the Jacobi iteration.</p>
+
+<h2>Writing a system as a matrix equation</h2>
+<p>A system of linear equations</p>
+<pre class="reader-calculation"><code>a&#8321;&#8321;x&#8321; + a&#8321;&#8322;x&#8322; + &hellip; + a&#8321;&#8345;x&#8345; = b&#8321;
+a&#8322;&#8321;x&#8321; + a&#8322;&#8322;x&#8322; + &hellip; + a&#8322;&#8345;x&#8345; = b&#8322;
+&hellip;
+a&#8345;&#8321;x&#8321; + a&#8345;&#8322;x&#8322; + &hellip; + a&#8345;&#8345;x&#8345; = b&#8345;</code></pre>
+<p>is captured in matrix form as <code>Ax = b</code>, where <code>A</code> is the coefficient matrix, <code>x</code> the solution vector and <code>b</code> the constant vector. When the number of equations equals the number of unknowns (<code>m = n</code>) there is a unique solution provided <code>A</code> is non-singular, i.e. <code>det(A) &ne; 0</code>. The lecture notes that one way to solve the system is by inversion, <code>x = A&#8315;&sup1;b</code>, but that this requires computing the inverse of a square, non-singular matrix &mdash; so this course instead develops methods that avoid finding the determinant or the inverse.</p>
+<p>There are two general approaches: <strong>direct methods</strong> (Gaussian elimination, Gauss&ndash;Jordan and Gaussian elimination with partial pivoting) and <strong>iterative methods</strong> (Jacobi and Gauss&ndash;Seidel).</p>
+
+<h2>Gaussian elimination</h2>
+<p>For an <code>n &times; n</code> system, the known parameters are placed in the <strong>augmented matrix</strong> <code>W = [A : b]</code>, whose last column holds the constants <code>b&#7522;</code> with <code>w&#7522;,&#8345;&#8330;&#8321; = b&#7522;</code>. The goal of the <strong>forward elimination</strong> is to reduce <code>W</code> to an <strong>upper-triangular</strong> form <code>W&prime;</code>, in which every element below the diagonal is zero. This is done with the multiplier</p>
+<pre class="reader-calculation"><code>M&#7522;&#8342; = &minus; w&#7522;&#8342; / w&#8342;&#8342;</code></pre>
+<p>applied by adding <code>M&#7522;&#8342;</code> times row <code>j</code> to row <code>i</code>.</p>
+<p>Worked example from the handout:</p>
+<pre class="reader-calculation"><code>0.24x&#8321; + 0.36x&#8322; + 0.12x&#8323; = 0.84
+0.12x&#8321; + 0.16x&#8322; + 0.24x&#8323; = 0.52
+0.15x&#8321; + 0.21x&#8322; + 0.25x&#8323; = 0.64</code></pre>
+<p>Eliminating <code>x&#8321;</code> with <code>M&#8322;&#8321; = &minus;0.5</code> and <code>M&#8323;&#8321; = &minus;0.625</code>, then <code>x&#8322;</code> with <code>M&#8323;&#8322; = &minus;0.75</code>, gives the upper-triangular system</p>
+<pre class="reader-calculation"><code>0.24   0.36   0.12   0.84
+0.00  -0.02   0.18   0.10
+0.00   0.00  -0.31  -0.19</code></pre>
+
+<h3>Back substitution</h3>
+<p>The unknowns are then recovered from the bottom up with</p>
+<pre class="reader-calculation"><code>x&#8342; = ( w&#8342;,&#8345;&#8330;&#8321; &minus; &Sigma; w&#8342;&#8342; x&#8342; ) / w&#8342;&#8342;      (j = k+1 &hellip; n)</code></pre>
+<p>for <code>k = n, n&minus;1, &hellip;, 1</code>. On the example this gives <code>x&#8323; = 0.631</code>, <code>x&#8322; = 0.5</code> and <code>x&#8321; = 2.458</code>, so <code>x = [2.458, 0.5, 0.631]</code>. The lecture notes that partial pivoting and the Gauss&ndash;Jordan method are further variants of this direct approach.</p>
+
+<h2>Iterative methods: Jacobi iteration</h2>
+<p>The <mark>Jacobi iteration</mark> (also called the simultaneous-displacement method) solves <code>Ax = b</code> with <code>a&#7522;&#7522; &ne; 0</code> by splitting the matrix into an iteration matrix <code>R</code> and a constant vector <code>c</code>:</p>
+<pre class="reader-calculation"><code>R&#7522;&#8342; = &minus;a&#7522;&#8342; / a&#7522;&#7522;  (i &ne; j),   R&#7522;&#7522; = 0
+c&#7522; = b&#7522; / a&#7522;&#7522;</code></pre>
+<p>Starting from an initial point <code>X&#8316;</code>, the sequence of solution vectors is computed iteratively by</p>
+<pre class="reader-calculation"><code>X&#7522;&#8319; = c&#7522; + &Sigma; R&#7522;&#8342; X&#8342;&#8319;&#8315;&sup1;      (j &ne; i)</code></pre>
+<p>The iteration converges if the norm of <code>R</code> is less than one, i.e. <code>&Sigma;&Sigma; R&#7522;&#8342;&sup2; &lt; 1.0</code>.</p>
+<p>The handout&rsquo;s worked example uses the initial point <code>X&#8316; = [0, 0, 0]</code><sup>T</sup> on the system</p>
+<pre class="reader-calculation"><code>10.0x&#8321; + 1.0x&#8322; + 1.0x&#8323; = 12.0
+ 1.0x&#8321; + 10.0x&#8322; + 1.0x&#8323; = 12.0
+ 1.0x&#8321; + 1.0x&#8322; + 10.0x&#8323; = 12.0</code></pre>
+<p>and iterates the simultaneous update of all three unknowns until the solution settles.</p>
+<div class="reader-callout">
+  <p>The lecture handout covers Gaussian elimination, back substitution, partial pivoting, Gauss&ndash;Jordan and Jacobi iteration. The deeper treatment of <strong>LU factorization</strong> and the full <strong>Gauss&ndash;Seidel</strong> method with convergence analysis is assigned in the textbook (Chapra, <em>Applied Numerical Methods with MATLAB</em>, the LU-factorization and Gauss&ndash;Seidel sections); these notes present what the lecture works through.</p>
+</div>

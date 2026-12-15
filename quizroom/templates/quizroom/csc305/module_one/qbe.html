@@ -1,33 +1,43 @@
-<p>Not every database user writes SQL by hand. <mark>Query-by-Example (QBE)</mark> is a high-level database language that gives an alternative to SQL for querying a relational database, and it can be translated to SQL. It was developed at IBM by M. Zloof, and many databases now include QBE-like extensions. QBE is convenient because it provides a unified way to query, update, define, and control a database, while requiring little knowledge from the user and offering a simple, graphical, tabular interface.</p>
+<p>These notes summarise the CSC 305 lecture's treatment of <em>QBE and fourth-generation environments</em> (2024: the QBE handout and the closing lecture slides). The material covers what QBE is, why it is used, its basic concepts, the main query features, and the embedding of non-procedural queries in a procedural (host) language.</p>
 
-<h2>How QBE works</h2>
-<p>Instead of writing text SQL commands, the user programs within two-dimensional <mark>skeleton tables</mark> — table-shaped templates on which the query is drawn. The user fills fields with either a <strong>constant</strong> (a literal value) or a <strong>variable</strong> (an example value), which is why it is called query <em>by example</em>.</p>
-<dl class="reader-definitions">
-  <div><dt>Basic queries</dt><dd>Entering variables under the columns you want prints those fields. Variables that appear only once can be omitted, and a shorthand symbol prints all fields.</dd></div>
-  <div><dt>Selections</dt><dd>Placing a constant in a field restricts the rows, such as printing all sailors whose rating is 10.</dd></div>
-  <div><dt>Ordering and grouping</dt><dd>The operators AO and DO order the answer in ascending or descending order, and UNO eliminates duplicate tuples.</dd></div>
-  <div><dt>Multiple relations</dt><dd>Placing the same variable in a join column of two tables selects tuples across both relations, such as sailors who reserved a boat on a given date and are older than 25.</dd></div>
-  <div><dt>Condition box</dt><dd>A condition box expresses conditions involving two or more columns, aggregate operations on a group, and the AND and OR operators.</dd></div>
-  <div><dt>Unnamed columns</dt><dd>An unnamed column can display information from more than one table without storing it.</dd></div>
-</dl>
-<p>Insertion, deletion, and updating are all done in the same tabular way. QBE's main contribution is its interface: a text command becomes a graphical, tabular one, the user draws the table needed directly, it is easier to learn than SQL, and users have scored higher than SQL users in paper-and-pencil testing. Its ideas have been extended to spatial QBE (retrieving objects by location) and to multimedia queries using a similarity function.</p>
-<div class="reader-callout">
-  <p>The QBE material on this page is drawn from the course's <em>Query-by-Example</em> handout, because the textbook edition does not devote a section to QBE. The fourth-generation environments the outline mentions build on the same idea of a non-procedural, easier-to-use interface.</p>
-</div>
+<h2>What Query-By-Example is</h2>
+<p><mark>Query-By-Example (QBE)</mark> is a high-level database-manipulation language &mdash; an alternative to SQL for querying relational databases, and one that can be translated into SQL. It was developed at IBM by M. Zloof, and many databases offer a QBE-like extension.</p>
+<p>QBE is also described as a &ldquo;point-and-click&rdquo; graphical way of querying that provides a simple interface for a user to enter queries. Its purpose is to make it easier to run queries and to avoid the frustration of SQL errors.</p>
 
-<h2>Embedding queries in a procedural language</h2>
-<p>A <mark>fourth-generation environment</mark> lets users and programmers avoid knowing the physical storage format by working at a higher level. Often, though, a query must run inside an ordinary program. <mark>Embedded SQL</mark> refers to SQL statements contained within an application programming language such as Visual Basic.NET, C#, COBOL, or Java. The language that hosts the SQL is called the <strong>host language</strong>, and embedded SQL remains the most common way to give procedural capabilities to DBMS-based applications.</p>
-<p>Mixing SQL with a procedural language requires understanding key differences between them:</p>
+<h2>Why QBE</h2>
 <ul>
-  <li><strong>Run-time mismatch.</strong> SQL is non-procedural and interpreted, one instruction at a time, with processing on the server side; the host language is usually a compiled binary running on the client side.</li>
-  <li><strong>Processing mismatch.</strong> Conventional languages process one record at a time, while SQL works on sets of rows.</li>
+  <li>A convenient and unified way to query, update, define and control a database.</li>
+  <li>It requires little knowledge from the user and minimises the concepts the user must learn.</li>
+  <li>It is simple yet covers a wide range of transactions.</li>
+  <li>It offers a graphical and tabular interface.</li>
 </ul>
-<p>Building such a program follows standard steps:</p>
-<ol class="reader-steps">
-  <li>The programmer writes embedded SQL inside the host-language instructions.</li>
-  <li>A <strong>preprocessor</strong> transforms the embedded SQL into DBMS- and language-specific procedure calls.</li>
-  <li>The program is compiled by the host-language compiler into an object module containing those calls.</li>
-  <li>The object code is linked with the DBMS run-time libraries, producing an executable and an access plan.</li>
-  <li>The executable runs, and the embedded SQL retrieves data from the database.</li>
-</ol>
-<p>To report success or failure, embedded SQL uses a <strong>SQL communication area</strong> holding status variables such as <code>SQLCODE</code> (0 for success, 100 for no data, a negative value for an error) and <code>SQLSTATE</code> (predefined error codes added by the SQL-92 standard).</p>
+
+<h2>Basic concepts</h2>
+<p>Instead of writing text SQL commands, programming in QBE is done inside two-dimensional <strong>skeleton tables</strong>. The user works with <strong>constants</strong> and <strong>variables</strong>:</p>
+<ul>
+  <li>a constant placed in a field is used <strong>for selection</strong> &mdash; for example, printing all sailors with <em>rating = 10</em>;</li>
+  <li><strong>domain variables</strong> are used to create the example tables;</li>
+  <li>variables that appear only once can be omitted, and a shorthand prints all fields;</li>
+  <li>comparison operations (<code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>, <code>=</code>) refine the query.</li>
+</ul>
+
+<h2>Query features</h2>
+<dl class="reader-definitions">
+  <div><dt>Ordering and grouping</dt><dd>The answer can be ordered with <code>AO</code> (ascending order) or <code>DO</code> (descending order); duplicate tuples can be eliminated with <code>UNO</code>. Aggregation (<code>AVG.</code>, <code>COUNT.</code>, <code>MAX.</code>, <code>MIN.</code>, <code>SUM.</code>) and grouping (<code>G.</code>) are expressed by adding prefixes.</dd></div>
+  <div><dt>Multiple relations</dt><dd>Tuples are selected from two relations by placing the same variable in the join column &mdash; for example, finding sailors who reserved a boat on a given date and are older than 25.</dd></div>
+  <div><dt>Condition box</dt><dd>A condition box expresses a condition involving two or more columns (for example <code>_R/_A &gt; 0.2</code>), a condition on an aggregate over a group, or a condition with <code>AND</code>/<code>OR</code>.</dd></div>
+  <div><dt>Unnamed columns</dt><dd>New unnamed columns can be created to display fields drawn from more than one table.</dd></div>
+  <div><dt>Updates</dt><dd>Insertion, deletion and updating are all done in the same way in QBE, using the skeleton tables.</dd></div>
+  <div><dt>Other features</dt><dd>QBE also supports duplicates, ordering answers, querying over multiple relations, and negation.</dd></div>
+</dl>
+
+<h2>Changes brought by QBE</h2>
+<p>The lecture notes the shift QBE brings to the user interface &mdash; from text commands to a graphical, tabular one: the user draws the table wanted directly, it is easier to learn, and QBE users scored higher than SQL users in paper-and-pencil testing. Extensions such as <strong>spatial QBE</strong> (retrieving ATMs along a route, or banks within a distance of a point) and <strong>multimedia queries</strong> (finding paintings similar to a given picture) show how the idea extends beyond ordinary data.</p>
+
+<h2>Fourth-generation environments: non-procedural and embedded queries</h2>
+<p>QBE sits within the family of <strong>fourth-generation environments</strong>, which the lecture discusses through the embedding of non-procedural queries in a procedural language.</p>
+<h3>Non-procedural queries</h3>
+<p><mark>Non-procedural queries</mark> are queries in which the user specifies <strong>what</strong> must be done and not <strong>how</strong> it is to be done. End users and programmers do not need to know the physical data-storage format or the complex activities that take place when the query executes. SQL commands are a typical example; non-procedural queries are typically used for data retrieval (such as query-by-example and report-generator tools).</p>
+<h3>Embedded SQL</h3>
+<p><mark>Embedded SQL</mark> refers to SQL statements contained within an application programming language such as Visual Basic.Net, C#, COBOL or Java &mdash; the use of queries inside a programming language (for example, writing an SQL query in VB.Net code to manipulate a MySQL table). The language in which the SQL statements are embedded is called the <strong>host language</strong>. Embedded SQL remains the most common approach to maintaining procedural capabilities in DBMS-based applications.</p>
+<p>The lecture works through embedding non-procedural queries in a procedural language (VB.Net with MySQL), lists the software tools needed (MySQL Workbench, MySQL Connector, MySQL for Visual Studio, Visual Studio), and sets a practical exercise: create a <code>csc305</code> MySQL database with <code>Tutorial_list</code> and <code>Marksheet</code> tables, then build a VB.Net form that retrieves student names and matriculation numbers and saves entered CA and exam scores with a computed total and grade.</p>

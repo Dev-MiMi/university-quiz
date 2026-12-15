@@ -1,0 +1,123 @@
+<p>These notes summarise the CSC 315 opening lectures, &ldquo;Introduction to Data Structures&rdquo; (Lecture 1a) and the further-reading lecture on abstraction (Lecture 1b), together with the supplementary CSC 305 material on database languages that the course attaches to this topic. The lectures define what a data structure is, separate its interface from its implementation, explain why data structures are needed, fix the basic terminology and classification, and then show how the same idea of defining data appears in a data definition language.</p>
+
+<h2>What a data structure is</h2>
+<p>The lecture defines a <mark>data structure</mark> (DS) as <strong>a systematic way of organising data so that it can be used efficiently</strong>. It is a branch of computer science concerned with how data is organised and how the flow of data is managed to increase the efficiency of a process or program. Put more sharply, a data structure is the <em>structural representation of the logical relationship between data elements</em>: it organises data items on the basis of the relationship between them.</p>
+<p>The lecture illustrates the idea with a house. A house is identified by its name, location, number of floors and so on &mdash; a structured set of variables that depend on one another to identify the exact house. In the same way a data structure is a structured set of variables that are linked to each other and together form a basic component of a system.</p>
+
+<h2>Interface and implementation</h2>
+<p>The definition brings out two foundational possibilities, and the lecture treats them as the two halves of every data structure:</p>
+<dl class="reader-definitions">
+  <div><dt>Interface</dt><dd>The set of operations that a data structure supports. An interface provides only (a) the list of supported operations, (b) the type of parameters those operations accept, and (c) the return type of each operation. It says <em>what</em> can be done, not how.</dd></div>
+  <div><dt>Implementation</dt><dd>The internal representation of the data structure, together with the definition of the algorithms used in its operations. It supplies the <em>how</em> behind the interface.</dd></div>
+</dl>
+<p>The lecture stresses that the efficiency of a data structure <strong>cannot be analysed separately from its operations</strong>. To implement a data structure usually means writing a set of procedures or algorithms that create and manipulate instances of it, so the cost of those operations is part of the structure&rsquo;s cost. This observation is what motivates the theoretical notion of an <strong>abstract data type</strong>, developed in the further reading.</p>
+
+<h2>Characteristics of a data structure</h2>
+<p>A data structure must exhibit three inherent features, and one that fails them does not serve the purpose of a data structure:</p>
+<dl class="reader-definitions">
+  <div><dt>Correctness</dt><dd>The implementation should implement its interface correctly &mdash; it must operate correctly for all input within the domain of interest.</dd></div>
+  <div><dt>Time complexity</dt><dd>The running (execution) time of the operations must be as small as possible.</dd></div>
+  <div><dt>Space complexity</dt><dd>The memory usage of an operation must be as little as possible.</dd></div>
+</dl>
+<p>The lecture frames these as two complementary goals: <strong>correctness</strong> first, because correctness always depends on the specific problem the structure is intended to solve, and <strong>efficiency</strong> second, because the structure should process data at high speed without using much memory. In a real-time setting, efficiency is the factor that decides the success or failure of the process.</p>
+
+<h3>Features of good data-structure software</h3>
+<p>The lecture adds three qualities expected of the software built on data structures:</p>
+<ul>
+  <li><strong>Robustness</strong> &mdash; correct output for every possible input, and efficient execution on all hardware, managing both valid and invalid inputs.</li>
+  <li><strong>Adaptability</strong> &mdash; software such as word processors, browsers and search engines must keep working correctly as markets and technologies change.</li>
+  <li><strong>Reusability</strong> &mdash; adaptability and reusability go hand in hand; reusably built structures can be carried into future applications, which is cost-effective and time-saving.</li>
+</ul>
+
+<h2>Why data structures are needed</h2>
+<p>The lecture explains the need through the growing complexity and data-richness of applications, which produce three common problems:</p>
+<ol class="reader-steps">
+  <li><strong>Data search.</strong> An inventory of one million (<code>10&#8310;</code>) items must be searched item by item every time; as the data grows, the search becomes slower, boring and frustrating.</li>
+  <li><strong>Processor speed.</strong> Processor speed may be very high, but if the data grows to a billion records the speed is limited and the system slows down.</li>
+  <li><strong>Multiple requests.</strong> Thousands of users may search simultaneously on a web server, and if the server is not well structured in terms of data structures, even the fastest server fails.</li>
+</ol>
+<p>Data structures solve these problems because data can be organised so that <strong>not all items need be searched every time</strong>, and the required item can be found almost instantly. The lecture notes that these three cases are the de facto execution-time cases of a data structure and are the guide to deciding which structure is best.</p>
+
+<h2>Basic terminology</h2>
+<p>The lectures fix a vocabulary of data items, moving from a single value up to a file:</p>
+<dl class="reader-definitions">
+  <div><dt>Data</dt><dd>An elementary value or a collection of values; for example, a student&rsquo;s name and id are data about the student.</dd></div>
+  <div><dt>Group item</dt><dd>A data item that has subordinate data items; a student&rsquo;s name can have a first name and a last name.</dd></div>
+  <div><dt>Record</dt><dd>A collection of various data items; for a student entity the name, address, course and marks can be grouped together to form the student&rsquo;s record.</dd></div>
+  <div><dt>File</dt><dd>A collection of records of one type of entity; sixty employees give sixty records in the related file, one per employee.</dd></div>
+  <div><dt>Attribute and entity</dt><dd>An entity represents a class of certain objects and contains various attributes; each attribute represents a particular property of that entity.</dd></div>
+  <div><dt>Field</dt><dd>A single elementary unit of information representing the attribute of an entity.</dd></div>
+</dl>
+<p>The lecture adds that <strong>data</strong> can also be defined as an elementary value or a collection of values, and that <strong>data type</strong> classifies the various types of data (integer, string, Boolean and so on). A data type determines the values that can be used and the operations that can be performed on them; it is classified into <strong>built-in</strong> and <strong>derived</strong> types.</p>
+
+<h2>Classification of data structures</h2>
+<p>The lecture classifies data structures in two ways. The first is primitive versus non-primitive:</p>
+<dl class="reader-definitions">
+  <div><dt>Primitive data structure</dt><dd>Numbers and characters built into programs and directly manipulated by machine-level instructions: integer, real, character and Boolean. They are also called <em>simple</em> data types because they consist of characters that cannot be divided.</dd></div>
+  <div><dt>Non-primitive data structure</dt><dd>Structures derived from primitive structures that cannot be operated on directly by machine-level instructions. They form a set of data elements that is either <strong>homogeneous</strong> (same data type) or <strong>heterogeneous</strong> (different data types), and are divided into linear and non-linear.</dd></div>
+</dl>
+<p>Within the non-primitive category:</p>
+<ul>
+  <li><strong>Linear</strong> structures maintain a linear relationship among elements &mdash; arrays, linked lists, stacks and queues. The data is arranged in a linear fashion, although its arrangement in memory may not be sequential.</li>
+  <li><strong>Non-linear</strong> structures do not arrange data sequentially and have a hierarchical relationship between items, so insertion and deletion do not work in linear fashion &mdash; trees and graphs.</li>
+</ul>
+<p>The lecture additionally notes the fundamental split by how storage is built:</p>
+<dl class="reader-definitions">
+  <div><dt>Contiguous data structures</dt><dd>Data stored in contiguous or adjoining sectors of memory: arrays, heaps, matrices and hash tables.</dd></div>
+  <div><dt>Linked data structures</dt><dd>Distinct sectors of memory bound together by pointers: lists, trees and graphs.</dd></div>
+</dl>
+<p>These two fundamental types are the building blocks from which advanced data structures are created, and the choice of a suitable structure can significantly influence the design of an efficient algorithm.</p>
+
+<h2>Abstract data types</h2>
+<p>The further-reading lecture builds directly on the interface/implementation split. The goal is a <strong>good program</strong>, one that (i) works as specified, (ii) is easy to understand and modify, and (iii) is reasonably efficient. Abstraction helps achieve (ii), which in turn helps with (i). The lecture defines an <strong>abstract data type</strong> (ADT) as a separation of two notions:</p>
+<dl class="reader-definitions">
+  <div><dt>Specification</dt><dd>What kind of data or data structure is being worked with, and what operations can be performed on it.</dd></div>
+  <div><dt>Implementation</dt><dd>How the thing and its operations are actually implemented.</dd></div>
+</dl>
+<p>Hiding the implementation details from the user and protecting them from outside access is called <strong>encapsulation</strong>. A related idea is the <strong>design pattern</strong>, which generalises the design of algorithms rather than of data structures: a proven structure for a class of problems, with details added as each problem requires.</p>
+
+<h2>Fundamental operations on data</h2>
+<p>The data in data structures is processed by certain operations, and the choice of a particular structure depends largely on the frequency of the operations to be performed. The lecture lists six:</p>
+<ol class="reader-steps">
+  <li><strong>Traversing</strong> &mdash; access each data item exactly once so that it can be processed.</li>
+  <li><strong>Searching</strong> &mdash; find out the location of a data item if it exists in the collection.</li>
+  <li><strong>Inserting</strong> &mdash; add a new data item to the collection.</li>
+  <li><strong>Deleting</strong> &mdash; remove an existing data item from the collection.</li>
+  <li><strong>Sorting</strong> &mdash; arrange items in ascending or descending order for numbers, or dictionary order for alphanumeric data.</li>
+  <li><strong>Merging</strong> &mdash; combine the items of two sorted files into one sorted file.</li>
+</ol>
+<p>&ldquo;Data structures and programmes&rdquo;: the structure of data in the computer matters most where the set of data is large. When data is properly structured and stored, accessibility is easier, the routines that work on the data are simpler, and time and storage space are reduced. In large systems, choosing the best data structure is a primary design consideration, because implementation difficulty and the quality and performance of the result depend heavily on it.</p>
+
+<h2>Data definition languages</h2>
+<p>The course attaches supplementary CSC 305 material to this topic, because a data definition language is the database world&rsquo;s way of specifying how data is represented. The major database languages are <strong>DDL</strong> (data definition language), <strong>DML</strong> (data manipulation language) and <strong>DCL</strong> (data control language).</p>
+<dl class="reader-definitions">
+  <div><dt>DDL</dt><dd>Used to specify the database schema &mdash; to define the logical, external and physical schemas and access authorisations, to create, rename and drop database instances, to alter the structure of a database, and to delete tables. All these commands specify or update the schema, which is why they fall under DDL.</dd></div>
+  <div><dt>DML</dt><dd>Used to access and manipulate data: to read and insert records into and from tables, update the data, and delete records.</dd></div>
+  <div><dt>DCL</dt><dd>Used to grant and revoke user access to a database.</dd></div>
+</dl>
+<p>In practice these are not separate languages but parts of a single database language such as <strong>SQL</strong>, the standardised language for managing and communicating with relational databases, whose commands include <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>, <code>CREATE</code> and <code>DROP</code>. The lecture gives SQL&rsquo;s notation: angular brackets <code>&lt; &gt;</code> enclose terms; square brackets <code>[ ]</code> mark an optional term; curly brackets <code>{ }</code> mark a term that may not appear or may be repeated; vertical bars <code>|</code> separate alternatives, one of which must appear; and curved brackets <code>( )</code> are SQL keywords, not grammar.</p>
+<p>A <strong>data domain</strong> fixes the set of values a field may hold. The elementary domains are characters (single characters or strings), bit (0 or 1), exact numeric (numeric, decimal, integer, smallint), approximate numeric (float, double precision, real), date and time (date, time, timestamp), and temporal intervals.</p>
+<h3>Defining a table and adding a field</h3>
+<p>A table is created by naming its columns and their data types and declaring a primary key:</p>
+<pre class="reader-calculation"><code>CREATE TABLE table_name (
+  column1 datatype,
+  column2 datatype,
+  ...
+  columnN datatype,
+  PRIMARY KEY ( one or more columns )
+);</code></pre>
+<p>A table is dropped with <code>DROP TABLE table_name;</code>. The worked example defines a patient record and then adds a field to it:</p>
+<pre class="reader-calculation"><code>CREATE TABLE Patient_Record (
+  Patient_ID  number(7)  NOT NULL,
+  Document_ID number(8)  NOT NULL,
+  Date_Seen   Date,
+  Age         number(3)  NOT NULL,
+  Sex         char       NOT NULL,
+  Specialty   char(30)   NOT NULL,
+  PRIMARY KEY (Patient_ID)
+);
+ALTER TABLE Patient_Record
+  ADD Age_Range char(15);</code></pre>
+<div class="reader-callout">
+  <p><strong>Where this topic leans on the CSC 305 supplement.</strong> The CSC 315 lectures themselves stop at the idea of a data structure, its interface and implementation, its terminology, classification and operations. The material on <strong>database languages, SQL domains and the <code>CREATE TABLE</code>/<code>ALTER TABLE</code> syntax</strong> comes from the supplementary CSC 305 slides (T. O. Omodunbi, <em>Introduction to Database System</em>, slides 90&ndash;94 and 99) and a worked CSC 305 SQL exercise, as the course itself makes explicit. Read the assigned pages from the <em>Read the textbook</em> link beside these notes for the exact slide content.</p>
+</div>

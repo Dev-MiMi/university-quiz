@@ -1,0 +1,24 @@
+<p>These notes summarise the CPE 301 lecture's <em>Conditional Processing and Integer Arithmetic</em> material (Week 10, Chapters 6–7 of Irvine). The lecture covers branches, the flags that drive them, loops, switches and shift/rotate operations, and it introduces modular constructs. Much of the worked detail is drawn from S. Aina’s Part 1 slides on control loops and switches.</p>
+
+<h2>Control flow: branches</h2>
+<p>In assembly language there are no <code>if</code> statements or loops; there are only <strong>branches</strong>, which are either unconditional or conditional. Jumps, calls and interrupts are the three types of <strong>unconditional branch</strong>. The <strong>JMP</strong> instruction moves the instruction pointer to the destination; a <strong>CALL</strong> is like a jump but returns afterwards; a software <strong>interrupt</strong> provides access to low-level functions of the operating system.</p>
+<p>A <strong>conditional branch</strong> depends on the values of the <strong>EFLAGS</strong> register, especially the carry, overflow, parity, sign and zero flags. Each conditional jump tests a specific flag:</p>
+<dl class="reader-definitions">
+  <div><dt>JC</dt><dd>Jump if the carry flag is set.</dd></div>
+  <div><dt>JZ</dt><dd>Jump if the zero flag is set.</dd></div>
+  <div><dt>CMP</dt><dd>Compares two values by subtracting them and setting the flags, so a following conditional jump can branch on the result.</dd></div>
+</dl>
+
+<h2>Boolean instructions</h2>
+<p>Irvine’s Chapter 6 builds the conditional machinery on the Boolean instructions. <strong>AND</strong>, <strong>OR</strong>, <strong>XOR</strong> and <strong>NOT</strong> operate bit by bit on registers and memory, and <strong>TEST</strong> performs a logical AND that sets the flags without changing the operand. These operations set up the CPU status flags that the conditional jumps read.</p>
+
+<h2>Loops and switches</h2>
+<p><strong>Control loops</strong> change a program’s instruction path; the operations repeat until a condition is met, using a counter value that is decreased each pass. In assembly, a <strong>conditional jump</strong> and a counter build the same effect. The lecture lists the classic control structures — sequencing, selection, iteration, procedural abstraction, recursion — and shows that assembly provides only progression, unconditional jump and conditional jump, from which the rest are built.</p>
+<p>A <strong>switch</strong> is a selection mechanism that uses search and mapping to choose a path based on the value of a variable or expression. In assembly this is implemented with a chain of comparisons or a table of jump targets.</p>
+
+<h2>Shifts, rotates and integer arithmetic</h2>
+<p>Chapter 7 adds the arithmetic that the ALU provides beyond add and subtract. <strong>Shifts</strong> move bits left or right; a left shift multiplies by powers of two and a right shift divides. <strong>Rotates</strong> move bits around through the carry. <strong>Multiplication</strong> and <strong>division</strong> instructions (MUL, IMUL, DIV, IDIV) handle larger products and quotients, and <strong>extended addition and subtraction</strong> carry between words. <strong>ASCII, unpacked and packed decimal arithmetic</strong> adjusts results so that decimal-digit arithmetic gives correct BCD digits (for example, the <code>DAA</code>-style adjustment of 8 + 7 to produce 15).</p>
+
+<div class="reader-callout">
+  <p>The lecture covers branching, the flags, loops and switches, and introduces shifts and multiplication/division. The full instruction tables, the finite-state-machine application and the decimal-adjust instructions are detailed in Irvine, Chapters 6–7.</p>
+</div>

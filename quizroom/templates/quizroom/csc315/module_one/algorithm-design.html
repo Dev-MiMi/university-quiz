@@ -1,0 +1,42 @@
+<p>These notes summarise the CSC 315 algorithms deck&rsquo;s treatment of the three general algorithm-design strategies &mdash; divide and conquer, dynamic programming and greedy methods &mdash; and the intuition behind amortized analysis that the C++ practical introduces. The lecture presents each strategy in turn, defines when it applies, and illustrates it with worked examples.</p>
+
+<h2>Divide and conquer</h2>
+<p>In the <mark>divide-and-conquer</mark> approach the problem is divided into smaller sub-problems and each sub-problem is solved independently. The division continues until no further division is possible; those &ldquo;atomic&rdquo; smallest sub-problems are solved, and their solutions are merged to obtain the solution of the original problem. The lecture describes the strategy as three steps:</p>
+<ol class="reader-steps">
+  <li><strong>Divide / break.</strong> Break the problem into smaller sub-problems. Each sub-problem should represent a part of the original problem; the step is generally applied recursively until a sub-problem can no longer be divided. At that point the sub-problems are atomic but still represent a part of the actual problem.</li>
+  <li><strong>Conquer / solve.</strong> Receive the many small sub-problems and solve them. At this level they are considered solved on their own.</li>
+  <li><strong>Merge / combine.</strong> Recursively combine the solved sub-problems until they form the solution of the original problem. This stage works so closely with the conquer step that the two can appear as one.</li>
+</ol>
+<p>The lecture lists the algorithms built on this strategy: <strong>mergesort</strong>, <strong>quicksort</strong>, <strong>binary search</strong>, <strong>Strassen&rsquo;s matrix multiplication</strong> and the <strong>closest-pair</strong> problem. These are the lecture&rsquo;s standing examples that the strategy is worth studying.</p>
+
+<h2>Dynamic programming</h2>
+<p><mark>Dynamic programming</mark> is similar to divide and conquer in that it breaks the problem into smaller and yet smaller possible sub-problems. It differs in a crucial way: unlike divide and conquer, the sub-problems are <strong>not solved independently</strong>. Instead, the results of the smaller sub-problems are <strong>remembered and reused</strong> for overlapping sub-problems.</p>
+<p>The lecture states when the strategy applies and what it assumes:</p>
+<dl class="reader-definitions">
+  <div><dt>Overlapping sub-problems</dt><dd>The problem must be divisible into smaller <em>overlapping</em> sub-problems, so that their results can be re-used.</dd></div>
+  <div><dt>Optimal substructure</dt><dd>An optimum solution can be achieved by using the optimum solution of the smaller sub-problems.</dd></div>
+  <div><dt>Memoization</dt><dd>Dynamic algorithms remember (memoise) the results of sub-problems already solved, so that referring back to the previous output is cheaper than recomputing it in CPU cycles.</dd></div>
+</dl>
+<p>Before solving the sub-problem in hand, a dynamic algorithm examines the results of the previously solved sub-problems, and the solutions are combined to reach the best overall solution. The lecture contrasts this with the other two strategies:</p>
+<ul>
+  <li>Against <strong>greedy</strong> methods, which address local optimisation, dynamic programming is motivated by <strong>overall optimisation</strong> of the problem.</li>
+  <li>Against <strong>divide and conquer</strong>, which combines independent solutions, dynamic programming uses the output of a smaller sub-problem and then optimises a bigger sub-problem on top of it.</li>
+</ul>
+<p>The lecture&rsquo;s example problems are the <strong>Fibonacci series</strong>, the <strong>knapsack problem</strong>, the <strong>tower of Hanoi</strong>, <strong>all-pairs shortest paths by Floyd&ndash;Warshall</strong>, <strong>shortest path by Dijkstra</strong> and <strong>project scheduling</strong>. It notes that dynamic programming can be done both top-down and bottom-up.</p>
+
+<h2>Greedy methods</h2>
+<p>A <mark>greedy algorithm</mark> is designed to achieve an optimum solution to a given problem by making decisions from the given solution domain. As the name suggests, the <strong>closest solution that seems to provide an optimum solution is chosen</strong>. Greedy algorithms try to find a <em>localised</em> optimum solution, which may eventually lead to a globally optimal one &mdash; but in general greedy algorithms do <strong>not</strong> guarantee globally optimal solutions.</p>
+<p>The lecture&rsquo;s worked example is counting coins. Given coins of &euro;1, &euro;2, &euro;5 and &euro;10 and asked to count &euro;18, the greedy procedure picks the largest coin repeatedly:</p>
+<pre class="reader-calculation"><code>Select a &euro;10 coin   -> 8 remaining
+Select a &euro;5 coin    -> 3 remaining
+Select a &euro;2 coin    -> 1 remaining
+Select a &euro;1 coin    -> 0 remaining
+Total: 4 coins</code></pre>
+<p>This is optimal for that currency. But change the coin set to 1, 7 and 10 and the same greedy approach breaks. For 15 it takes <code>10 + 1 + 1 + 1 + 1 + 1</code>, six coins, whereas the optimal answer is three coins: <code>7 + 7 + 1</code>. The lecture concludes that the greedy approach picks an immediate optimised solution and may fail where global optimisation is the major concern.</p>
+<p>The lecture lists the problems commonly approached greedily: the <strong>travelling salesman problem</strong>, <strong>Prim&rsquo;s</strong>, <strong>Kruskal&rsquo;s</strong> and <strong>Dijkstra&rsquo;s</strong> minimal-spanning-tree/shortest-path algorithms, graph <strong>map colouring</strong>, graph <strong>vertex cover</strong>, the <strong>knapsack problem</strong> and <strong>job scheduling</strong>. Most networking algorithms use the greedy approach.</p>
+
+<h2>Amortized analysis</h2>
+<p>The C++ practical on the stack gives the lecture&rsquo;s one direct encounter with amortized cost. It explains that <code>push</code> on a vector-backed stack <strong>takes amortized constant time</strong>: most pushes are constant-time, but <em>occasionally the vector grows and moves the existing elements</em>, and spreading that occasional expensive operation over the many cheap ones gives an average of constant time per operation. Removing the last integer is genuinely constant time.</p>
+<div class="reader-callout">
+  <p><strong>Only partly covered by the lecture.</strong> The CSC 315 lectures develop <strong>divide and conquer</strong>, <strong>dynamic programming</strong> and <strong>greedy methods</strong> explicitly, each with its own section and examples. On <strong>amortized analysis</strong> the lecture says only what the practical needs &mdash; that a vector-backed push is amortized constant time because growth is occasional. It does <strong>not</strong> present the formal accounting or potential methods, nor the standard amortized analyses of, for example, dynamic tables or the multipop stack. Read the assigned pages from the <em>Read the textbook</em> link beside these notes &mdash; Baase and Van Gelder on amortized analysis &mdash; for those parts, which the current lecture does not cover.</p>
+</div>

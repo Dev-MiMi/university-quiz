@@ -1,0 +1,52 @@
+<p>These notes summarise the CSC 317 lectures on <em>finite-state transducers</em> (Dr. A. R. Iyanda), covering the Mealy and Moore machines. Unlike the accepter machines, a transducer produces an output; the lecture defines the two kinds, compares them, gives the formal framework, works examples, and closes with a set of design exercises.</p>
+
+<h2>What a transducer is</h2>
+<p>A <mark>transducer</mark> is an automaton that produces output based on the current input and/or the previous state. It is an extension of a finite automaton that has both an input and an output. The lecture introduces it as a finite-state automaton that works on <strong>two (or more) tapes</strong>: it reads from one tape and writes on the other, so it acts as a translating machine. Because it does not matter which tape is treated as input and which as output, transducers are inherently <strong>bidirectional</strong>.</p>
+<p>The standalone note on finite-state automata places the transducer within the machine family as the "FSA with output", alongside the accepters ("FSA without output"). It names the two kinds directly:</p>
+<dl class="reader-definitions">
+  <div><dt>Mealy machine (MEM)</dt><dd>The output symbol depends on both the present state <em>and</em> the present input symbol.</dd></div>
+  <div><dt>Moore machine (MOM)</dt><dd>The output symbol depends only on the present state.</dd></div>
+</dl>
+
+<h2>Mealy versus Moore</h2>
+<table class="reader-table">
+  <caption>Differences between Mealy and Moore machines</caption>
+  <thead><tr><th>Mealy machine</th><th>Moore machine</th></tr></thead>
+  <tbody>
+    <tr><td>Output depends on both present state and present input.</td><td>Output depends only on present state.</td></tr>
+    <tr><td>Generally fewer states.</td><td>Generally more states.</td></tr>
+    <tr><td>Output changes at the clock edge.</td><td>Input changes as soon as the logic is done.</td></tr>
+    <tr><td>Reacts faster to inputs.</td><td>More circuit delay to decode the output.</td></tr>
+  </tbody>
+</table>
+<p>The trade-off is the usual one: because a Mealy machine reacts to both state and input it can use fewer states, but its output can change with the input; a Moore machine's output is settled by the state alone, which is simpler to decode but usually needs more states.</p>
+
+<h2>Application areas</h2>
+<p>The lecture lists four roles a transducer can play:</p>
+<ul>
+  <li><strong>Recogniser</strong> &mdash; takes a pair of strings and answers accept or reject, such as a spell checker, grammar checker or ATM.</li>
+  <li><strong>Generator</strong> &mdash; outputs pairs of strings of the language; for example a stop watch, a radio or a traffic light.</li>
+  <li><strong>Translator</strong> &mdash; reads one string and outputs another, such as an ADC, DAC, temperature sensor, or step-down transformer.</li>
+  <li><strong>Set relater</strong> &mdash; computes relations between sets.</li>
+</ul>
+<p>The lecture also names four operating modes: <strong>generation</strong> (writes on both tapes), <strong>recognition</strong> (accepts when the two tapes match in the required way), and <strong>translation</strong> in either direction (reads one tape and writes the other left-to-right or right-to-left).</p>
+
+<h2>Formal framework and examples</h2>
+<p>A transducer is defined with two alphabets, an input alphabet <code>&Sigma;<sub>1</sub></code> and an output alphabet <code>&Sigma;<sub>2</sub></code>, a set of states, a transition function <code>&delta;</code> and an output function <code>&lambda;</code>. Each move is a four-tuple <code>(q, a, z, q')</code> in <code>Q &times; {&Sigma;<sub>1</sub> &cup; &epsilon;} &times; {&Sigma;<sub>2</sub> &cup; &epsilon;} &times; Q</code> &mdash; from state <code>q</code>, reading <code>a</code> and writing <code>z</code>, to state <code>q'</code>. A path of several moves is written as the chain of these tuples.</p>
+<div class="reader-calculation"><code>Mealy example: Q = {q<sub>0</sub>, q<sub>1</sub>, q<sub>2</sub>}, &Sigma;<sub>1</sub> = {a, b}, &Sigma;<sub>2</sub> = {0, 1}
+Input "baababa"  &rarr;  output "0001010"
+
+A path is written as: (0, a, z, 1), (1, c, x, 2), (2, d, w, 5).</code></div>
+<p>The lecture works two worked examples. For a <strong>Mealy machine</strong> it defines <code>&delta;</code> and <code>&lambda;</code> through a transition table and shows the output for the input <code>baababa</code> is <code>0001010</code>. For a <strong>Moore machine</strong> it designs a machine that computes the <strong>one's complement</strong> of a binary string: with <code>Q = {q<sub>0</sub>, q<sub>1</sub>}</code> over the binary alphabet, the input <code>1011</code> produces the output <code>0100</code>.</p>
+
+<h2>Design exercises</h2>
+<p>The lecture sets these as assignments, and they are the best practice for the topic:</p>
+<ol class="reader-steps">
+  <li>A vending machine delivers peanuts for 55c, takes exact change in 5c, 10c and 20c coins, and gives change for an inexact amount. Draw the FSA for the coin sequences and the FST that returns the change.</li>
+  <li>Model two's complement of an arbitrary binary input.</li>
+  <li>Design a machine that adds one to a string.</li>
+  <li>Design an FST that converts a Yoruba grapheme to a phoneme, and test it on <em>Igb&aacute;</em> and <em>&#7885;&#768;b&#7885;</em>.</li>
+</ol>
+
+<h2>Where transducers are used</h2>
+<p>The lecture's motivating application is language technology. Transducers are used to build pronunciation lexicons that map between orthographic strings (written words) and phonological strings (sound), and in computational morphology to map between surface and lexical levels &mdash; the lower tape is the surface level and the upper tape the lexical level. The course textbook, Jurafsky and Martin's <em>Speech and Language Processing</em>, develops this in depth.</p>

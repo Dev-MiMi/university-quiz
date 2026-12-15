@@ -1,0 +1,122 @@
+<p>These notes summarise the CSC 315 lectures on the basic structures built from arrays and pointers: the array handout, the linked-list handout, the stack handout and the tree and heap material from the algorithms deck, together with the abstraction lecture. The lecture works sequentially through the array as the contiguous structure, the linked list as the pointer-based structure, the stack as an abstract data type defined by laws, and trees and heaps as non-linear structures used for sorting.</p>
+
+<h2>Arrays</h2>
+<p>An <mark>array</mark> is a fixed-size sequenced collection of elements of the same data type, stored in contiguous memory. Each element is identified by an <strong>index</strong> that gives its position. In C the index is zero-based, so an array declared with length 8 is addressed from index 0 to index 7. The lecture&rsquo;s representation example stores the eight values <code>1, 2, 3, 5, 80, 100, 50, 9</code> and shows that fetching index 6 returns <code>50</code>.</p>
+<pre class="reader-calculation"><code>int LA[] = {1, 3, 5, 7, 8};   /* length 5, indices 0..4 */
+/* LA[0] = 1, LA[1] = 3, LA[2] = 5, LA[3] = 7, LA[4] = 8 */</code></pre>
+<p>The lecture names five basic operations on a linear array <code>LA</code> with <code>N</code> elements, where <code>K</code> is a positive position with <code>K &lt;= N</code>: traverse, insertion, deletion, search and update.</p>
+
+<h3>Traversal</h3>
+<p>Traversal visits every element once, in index order, printing or processing each:</p>
+<pre class="reader-calculation"><code>for (i = 0; i &lt; n; i++)
+    printf(&quot;LA[%d] = %d\n&quot;, i, LA[i]);</code></pre>
+
+<h3>Insertion</h3>
+<p>Insertion into the middle of a contiguous array means making room by shifting every element from position <code>K</code> onward one place to the right, then writing the new item:</p>
+<ol class="reader-steps">
+  <li>Start.</li>
+  <li>Set <code>J = N</code>.</li>
+  <li>Repeat steps 4 and 5 while <code>J &gt;= K</code>.</li>
+  <li>Set <code>LA[J+1] = LA[J]</code> (shift the element one place up).</li>
+  <li>Set <code>J = J-1</code>.</li>
+  <li>Set <code>N = N+1</code>.</li>
+  <li>Set <code>LA[K] = ITEM</code>.</li>
+  <li>Stop.</li>
+</ol>
+<p>The lecture&rsquo;s C example inserts item <code>10</code> at position <code>k = 3</code> in <code>{1,3,5,7,8}</code>:</p>
+<pre class="reader-calculation"><code>int LA[] = {1,3,5,7,8};
+int item = 10, k = 3, n = 5;
+int i, j;
+j = n;
+while (j &gt;= k) {
+    LA[j+1] = LA[j];
+    j = j - 1;
+}
+n = n + 1;
+LA[k-1] = item;</code></pre>
+<p>The output is <code>1 3 5 10 7 8</code>: the new item lands at index 2 (the third position), and <code>5, 7, 8</code> have each moved one place to the right. The lecture also shows the three positional variants &mdash; insertion at the beginning, insertion at a given index, and insertion after or before a given position &mdash; all of which are the same shift-then-write pattern with a different <code>K</code>.</p>
+
+<h3>Deletion</h3>
+<p>Deletion removes the element at position <code>K</code> and re-organises the array by shifting everything after it one place to the left:</p>
+<ol class="reader-steps">
+  <li>Start.</li>
+  <li>Set <code>J = K</code>.</li>
+  <li>Repeat steps 4 and 5 while <code>J &lt; N</code>.</li>
+  <li>Set <code>LA[J-1] = LA[J]</code>.</li>
+  <li>Set <code>J = J+1</code>.</li>
+  <li>Set <code>N = N-1</code>.</li>
+  <li>Stop.</li>
+</ol>
+<p>Deleting the element at <code>k = 3</code> from <code>{1,3,5,7,8}</code> gives the output <code>1 3 7 8</code>: the <code>5</code> is overwritten by the <code>7</code> and the <code>8</code> shifts down one place.</p>
+
+<h3>Search and update</h3>
+<p>Search may be by value or by index. The lecture&rsquo;s sequential search walks the array until it meets the target:</p>
+<ol class="reader-steps">
+  <li>Start.</li>
+  <li>Set <code>J = 0</code>.</li>
+  <li>Repeat steps 4 and 5 while <code>J &lt; N</code>.</li>
+  <li>If <code>LA[J]</code> equals <code>ITEM</code> then go to step 6.</li>
+  <li>Set <code>J = J+1</code>.</li>
+  <li>Print <code>J</code> and <code>ITEM</code>.</li>
+  <li>Stop.</li>
+</ol>
+<p>Searching for <code>5</code> in <code>{1,3,5,7,8}</code> reports &ldquo;Found element 5 at position 3&rdquo;. Update is the simplest operation of all &mdash; write the new value directly to its slot:</p>
+<pre class="reader-calculation"><code>LA[K-1] = ITEM;   /* update the element at position K */</code></pre>
+<p>Updating position 3 of <code>{1,3,5,7,8}</code> with item <code>10</code> changes the array to <code>1 3 10 7 8</code>.</p>
+
+<h2>Linked lists</h2>
+<p>A <mark>linked list</mark> is a linear collection of data elements, called <strong>nodes</strong>, each of which points to the next. Because nodes need not be adjacent in memory, a linked list is a <em>linked</em> structure rather than a contiguous one. The lecture fixes the vocabulary:</p>
+<dl class="reader-definitions">
+  <div><dt>Link (next)</dt><dd>Each node contains a pointer, called the link or next field, holding the address of the next node.</dd></div>
+  <div><dt>First</dt><dd>A pointer to the first node of the list; from it every other node is reached by following links.</dd></div>
+  <div><dt>Null</dt><dd>The link field of the last node is set to null, marking the end of the list.</dd></div>
+</dl>
+<p>The lecture represents a list as a chain of nodes and names three types: <strong>simple</strong> (singly linked), <strong>doubly</strong> linked and <strong>circular</strong>.</p>
+
+<h3>Insertion, deletion and reversal</h3>
+<p>Insertion creates a node, writes its data, and adjusts two links so the new node sits in the chain. Deletion is the mirror image: it threads the predecessor past the target node, then frees the target:</p>
+<pre class="reader-calculation"><code>LeftNode.next  -&gt; TargetNode.next;
+TargetNode.next -&gt; NULL;</code></pre>
+<p>Reversing a list walks it once, re-pointing every next link to run backwards, and finally moves the head to the old last node.</p>
+
+<h3>A linked list in C</h3>
+<p>The lecture&rsquo;s C program is the reference implementation. A node holds a data value, a key and a pointer to the next node, and the list starts empty:</p>
+<pre class="reader-calculation"><code>struct node {
+    int data;
+    int key;
+    struct node *next;
+};
+struct node *head = NULL;</code></pre>
+<p>The program builds the list with <code>insertFirst(int key, int data)</code>, which allocates a node with <code>malloc</code> and links it in front of the current head; <code>printList()</code> walks the links and prints each node; <code>find(int key)</code> returns the node matching a key; <code>delete(int key)</code> unlinks and frees a node; and <code>sort()</code> orders the nodes with a pair of nested loops that swap the data and key of adjacent nodes &mdash; a bubble sort operating on the list. The <code>reverse(struct node** head_ref)</code> function reverses the list in place by walking it once and re-pointing each <code>next</code> to the node behind it. In <code>main()</code> the list is filled with the pairs <code>(1,10), (2,20), (3,30), (4,1), (5,40), (6,56)</code>.</p>
+
+<h2>Stacks</h2>
+<p>A <mark>stack</mark> is a linear structure in which insertion and deletion take place at only one end, called the top. It is therefore <strong>last-in, first-out</strong> (LIFO, also called FILO): the most recently pushed element is the first one popped. The lecture notes that, at the abstract level, a stack is equivalent to a linked list; what differs is the discipline of access.</p>
+<pre class="reader-calculation"><code>Push 3, 1, 4, 2, 5 onto the stack and it is read top-first as:
+5
+2
+4
+1
+3</code></pre>
+<p>The lecture defines the stack as an abstract data type in the algebraic style of its handouts, with constructors, selectors and conditions, and then states the laws that any correct implementation must obey:</p>
+<dl class="reader-definitions">
+  <div><dt>Constructors</dt><dd><code>EmptyStack</code> and <code>push(element, stack)</code> &mdash; they build a stack.</dd></div>
+  <div><dt>Selectors</dt><dd><code>top(stack)</code> returns the top element, without removing it; <code>pop(stack)</code> returns the stack that remains after the top is removed.</dd></div>
+  <div><dt>Condition</dt><dd><code>isEmpty(stack)</code> reports whether the stack holds any element.</dd></div>
+</dl>
+<pre class="reader-calculation"><code>isEmpty(EmptyStack)          = true
+not isEmpty(push(x, s))      = true
+top(push(x, s))              = x
+pop(push(x, s))              = s</code></pre>
+<p>Put into words: an empty stack is empty, pushing always yields a non-empty stack, the top of a stack after pushing <code>x</code> is <code>x</code>, and popping after pushing <code>x</code> returns the stack as it was before. The lecture tabulates the correspondence between the list and the stack ADTs: the constructors are <code>EmptyList</code> and <code>MakeList</code> for the list versus <code>EmptyStack</code> and <code>push</code> for the stack; the selectors are <code>first</code> and <code>rest</code> versus <code>top</code> and <code>pop</code>; and both have an <code>isEmpty</code> condition. This correspondence is exactly the equivalence the lecture draws between the two structures.</p>
+
+<h2>Trees</h2>
+<p>A <mark>tree</mark> is a non-linear, hierarchical structure in which each node has a parent (except the root) and zero or more children. Unlike the array or the list, a tree does not arrange its data sequentially; it arranges it by ancestry. The lecture uses the tree in <strong>treesort</strong>: insert every element of an array into a binary search tree, then read the tree back in order to obtain the elements sorted. The algorithm is discussed more fully on the sorting topic page, but the structural point belongs here &mdash; a tree can be represented either as contiguous storage (an array indexed by node position, good for a complete binary tree) or as linked nodes with child pointers.</p>
+
+<h2>Heaps</h2>
+<p>A <mark>heap</mark> is a complete binary tree stored in an array, with the heap-order property: every parent is at least as large as each of its children (a max-heap), or at most as large (a min-heap). Because it is complete, the children of the node at index <code>i</code> sit at indices <code>2i+1</code> and <code>2i+2</code>, so no pointers are needed &mdash; the heap is a contiguous structure. The lecture uses the heap for <strong>heapsort</strong>: build a max-heap from the array, exchange the root with the last element, shrink the heap, and restore the heap property with a sift-down (bubble-down) until the array is sorted.</p>
+
+<h2>Hash tables</h2>
+<p>The lecture classifies hash tables with the contiguous structures (arrays, heaps, matrices), since a hash table stores its buckets in an array. The idea is to compute a <strong>hash function</strong> of the key that gives the bucket where the value is stored, so that a search avoids scanning the data and reaches the item almost immediately. The lecture&rsquo;s lab makes the practical point with an associative container: a map from a name to a mark, where a lookup of a key that was never inserted reports that the key is absent.</p>
+<div class="reader-callout">
+  <p><strong>Only partly covered by the lecture.</strong> The CSC 315 lectures treat <strong>hash tables</strong> only in passing &mdash; as one more contiguous structure, and in the C++ lab as an associative map. They do <strong>not</strong> develop hash functions, collision resolution (separate chaining or open addressing), or load factors. Likewise, <strong>strings</strong> appear in the lecture only as a data type and as the C++ <code>std::string</code> used in the lab; the lecture does not analyse string storage or algorithms. Read the assigned pages from the <em>Read the textbook</em> link beside these notes &mdash; Baase and Van Gelder on hash tables and on strings &mdash; for those parts, which the current lecture does not cover.</p>
+</div>

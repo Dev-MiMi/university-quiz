@@ -1,0 +1,48 @@
+<p>These notes summarise the CPE 301 lecture's <em>Assembly Language Fundamentals</em> material (Weeks 5–6, Chapter 3 of Irvine). The lecture builds on the introduction decks by S. Dandamudi and Barry O’Sullivan (Lecture 37) and on S. Aina’s slides on linking and loading.</p>
+
+<h2>Assembly language and its translators</h2>
+<p>A <mark>translator</mark> converts a program written in one language into another. When the source language is assembly language and the target is machine language, the translator is an <strong>assembler</strong>. When the source is a high-level language, the translator is a <strong>compiler</strong>. Assembly language is a <strong>low-level</strong> language: each instruction performs a much lower-level task than a high-level statement, and there is a <strong>one-to-one correspondence</strong> between most assembly instructions and machine instructions.</p>
+<p>Assembly language is directly influenced by the <strong>instruction set</strong> and architecture of the processor. A statement has fields such as a <strong>label</strong>, an <strong>opcode</strong> (written as a mnemonic) and an <strong>operands</strong> field. For example, in <code>neg ax</code>, <code>add ax, bx</code> and <code>imul bx, cx</code>, the mnemonics NEG, ADD and IMUL are arithmetic instructions and AX, BX and CX are operands. Instructions with no explicit operands may have <strong>implied operands</strong>.</p>
+
+<h2>Why program in assembly</h2>
+<p>The lecture gives three reasons, following Dandamudi:</p>
+<dl class="reader-definitions">
+  <div><dt>Time efficiency</dt><dd>A carefully written assembly routine can run faster than the equivalent high-level code.</dd></div>
+  <div><dt>Space efficiency</dt><dd>The programmer controls the size of the code, which matters on small embedded devices.</dd></div>
+  <div><dt>Accessibility to hardware</dt><dd>Some instructions or devices are reachable only through instructions the high-level language does not expose.</dd></div>
+</dl>
+<p>High-level languages win on faster program development, easier maintenance and portability. The lecture compares a simple task — such as a bubble sort — to show that the performance advantage of assembly exists but is not automatic: it depends on the implementation and the hardware.</p>
+
+<h2>The five-level view</h2>
+<p>Dandamudi describes a hierarchy of levels at which a user can view a computer. Moving up the hierarchy hides lower-level details. The top levels are system independent; the lower levels are system dependent, because assembly and machine language are specific to a particular processor with a one-to-one correspondence.</p>
+<dl class="reader-definitions">
+  <div><dt>Level 5 · Application</dt><dd>Spreadsheet, word processor.</dd></div>
+  <div><dt>Level 4 · High-level language</dt><dd>C, Pascal, Fortran.</dd></div>
+  <div><dt>Level 3 · Assembly language</dt><dd>System dependent.</dd></div>
+  <div><dt>Level 2 · Machine language</dt><dd>System dependent.</dd></div>
+  <div><dt>Level 1 · Operating system</dt><dd>Sits between the software levels and the hardware.</dd></div>
+  <div><dt>Level 0 · Hardware</dt><dd>The physical machine.</dd></div>
+</dl>
+
+<h2>Assembling, linking and loading</h2>
+<p>Each assembly of a source file produces an <strong>object file</strong> that contains the machine code for that file plus the information needed to link it with others. The <strong>linker</strong> combines object files and library routines, resolving references between them, to produce an <strong>executable</strong>. The <strong>loader</strong> places the executable in memory and transfers control to it.</p>
+<p><strong>Separate compilation</strong> — breaking a program into smaller units assembled independently — reduces the time to rebuild after a change and simplifies navigation for maintenance. It introduces two problems: <strong>relocation</strong> (only one unit can use the low addresses, so the others must be relocated) and <strong>external references</strong> (one file calling a subprogram in another, whose address is not known until link time).</p>
+<p>The formats depend on the operating system. On Microsoft Windows, object files use a <code>.obj</code> suffix and executables use <code>.exe</code>. On Unix-like systems, object files use <code>.o</code>, and executables are recognised by a special four-byte code at the start of the file rather than by a suffix.</p>
+
+<h2>Defining data and constants</h2>
+<p>A <strong>data definition</strong> statement reserves storage and gives it a name and an initial value, for example <code>count BYTE 40</code>. Irvine defines data by width — <code>BYTE</code>/<code>SBYTE</code>, <code>WORD</code>/<code>SWORD</code>, <code>DWORD</code>/<code>SDWORD</code>, <code>QWORD</code>, packed BCD (<code>TBYTE</code>) and floating-point types — and stores multi-byte values in <strong>little-endian</strong> order. <strong>Symbolic constants</strong> use <code>=</code> to define a value or the <code>EQU</code>/<code>TEXTEQU</code> directives to bind a name to an expression or text.</p>
+
+<h2>Reading a first program</h2>
+<pre class="reader-calculation"><code>; AddTwo.asm
+.code
+main PROC
+    mov eax, 5
+    add eax, 6
+    ret
+main ENDP
+END main</code></pre>
+<p>The program uses <strong>directives</strong> (<code>.code</code>, <code>PROC</code>, <code>ENDP</code>, <code>END</code>) to tell the assembler how to lay out the code, and <strong>instructions</strong> (<code>mov</code>, <code>add</code>, <code>ret</code>) that map to machine operations. Running and debugging the program lets you step through each instruction and watch <code>eax</code> change from 5 to 11.</p>
+
+<div class="reader-callout">
+  <p>The lecture introduces the language elements and the assemble–link–execute cycle. It does not cover every data directive or the 64-bit programming section in detail; use Irvine, Chapter 3, for the complete reference.</p>
+</div>

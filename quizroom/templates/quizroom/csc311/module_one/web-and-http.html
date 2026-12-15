@@ -1,0 +1,29 @@
+<p>These notes summarise the CSC 311 lectures <em>Introduction to Web &amp; HTML</em> and <em>Web Design &ndash; Some Essentials</em> for this topic. The first explains the web, HTTP and HTML; the second covers the process and principles of good web-page design. Together they give the lecture's account of the World Wide Web, page design and HTTP.</p>
+
+<h2>The World Wide Web</h2>
+<p>The <mark>World Wide Web</mark> (the &ldquo;web&rdquo;) is a system of interlinked hypertext documents accessed through the Internet &mdash; a virtual network of web sites connected by hyperlinks. Web sites are stored on servers on the Internet, so the web is part of the Internet, and the Internet is the physical network of computers that carries it. Its backbone is made of <strong>HTML files</strong>: specially formatted documents that can contain links as well as images and other media, and that every web browser can read.</p>
+
+<h2>HTTP, URLs, servers and clients</h2>
+<p><mark>HTTP</mark> (HyperText Transfer Protocol) allows computers on the web to communicate; it handles both the request sent to the web server and the response received from it. A <strong>web server</strong> is a computer programmed to send files to browsers on other computers; the <strong>web browser</strong> is the client that requests a page, and the server answers and delivers it. A <mark>URL</mark> (Uniform Resource Locator) is the web page's address, typed into the location bar: in <code>http://www.umbc.edu</code>, <code>http</code> is the protocol needed to communicate with the server and <code>www.umbc.edu</code> names the server.</p>
+
+<h2>HTML</h2>
+<p><mark>HTML</mark> (HyperText Markup Language) is the basic computer language of the web, used to create web pages. It is made up of <strong>tags</strong> that specify the structure of the document &mdash; which part is a heading, which is a paragraph, and so on. HTML is usually delivered over the Internet through HTTP or e-mail. <strong>Hypertext</strong> refers to text displayed in a browser or e-mail program that leads the user to related information through links (hyperlinks), facilitating the dynamic organisation of information.</p>
+<h3>Tags</h3>
+<p>Most HTML tags work in pairs, with an opening and a closing tag: in <code>&lt;p&gt;Some content here.&lt;/p&gt;</code>, the <code>&lt;p&gt;</code> opens the paragraph and <code>&lt;/p&gt;</code> closes it, and the text between them is displayed. Some tags are <strong>self-closing</strong>, such as <code>&lt;br /&gt;</code>, which displays a line break.</p>
+<h3>Required tags</h3>
+<p>All HTML documents should have the <code>html</code>, <code>head</code> and <code>body</code> tags, together with the DOCTYPE identifier:</p>
+<dl class="reader-definitions">
+  <div><dt>!DOCTYPE</dt><dd>Tells the browser which set of standards the page adheres to.</dd></div>
+  <div><dt>&lt;html&gt;&hellip;&lt;/html&gt;</dt><dd>Surrounds the contents of the entire page.</dd></div>
+  <div><dt>&lt;head&gt;&hellip;&lt;/head&gt;</dt><dd>Lists the identification information on the page, such as the title.</dd></div>
+  <div><dt>&lt;title&gt;&hellip;&lt;/title&gt;</dt><dd>Gives the name of the page that appears at the top of the browser window.</dd></div>
+  <div><dt>&lt;body&gt;&hellip;&lt;/body&gt;</dt><dd>Frames the content of the page to be displayed in the browser.</dd></div>
+</dl>
+<p>The basic template is therefore a DOCTYPE line, an <code>&lt;html&gt;</code> element containing a <code>&lt;head&gt;</code> with a <code>&lt;title&gt;</code>, and a <code>&lt;body&gt;</code> holding the visible content.</p>
+
+<h2>Fundamentals of web design</h2>
+<p>The design lecture sets out the purpose of web design &mdash; to <strong>inform/educate</strong> and to <strong>persuade</strong> &mdash; and the influences on it: the technology used by both the target audience and the designer; the nature of the content; the economy (budget, time and scale); the amount and type of visuals; and the usability objectives. Content is important, but content alone will not make a site work. <strong>Good design is</strong> understandable, interesting, easy to use, uniform in look and feel, and done from the visitor's point of view &mdash; <em>WYSIWYW</em>: What You See Is What You <em>Want</em>.</p>
+<p>The lecture stresses that &ldquo;rules&rdquo; are only guidelines: no single model fits every situation, and there is no such thing as the &ldquo;right&rdquo; way to create a site. A typical site evolves over time, and the design process runs from pre-design work through the design and build to maintenance and improvement.</p>
+<div class="reader-callout">
+  <p>The design lecture works through influences on design (technology, content, economy, visuals, usability and conventions), accessibility issues and maintenance/improvement. The textbook reading for this topic also covers CSS, authoring tools such as Dreamweaver and Visual Studio, and the server handling of HTTP requests; the lecture treats these only briefly, so consult the reader for the fuller account.</p>
+</div>

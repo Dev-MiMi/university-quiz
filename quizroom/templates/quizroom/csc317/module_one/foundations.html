@@ -1,0 +1,55 @@
+<p>These notes summarise the opening of CSC 317, taught by Dr. Rhoda Ikono and Dr. (Mrs.) A. R. Iyanda. The course builds a model of computation from the bottom up: it begins with the notation of sets and strings, defines what a language is, and shows that the questions of computing can be phrased as questions about languages. This first topic fixes that vocabulary, which every later machine depends on.</p>
+
+<h2>What automata theory studies</h2>
+<p>An <mark>automaton</mark> is an abstract model of a computing device: a machine described precisely enough that its behaviour can be analysed. Automata theory studies the machines that <em>recognise</em> languages, the <em>grammars</em> that generate them, and the <em>languages</em> themselves. The central insight of the subject is that these three &mdash; machine, grammar and language &mdash; are different views of the same thing, and that their power increases in a fixed order.</p>
+<p>The lecture distinguishes <strong>computable</strong> problems, which some machine can solve, from <strong>non-computable</strong> problems, which no machine can solve at all. Deciding which is which is the overall aim of the course, and it is why the question "is this string in this language?" becomes the fundamental question of automata theory.</p>
+
+<h2>Sets and their notation</h2>
+<p>The lecture revises <mark>set theory</mark>, the branch of mathematical logic that studies collections of objects. The objects in a set are its <strong>elements</strong> or <strong>members</strong>. A set is written in one of two ways:</p>
+<dl class="reader-definitions">
+  <div><dt>Roster (tabular) form</dt><dd>All the elements are listed, separated by commas and enclosed in curly braces, for example <code>{a, b, c}</code>.</dd></div>
+  <div><dt>Set-builder form</dt><dd>The elements are described by a common property that exactly the members share, for example <code>{x | x is an even integer}</code>.</dd></div>
+</dl>
+<p>Sets are also classified by their contents. A <strong>finite</strong> set has finitely many elements; an <strong>infinite</strong> set has infinitely many. The <strong>empty</strong> set <code>&empty;</code> has no elements, a <strong>singleton</strong> set has exactly one, and the <strong>universal</strong> set <code>U</code> contains all the sets under discussion. Two sets are <strong>equal</strong> when they have the same elements and <strong>equivalent</strong> when they have the same number of elements. The <strong>power set</strong> <code>P(C)</code> is the set of every subset of <code>C</code>, and <code>A</code> is a <strong>subset</strong> of <code>B</code> when every element of <code>A</code> is in <code>B</code>.</p>
+<p>The standard sets have fixed symbols: <code>N</code> (natural numbers), <code>Z</code> (integers), <code>Q</code> (rationals), <code>R</code> (reals) and <code>C</code> (complex numbers). The four operations the lecture uses throughout are union <code>&cup;</code>, intersection <code>&cap;</code>, complement <code>A<sup>c</sup></code> and difference <code>A &minus; B</code>.</p>
+
+<h2>Alphabets, strings and languages</h2>
+<p>Automata theory replaces general sets with three specific kinds of set. These are the <mark>central concepts</mark> of the whole course.</p>
+<dl class="reader-definitions">
+  <div><dt>Alphabet (<code>&Sigma;</code>)</dt><dd>A finite, non-empty set of symbols. Binary is <code>&Sigma; = {0, 1}</code>; lower-case English is <code>&Sigma; = {a, b, &hellip;, z}</code>; a DNA molecule uses <code>&Sigma; = {a, c, g, t}</code>.</dd></div>
+  <div><dt>String (word)</dt><dd>A finite sequence of symbols chosen from an alphabet. <code>0000</code> is a string over the binary alphabet; <code>a!?</code> is a string over an extended English alphabet.</dd></div>
+  <div><dt>Empty string (<code>&epsilon;</code> or <code>&lambda;</code>)</dt><dd>The string with no symbols. It is the identity for concatenation, since <code>&epsilon;u = u&epsilon; = u</code>.</dd></div>
+  <div><dt>Language (<code>L</code>)</dt><dd>A set of strings over an alphabet, so <code>L &sube; &Sigma;*</code>. For example <code>{0, 00, 000, &hellip;}</code> is an infinite language over the binary alphabet.</dd></div>
+</dl>
+<p>The <strong>length</strong> of a string <code>w</code>, written <code>|w|</code>, is its number of symbols, so <code>|010100| = 6</code> and <code>|&epsilon;| = 0</code>. The alphabet's <strong>powers</strong> collect the strings of a given length: <code>&Sigma;<sup>k</sup></code> is the set of all strings of length <code>k</code>, <code>&Sigma;*</code> is the union of all the powers (including <code>&Sigma;<sup>0</sup> = {&epsilon;}</code>), and <code>&Sigma;<sup>+</sup></code> is the same without the empty string.</p>
+<p>Strings relate to one another by position:</p>
+<ul>
+  <li>a <strong>prefix</strong> is at the front &mdash; <code>u</code> is a prefix of <code>v</code> if <code>v = uw</code> for some <code>w</code>;</li>
+  <li>a <strong>suffix</strong> is at the end &mdash; <code>u</code> is a suffix of <code>v</code> if <code>v = wu</code>;</li>
+  <li>a <strong>substring</strong> is anywhere inside &mdash; <code>u</code> is a substring of <code>v</code> if <code>v = xuy</code>.</li>
+</ul>
+<p>Every prefix and every suffix is also a substring. <strong>Concatenation</strong>, written <code>uv</code>, joins two strings by writing their symbols in order, so <code>00 &middot; 11 = 0011</code>.</p>
+
+<div class="reader-callout">
+  <p><strong>Watch the empty language.</strong> The empty language <code>&empty;</code> is the set with no strings at all. It is <em>not</em> the same as the language <code>{&epsilon;}</code>, which contains exactly one string &mdash; the empty string. The lecture asks directly: if <code>L = {&epsilon;}</code>, is <code>L = &empty;</code>? The answer is no.</p>
+</div>
+
+<h2>Defining languages and stating problems</h2>
+<p>A compact way to define a language is a <strong>set-former</strong>, <code>{w | something true of w}</code>. Examples from the lecture are <code>{w | w has an equal number of 0s and 1s}</code> and <code>{0<sup>n</sup>1<sup>n</sup> | n &ge; 1}</code>, where the exponent notation repeats a symbol.</p>
+<p>The connection to computation comes through the idea of a <mark>problem</mark>. In automata theory a problem is simply the question of deciding whether a given string belongs to a particular language: given <code>w</code> in <code>&Sigma;*</code>, decide whether <code>w</code> is in <code>L</code>. Deciding whether a string is a valid C identifier, or whether a program is syntactically correct, are problems in exactly this sense. Some are easy, some need exponential resources, and some, the lecture notes, are outright unsolvable.</p>
+<div class="reader-calculation"><code>L = { 0<sup>n</sup>1<sup>n</sup> | n &ge; 1 } = { 01, 0011, 000111, &hellip; }
+Is 0011 in L?  Yes &mdash; take n = 2.
+Is 0101 in L?  No  &mdash; the 0s and 1s are not in the n/n pattern.</code></div>
+
+<h2>Abstract machines and how they are built</h2>
+<p>An <mark>abstract machine</mark> is a model of a computer system, built so that its behaviour can be analysed precisely. The lecture describes a generic abstract machine as a <strong>memory</strong> (which stores data and programs) together with an <strong>interpreter</strong> (which executes the instructions). A machine realised in software is a <strong>virtual machine</strong>; one realised in hardware is just a machine. Turing machines are the best-known abstract machines, but the idea also covers cellular automata and even the web.</p>
+<p>The lecture gives a repeatable method for building one, applied later to every machine in the course:</p>
+<ol class="reader-steps">
+  <li>Identify the problem.</li>
+  <li>State the assumptions, which constrain the problem to what can be handled.</li>
+  <li>Identify and label the inputs, the outputs and the states.</li>
+  <li>Design the machine.</li>
+  <li>Simulate the design, for example with JFLAP.</li>
+  <li>Implement the machine, for example in Python.</li>
+</ol>
+<p>The remaining topics follow this method for each machine in turn, and the Chomsky hierarchy, covered later, shows how their power stacks up.</p>

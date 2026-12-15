@@ -1,0 +1,52 @@
+<p>These notes summarise the CSC 307 lecture on formulating and designing numerical algorithms (Chapter 2 of the 2024/2025 lecture and lab manual, O. O. Odejobi). The lecture builds from the polynomial &mdash; the versatile instrument of algebra &mdash; through its canonical and Horner forms, to the computation-process tree, pseudocode and flowcharts used to design a solution, and finally to counting the operations a design costs.</p>
+
+<h2>Why polynomials</h2>
+<p>The lecture begins by noting that most scientific and engineering problems are expressed as polynomials, and that the built-in functions of high-level languages (such as <code>sin</code>, <code>cos</code> and <code>exp</code>) are themselves implemented as algorithms based on <strong>Taylor series</strong>, which are polynomials. A polynomial is written in <mark>canonical</mark> (also called naïve, series or sequential) form as:</p>
+<pre class="reader-calculation"><code>P&#8345;(x) = a&#8320; + a&#8321;x + a&#8322;x&sup2; + &hellip; + a&#8345;x&#8319; = &Sigma; a&#7522; x&#7522;   (i = 0 &hellip; n)</code></pre>
+<p>Here <code>a&#8320;</code> is the constant term, <code>a&#8321; &hellip; a&#8345;</code> are the parameters (coefficients), and <code>x</code> is the independent variable. A polynomial of degree one is <strong>linear</strong>; degree two or more is <strong>non-linear</strong>. Common names are linear, quadratic, cubic and quartic.</p>
+
+<h2>Two forms and their cost</h2>
+<p>The lecture uses the <strong>computation-process tree</strong> to show why the same polynomial can be evaluated with very different amounts of work. In that tree the leaves are the input data, each node is an operation on the two values connected to it, and the root is the output.</p>
+<table class="reader-table">
+  <caption>Canonical form versus Horner form (number of operations)</caption>
+  <thead><tr><th>Degree</th><th>Name</th><th>Canonical form</th><th>Adds</th><th>Mults</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Linear</td><td><code>a&#8320; + a&#8321;x</code></td><td>1</td><td>1</td></tr>
+    <tr><td>2</td><td>Quadratic</td><td><code>a&#8320; + a&#8321;x + a&#8322;x&sup2;</code></td><td>2</td><td>3</td></tr>
+    <tr><td>3</td><td>Cubic</td><td><code>a&#8320; + a&#8321;x + a&#8322;x&sup2; + a&#8323;x&sup3;</code></td><td>3</td><td>6</td></tr>
+    <tr><td>4</td><td>Quartic</td><td><code>a&#8320; + a&#8321;x + a&#8322;x&sup2; + a&#8323;x&sup3; + a&#8324;x&#8308;</code></td><td>4</td><td>10</td></tr>
+  </tbody>
+</table>
+<p>In general, computing the canonical form of a degree-<code>n</code> polynomial needs <strong><code>n(n+1)/2</code> multiplications and <code>n</code> additions</strong>. The lecture then introduces the <mark>Horner</mark> (nested, cascaded) form:</p>
+<pre class="reader-calculation"><code>P&#8345;(x) = a&#8320; + x(a&#8321; + x(a&#8322; + &hellip; + x(a&#8345;&#8331;&#8321; + x&middot;a&#8345;)))</code></pre>
+<p>which needs only <strong><code>n</code> multiplications and <code>n</code> additions</strong> &mdash; a large saving, and fewer operations means less propagated error. This is the point of the topic: choosing the form of the expression changes the algorithm&rsquo;s cost.</p>
+
+<h2>Designing a solution algorithm</h2>
+<p>The lecture moves from the formula to a design in three artefacts: a <strong>computation-process tree</strong>, a <strong>pseudocode</strong> listing and a <strong>flowchart</strong>. The canonical-form pseudocode (Table 2.2 of the manual) sets up an index <code>i</code>, the degree <code>n</code>, a coefficient array <code>A[n]</code> and result <code>P</code>, then accumulates <code>P &larr; P + A[i]*X^i</code> in a loop. The Horner-form pseudocode (Table 2.4) instead starts from the top coefficient and works down with <code>P &larr; P*X + A[n&minus;i]</code>.</p>
+<pre class="reader-calculation"><code>START:
+  INTEGER i, n, A[n]
+  FLOAT  A[n], X, P
+  READ n
+  READ A[i], i &larr; 1, n
+  P = A[n]
+  FOR i &larr; 1, n
+    P &larr; P*X + A[n-i]
+  NEXT i
+  WRITE P
+END:</code></pre>
+<p>The lecture stresses the standard design cycle &mdash; specify, design, implement and evaluate &mdash; always aiming at a result that is both accurate (to the machine&rsquo;s limits) and useful (to the application).</p>
+
+<h2>Approximating functions with series</h2>
+<p>Because built-in functions are Taylor polynomials, the lecture asks students to implement six of them with a variable number of terms <code>n</code>. The manual lists, for example:</p>
+<pre class="reader-calculation"><code>e&#8319;   = 1 + x + x&sup2;/2! + x&sup3;/3! + &hellip;
+cos x = 1 &minus; x&sup2;/2! + x&#8308;/4! &minus; x&#8310;/6! + &hellip;
+sin x = x &minus; x&sup3;/3! + x&#8309;/5! &minus; x&#8311;/7! + &hellip;</code></pre>
+<p>The <strong>first neglected term</strong> is taken as the mathematical error term of the series. The lecture warns that polynomials approximate well over <em>small</em> intervals but oscillate severely over wide intervals, especially when the degree exceeds four. For engineering work, polynomials of degree four or less are recommended; if the interval is wide, it should be split into smaller intervals, each modelled separately &mdash; the basis of <strong>spline interpolation</strong>.</p>
+
+<h2>Roots and operation counting</h2>
+<p>The roots <code>x&#8320;, x&#8321; &hellip; x&#8345;&#8331;&#8321;</code> of a polynomial are the values that make it zero &mdash; the point of stability or equilibrium of the modelled system. In factored form:</p>
+<pre class="reader-calculation"><code>P&#8345;(x) = (x &minus; x&#8320;)(x &minus; x&#8321;) &hellip; (x &minus; x&#8345;&#8331;&#8321;) = &Pi; (x &minus; x&#7522;)</code></pre>
+<p>which needs <code>n</code> multiplications and <code>n</code> subtractions; the lecture notes a subtraction costs about 1.5 times an addition. Counting operations this way &mdash; rather than the abstract formula &mdash; is how the lecture teaches algorithm analysis and the choice between competing designs.</p>
+<div class="reader-callout">
+  <p>The lecture develops these ideas around polynomials and Horner&rsquo;s method. It does not work through the textbook&rsquo;s general treatment of reusable scripts, functions, and decision/loop constructs in MATLAB (Chapra, <em>Applied Numerical Methods with MATLAB</em>, the programming chapters); those pages teach the language mechanics that the Octave topic then applies.</p>
+</div>

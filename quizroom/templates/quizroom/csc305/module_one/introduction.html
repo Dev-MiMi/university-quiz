@@ -1,45 +1,46 @@
-<p>Good decisions require good information, and good information is derived from raw facts. These raw facts are known as <mark>data</mark>. Data are likely to be managed most efficiently when they are stored in a database. This chapter explains what a database is, what it does, and why it yields better results than other data-management methods.</p>
+<p>These notes summarise the CSC 305 lecture, <em>Introduction to Database System</em> (2024, T. O. Omodunbi). The lecture opens by distinguishing data from information, then defines the database and DBMS, classifies databases and their users, and closes with the three-level architecture that every later topic depends on.</p>
 
 <h2>Data versus information</h2>
-<p>To understand what drives database design, you must understand the difference between data and information. <strong>Data</strong> are raw facts. The word <em>raw</em> indicates that the facts have not yet been processed to reveal their meaning. <mark>Information</mark> is the result of processing raw data to reveal its meaning. Data processing can be as simple as organising data to reveal patterns, or as complex as making forecasts or drawing inferences using statistical modelling. To reveal meaning, information requires context.</p>
-<p>Raw data must be properly formatted for storage, processing, and presentation. Data constitute the building blocks of information; information is produced by processing data and is used to reveal the meaning of data. Accurate, relevant, and timely information is the key to good decision making, and good decision making is the key to organisational survival. Data management is the discipline that focuses on the proper generation, storage, and retrieval of data.</p>
+<p>The lecture begins from the point that drives all database design: you must understand the difference between <mark>data</mark> and <mark>information</mark>. <strong>Data</strong> are raw facts &mdash; facts that have not yet been processed to reveal their meaning. <strong>Information</strong> is the result of processing raw data to reveal its meaning.</p>
+<p>Because the raw facts on their own carry no meaning, data must be processed before they can inform a decision. <strong>Accurate, relevant and timely information is the key to good decision making.</strong> This is the reason databases exist: to keep data organised so that it can be turned into reliable information.</p>
 
 <h2>What a database is</h2>
-<p>A <mark>database</mark> is a shared, integrated computer structure that stores a collection of <strong>end-user data</strong>, the raw facts of interest to the end user, and <strong>metadata</strong>, or data about data, through which the end-user data are integrated and managed. The metadata describe each data element's name, its type (numeric, dates, or text), whether it may be left empty, and the relationships that link it to other data. Because of this, a database is often described as a collection of self-describing data.</p>
-<p>A <mark>database management system</mark> (DBMS) is a collection of programs that manages the database structure and controls access to the data stored in the database. The DBMS serves as the intermediary between the user and the database: the structure is stored as a collection of files, and the only way to reach the data in those files is through the DBMS. It receives every application request, translates it into the complex operations required, and presents a single integrated view of the data while hiding the database's internal complexity.</p>
-
-<h2>Types of databases</h2>
-<p>A DBMS can support many different types of databases. Databases can be classified according to the number of users, the database location, and the expected type and extent of use.</p>
+<p>A <mark>database</mark> is an <strong>integrated collection of files</strong>. It is the core information-systems technology used to store corporate data. The lecture stresses that it is a shared, integrated structure rather than a loose set of independent files.</p>
+<p>Databases can be classified according to three things:</p>
 <dl class="reader-definitions">
-  <div><dt>Single-user versus multiuser</dt><dd>A <strong>single-user database</strong> supports only one user at a time; if one user is using it, others must wait. A single-user database that runs on a personal computer is a <strong>desktop database</strong>. A <strong>multiuser database</strong> supports multiple users at the same time.</dd></div>
-  <div><dt>Workgroup versus enterprise</dt><dd>When a multiuser database supports a relatively small number of users (usually fewer than 50) or a specific department, it is a <strong>workgroup database</strong>. When it serves the entire organisation and supports many users (more than 50, usually hundreds) across many departments, it is an <strong>enterprise database</strong>.</dd></div>
-  <div><dt>Centralized versus distributed</dt><dd>A database that supports data located at a single site is a <strong>centralized database</strong>. One that supports data distributed across several sites is a <strong>distributed database</strong>.</dd></div>
-  <div><dt>Operational versus data warehouse</dt><dd>An <strong>operational database</strong> (also called a transactional or production database) is designed primarily to support day-to-day operations, and its transactions must be recorded accurately and immediately. A <strong>data warehouse</strong> focuses on storing data used to generate information for tactical or strategic decisions, and it mostly draws on historical data from operational databases.</dd></div>
+  <div><dt>Number of users</dt><dd>A <strong>single-user database</strong> supports one user at a time; a <strong>multiuser database</strong> supports many. A small multiuser database for a department is a <strong>workgroup database</strong>.</dd></div>
+  <div><dt>Location</dt><dd>A <strong>centralized database</strong> keeps its data at a single site; a <strong>distributed database</strong> spreads data across several sites.</dd></div>
+  <div><dt>Type and extent of use</dt><dd>Databases are also classified by how they are used &mdash; for day-to-day operations or for analysis.</dd></div>
 </dl>
-<p>Databases can also be classified by the degree to which their data are structured. <strong>Unstructured data</strong> exist in their original (raw) state, in the format in which they were collected, and do not lend themselves to the processing that yields information. <strong>Structured data</strong> result from formatting unstructured data so that they can be stored, used, and turned into information.</p>
 
 <h2>Database users</h2>
-<p>Many people are involved with a database system. The book groups the users by job function within the database system environment.</p>
+<p>Many people work with a database. The lecture divides them into <strong>actors on the scene</strong> (those who work directly with the database) and <strong>actors behind the scene</strong> (those who design, build and maintain the system but do not use its data day to day).</p>
+<h3>Actors on the scene</h3>
 <dl class="reader-definitions">
-  <div><dt>System administrators</dt><dd>Oversee the database system's general operations.</dd></div>
-  <div><dt>Database administrators (DBAs)</dt><dd>Manage the DBMS and ensure that the database is functioning properly. They authorise access to the database, coordinate and monitor its use, and acquire the software and hardware resources it needs.</dd></div>
-  <div><dt>Database designers</dt><dd>Design the database structure. They identify the data to be stored and choose appropriate structures to represent and store it; they are, in effect, the database architects.</dd></div>
-  <div><dt>Systems analysts and programmers</dt><dd>Design and implement the application programs, including the data-entry screens, reports, and procedures through which end users reach the data.</dd></div>
-  <div><dt>End users</dt><dd>People who use the application programs to run the organisation's daily operations. High-level end users use the information from the database to make tactical and strategic decisions.</dd></div>
+  <div><dt>Database administrators (DBA)</dt><dd>Authorise access to the database, coordinate and monitor its use, and acquire the software and hardware resources it needs.</dd></div>
+  <div><dt>End users</dt><dd>People whose jobs require access to the database for querying, updating and generating reports. The lecture splits them into <strong>casual end users</strong> (occasional, ad-hoc queries), <strong>naive or parametric end users</strong> (run predefined queries through menus), and other specialists.</dd></div>
 </dl>
-<div class="reader-callout">
-  <p>The lecture also introduces a finer terminology, dividing users into <strong>actors on the scene</strong> and <strong>actors behind the scene</strong>, and splitting end users into <em>casual</em>, <em>naive (parametric)</em>, <em>sophisticated</em>, and <em>standalone</em> users. This textbook chapter presents the roles above instead; it does not use that finer taxonomy.</p>
-</div>
+<p>The <strong>actors behind the scene</strong> are the <strong>database designers</strong>, who design the database structure, together with the <strong>system analysts and application programmers</strong> who build the programs that let end users reach the data, and the <strong>DBMS designers and implementers</strong> and <strong>tool developers</strong> who build the underlying software.</p>
 
 <h2>Database system concepts and architecture</h2>
-<p>A well-designed database follows the same process as any careful engineering design: it starts at a high level of abstraction and adds detail as the design approaches implementation. In the early 1970s the American National Standards Institute (ANSI) Standards Planning and Requirements Committee (ANSI/SPARC) defined a framework of data abstraction that is still used to describe database architecture. The book describes four levels: external, conceptual, internal, and physical.</p>
+<p>A <strong>database</strong> is again described as an integrated collection of files &mdash; the core technology for storing corporate data. On top of this data sits the architecture that describes how the different views of the data relate.</p>
+<h3>Three-level database architecture</h3>
+<p>The lecture presents the standard <strong>three-level architecture</strong> &mdash; external, conceptual and internal:</p>
 <dl class="reader-definitions">
-  <div><dt>External model</dt><dd>The end users' view of the data environment. A specific representation of an external view is an <strong>external schema</strong>, and each business unit can have its own external schema of the entities, relationships, and constraints it needs.</dd></div>
-  <div><dt>Conceptual model</dt><dd>Integrates all external views into a single global view of the entire database as seen by the whole organisation, graphically represented by an ERD. Creating a conceptual model that could be implemented in any DBMS is the task of logical design.</dd></div>
-  <div><dt>Internal model</dt><dd>The representation of the database as “seen” by the DBMS once a specific DBMS has been selected. It maps the conceptual model to the DBMS and is software-dependent, so a change of DBMS requires the internal model to change.</dd></div>
-  <div><dt>Physical model</dt><dd>Operates at the lowest level of abstraction, describing the way data are saved on storage media such as disks or tapes. It defines the physical storage devices and the access methods required to reach the data, and is both software- and hardware-dependent.</dd></div>
+  <div><dt>External level</dt><dd>The users' individual <strong>views</strong> of the database. Each user group sees only the part of the data it needs.</dd></div>
+  <div><dt>Conceptual level</dt><dd>The <strong>logical structure</strong> of the entire database as seen by the organisation as a whole &mdash; what data are stored and how they relate, independent of any one program.</dd></div>
+  <div><dt>Internal level</dt><dd>The physical storage structure &mdash; how the data are actually stored on the storage media and how they are accessed.</dd></div>
 </dl>
-<p>The levels are linked by two forms of independence. <strong>Logical independence</strong> exists when you can change the internal model without affecting the conceptual model. <strong>Physical independence</strong> exists when you can change the physical model without affecting the internal model. Together they let the database change at one level without forcing changes at the levels around it.</p>
 <div class="reader-callout">
-  <p>The lecture's slide names three levels — external, conceptual, and internal. The physical model above is the fourth level that this textbook adds in Section 2.6.4, so it is included here to keep the book's treatment complete.</p>
+  <p>The lecture names three levels. The prescribed textbook adds a fourth level (the <em>physical</em> model) and separates logical from physical independence; the reading notes for this topic cover that fuller treatment. These study notes follow the lecture.</p>
 </div>
+
+<h2>Why data modelling is needed</h2>
+<p>The lecture closes the opening topic by motivating the models that follow (ER and EER). Data modelling is needed:</p>
+<ul>
+  <li>to <strong>represent the real world</strong>, focusing on the elements that matter;</li>
+  <li>to represent only the <strong>necessary elements</strong>, so the model stays understandable;</li>
+  <li>for <strong>efficient computerisation</strong> &mdash; reducing data redundancy, saving disk space, cutting the volume of data transfer, and guaranteeing data integrity;</li>
+  <li>as an <strong>object of documentation</strong> &mdash; a description of the computed elements for users, technicians and programmers.</li>
+</ul>
+<p>A worked example shows why a single flat record fails: storing a student's name, address and degree in one row duplicates data and invites <strong>data integrity</strong> problems when the same fact is recorded differently in different places. This motivates the entity&ndash;relationship modelling in the next topic.</p>

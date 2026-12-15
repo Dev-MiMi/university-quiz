@@ -1,65 +1,106 @@
-<p>Try each question, then open it to check your explanation.</p>
+<p>These revision questions are drawn from the CSC 305 lecture (2024). Try each one, then open it to check your answer.</p>
+
 <details>
-  <summary>Explain the difference between data and information, and give an example of each.</summary>
-  <p>Data are raw, unprocessed facts; information is the result of processing those facts to reveal their meaning, and it needs context. The individual lab-survey responses are data; the summary showing that most customers are juniors and seniors is information.</p>
+  <summary>Explain the difference between data and information, and say why it matters for database design.</summary>
+  <p>Data are raw facts that have not been processed to reveal their meaning; information is the result of processing raw data to reveal its meaning. Because raw facts carry no meaning on their own, data must be processed before it can support decisions — accurate, relevant and timely information is the key to good decision making, which is why databases exist to keep data organised.</p>
 </details>
+
 <details>
-  <summary>Classify databases by number of users, and give the four names this produces.</summary>
-  <p>Single-user (only one user at a time; a desktop database when on a PC) and multiuser (many users at once). A multiuser database for fewer than 50 users or one department is a workgroup database; one serving the whole organisation with more than 50 users is an enterprise database. Databases can also be classified by location as centralized or distributed, and by use as operational or data warehouse.</p>
+  <summary>What is a database, and how are databases classified?</summary>
+  <p>A database is an integrated collection of files — the core information-systems technology for storing corporate data. Databases are classified by the number of users (single-user or multiuser; workgroup when small), by location (centralized or distributed), and by type and extent of use.</p>
 </details>
+
 <details>
-  <summary>Name the levels of the ANSI/SPARC architecture and what each describes.</summary>
-  <p>External — the end users' views. Conceptual — a single global view of the entire database as seen by the whole organisation. Internal — the representation of the database as seen by the DBMS. The textbook also adds the physical model — the way data are saved on storage media. Logical independence lets the internal model change without affecting the conceptual; physical independence lets the physical model change without affecting the internal.</p>
+  <summary>Distinguish actors on the scene from actors behind the scene, and give examples.</summary>
+  <p>Actors on the scene work directly with the database: database administrators (who authorise access, coordinate and monitor use, and acquire resources) and end users (casual and naive/parametric users). Actors behind the scene build and maintain the system without using its data day to day: database designers, system analysts and application programmers, DBMS designers and implementers, and tool developers.</p>
 </details>
+
 <details>
-  <summary>Distinguish an entity, an attribute, and a relationship, and name four kinds of attribute.</summary>
-  <p>An entity is a real-world object about which data are collected; an attribute is a characteristic of an entity; a relationship is an association between entities. Attributes may be required or optional, simple or composite, single-valued or multivalued, and derived.</p>
+  <summary>Name the three levels of the database architecture and what each describes.</summary>
+  <p>External — the individual users' views of the database. Conceptual — the logical structure of the entire database as seen by the organisation. Internal — the physical storage structure, i.e. how the data are actually stored and accessed. (The prescribed textbook adds a fourth physical level and formal independence rules.)</p>
 </details>
+
 <details>
-  <summary>What is a weak entity, and what two conditions define it?</summary>
-  <p>A weak entity is existence-dependent on a parent and has a primary key that is partially or totally derived from that parent — for example, DEPENDENT in "EMPLOYEE has DEPENDENT".</p>
+  <summary>Why is data modelling needed? Give at least three reasons from the lecture.</summary>
+  <p>To represent the real world; to represent only the necessary elements; for efficient computerisation (reducing redundancy, saving disk space, cutting data transfer, guaranteeing integrity); and as an object of documentation for users, technicians and programmers.</p>
 </details>
+
 <details>
-  <summary>How does EER modeling extend the ER model?</summary>
-  <p>EER adds entity supertypes and subtypes arranged in a specialization hierarchy, with inheritance, a subtype discriminator, and disjoint/overlapping and partial/total completeness constraints; it also supports entity clustering to keep large diagrams readable.</p>
+  <summary>Name the four main concepts of the ER model and the diagram symbol used for each.</summary>
+  <p>Entity (rectangle), attributes (ellipses/ovals), relation (diamond), and cardinality (shown on the relation).</p>
 </details>
+
 <details>
-  <summary>What is an index, and when is it worth creating?</summary>
-  <p>An index is an ordered set of values made of an index key and pointers (row IDs) to the table rows. It is worth creating when it narrows a search well — measured by data sparsity and index selectivity. Common structures are hash, B-tree, and bitmap indexes.</p>
+  <summary>Why should structured and list-valued attributes be avoided, and what should be done instead?</summary>
+  <p>Structured attributes (such as a single Name or Address field) should be decomposed into their parts to reduce redundancy. List-valued attributes (such as course 1, course 2, course 3 in one record) cause memory redundancy and should be replaced by a new entity — for example a separate course entity.</p>
 </details>
+
 <details>
-  <summary>Name the two main categories of SQL statements and give an example command of each.</summary>
-  <p>Data definition language (DDL) creates and changes objects — for example <code>CREATE TABLE</code>. Data manipulation language (DML) changes and retrieves data — for example <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, and <code>DELETE</code>. SQL also has data control (DCL) commands such as <code>GRANT</code> and <code>REVOKE</code>.</p>
+  <summary>What is the difference between a relation and a relation's attribute?</summary>
+  <p>A relation specifies the association between two or more entities (drawn as a diamond). A relation may itself have an attribute that describes the relation rather than either entity — for example the quantity or date of a purchase. A relation can also link two instances of the same entity (a recursive relation).</p>
 </details>
+
 <details>
-  <summary>What do the SELECT, FROM, and WHERE clauses do?</summary>
-  <p><code>SELECT</code> lists the attributes wanted (projection), <code>FROM</code> names the tables, and <code>WHERE</code> restricts which rows are returned. Special operators such as <code>IS NULL</code>, <code>LIKE</code>, <code>BETWEEN</code>, and <code>IN</code>, and aggregate functions, refine the result.</p>
+  <summary>Define subtype and supertype, and explain what the U-symbol shows.</summary>
+  <p>A subtype is a class whose entities are always a subset of another class's entities (Y is a subtype of X if every Y is an X). A supertype is the collection of entities that includes its subtypes. The U-symbol on the connecting circle indicates that the subtype is a subset of the supertype.</p>
 </details>
+
 <details>
-  <summary>What is query optimization, and what is the primary factor in choosing an execution plan?</summary>
-  <p>Query optimization is the activity in the parsing phase where the DBMS chooses indexes, join order, and access methods to execute a query efficiently. Plans are compared by cost, and the primary factor is I/O cost, because the DBMS always tries to minimise I/O.</p>
+  <summary>Contrast specialization and generalization.</summary>
+  <p>Specialization is defining a set of subclasses of an entity type based on a distinguishing characteristic. Generalization is the reverse process of abstraction — combining several entity types into a single superclass, with the originals becoming subclasses.</p>
 </details>
+
+<details>
+  <summary>What do the disjoint/overlapping and total/partial constraints mean?</summary>
+  <p>Disjoint/overlapping says whether an entity may belong to more than one subclass (o or d in the specialization circle). Total/partial says whether every member of the superclass must belong to some subclass — total (double line) requires it, partial (single line) does not.</p>
+</details>
+
+<details>
+  <summary>What is a record, and what distinguishes a fixed-length from a variable-length file?</summary>
+  <p>A record is a collection of related values, each stored in a field of a specified data type; a record type is the field names plus their data types. A file of fixed-length records has every record the same size; a variable-length file has records of differing sizes (due to variable-length fields, repeating groups, optional fields, or a mixed file).</p>
+</details>
+
+<details>
+  <summary>Define the blocking factor, and explain spanned versus unspanned organisation.</summary>
+  <p>With block size B and fixed record size R, the blocking factor is bfr = ⌊B/R⌋, the number of records per block. Spanned organisation lets part of a record be stored on one block and the rest on another (needed when a record is larger than a block), linked by a pointer; unspanned organisation does not allow records to cross block boundaries.</p>
+</details>
+
+<details>
+  <summary>Compare heap, sorted, and hash file organisations.</summary>
+  <p>Heap (pile) files store records in insertion order, so any search is a linear, expensive scan. Sorted files order records physically on an ordering field, making ordered reads and binary search on that field efficient but not helping access on other fields. Hash files use a hash function on a hash field to give the block address, giving very fast access but only for equality conditions on the hash field.</p>
+</details>
+
+<details>
+  <summary>Distinguish a primary index, a clustering index, and a secondary index.</summary>
+  <p>A primary index is built on the ordering key of a file whose records are physically ordered on it, with one entry per block (non-dense). A clustering index is built on a non-key field by which records are physically ordered, with one entry per distinct value. A secondary index is built on a non-ordering field, has a pointer per record (or an indirection level), and can have several per file while a file has only one primary index.</p>
+</details>
+
+<details>
+  <summary>Name the three families of database language and what each does.</summary>
+  <p>DDL (data definition language) specifies the schema — creating, altering and dropping objects. DML (data manipulation language) accesses and changes data — reading, inserting, updating and deleting records. DCL (data control language) grants and revokes user access. In practice all three are parts of one language such as SQL.</p>
+</details>
+
+<details>
+  <summary>What do the SELECT, FROM, and WHERE clauses correspond to in relational algebra, and give a typical statement's shape.</summary>
+  <p>SELECT corresponds to projection (the attributes wanted), FROM to the Cartesian product (the relations to scan), and WHERE to the selection predicate (which rows qualify). A basic statement is <code>SELECT columns FROM table WHERE condition;</code>.</p>
+</details>
+
+<details>
+  <summary>What is query optimisation, and what does the optimiser choose?</summary>
+  <p>Query optimisation is the DBMS activity that analyses an SQL query and finds an efficient way to process it in minimum time. The optimiser chooses the optimum execution order (and, in a distributed system, the sites to access), and it may use statistically based or rule-based information.</p>
+</details>
+
+<details>
+  <summary>Contrast static and dynamic query optimisation.</summary>
+  <p>Static optimisation chooses the strategy when the query is compiled (common for SQL embedded in procedural languages such as C# or VB.NET), using a plan prepared at compilation time. Dynamic optimisation chooses the strategy at execution time, using the most up-to-date database statistics, and its cost is the run-time processing overhead.</p>
+</details>
+
 <details>
   <summary>What is QBE, and how does it differ from SQL?</summary>
-  <p>Query-by-Example is a high-level, graphical, tabular query language that works on skeleton tables using constants and variables (example values). Instead of writing text commands, the user draws the query, which makes it easier to learn; it can be translated to SQL.</p>
+  <p>Query-By-Example is a high-level, graphical, tabular query language that works on two-dimensional skeleton tables using constants and variables (example values). Instead of writing text commands, the user draws the query, which is easier to learn; it can also be translated into SQL.</p>
 </details>
+
 <details>
-  <summary>What is embedded SQL?</summary>
-  <p>Embedded SQL is SQL written inside a host programming language such as Java or C#. A preprocessor converts it into DBMS-specific procedure calls before compilation, and a SQL communication area (with SQLCODE and SQLSTATE) reports success or errors.</p>
-</details>
-<details>
-  <summary>What are the three goals of security, and what is authorization management?</summary>
-  <p>Confidentiality, integrity, and availability. Authorization management defines procedures to protect the database: user access management, view definition, DBMS access control, and usage monitoring, using <code>GRANT</code> and <code>REVOKE</code> to assign and remove privileges.</p>
-</details>
-<details>
-  <summary>Contrast operational data with decision support data.</summary>
-  <p>Operational data are current, real-time, atomic, and highly normalised. Decision support data are historical snapshots with a time component, summarised at high levels, and often non-normalised — held in a data warehouse or data mart.</p>
-</details>
-<details>
-  <summary>What is data mining, and what are its four phases?</summary>
-  <p>Data mining is specialised decision support software that automates analysis to create knowledge. Its four phases are data preparation, data analysis and classification, knowledge acquisition, and prognosis.</p>
-</details>
-<details>
-  <summary>What is OQL, and why is it less standard than SQL?</summary>
-  <p>The object query language is the query language of an OODBMS. Because the object model lacks a universally accepted mathematical model for data manipulation, each vendor creates its own version of OQL, which limits interoperability — unlike SQL, the single standard for relational databases.</p>
+  <summary>What are non-procedural queries, and what is embedded SQL?</summary>
+  <p>Non-procedural queries specify what must be done, not how — the user need not know the storage format or execution steps; SQL is the typical example. Embedded SQL is SQL written inside a host programming language (e.g. VB.Net, C#, COBOL or Java), with the surrounding language called the host language.</p>
 </details>

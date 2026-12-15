@@ -1,0 +1,34 @@
+<p>These notes cover the CSC 315 topic on graph traversal, connected components and shortest paths. The current CSC 315 lectures do not develop this material as a topic of its own: graphs appear in them only as the setting for two of the general strategies &mdash; Prim&rsquo;s and Kruskal&rsquo;s minimum spanning trees and Dijkstra&rsquo;s shortest paths are listed among the greedy algorithms, and Dijkstra and Floyd&ndash;Warshall among the dynamic-programming examples. The page records what the lectures say and points to the prescribed textbook for the traversal, component and shortest-path algorithms that the topic names.</p>
+
+<div class="reader-callout">
+  <p><strong>Not covered as a topic in the current lecture.</strong> The CSC 315 lectures introduce graphs only in passing: they are named as one of the linked data structures, and the greedy and dynamic-programming sections list graph algorithms (Prim, Kruskal, Dijkstra, Floyd&ndash;Warshall) as examples. The lectures do <strong>not</strong> define graph representations, walk through depth-first or breadth-first traversal, label connected or strong components, topologically order a directed acyclic graph, or derive a single-source shortest-path algorithm. Those are textbook topics in this reading.</p>
+</div>
+
+<h2>Where graphs appear in the lecture</h2>
+<p>The lecture&rsquo;s treatment of graphs is limited to three remarks:</p>
+<ul>
+  <li>In the classification of data structures, a graph is a <strong>linked, non-linear</strong> structure &mdash; nodes joined by pointers, not stored sequentially &mdash; alongside lists and trees. Like a tree it arranges its nodes by relationship rather than by position, but unlike a tree a graph may contain cycles.</li>
+  <li>In the <strong>greedy</strong> section, Prim&rsquo;s and Kruskal&rsquo;s minimum-spanning-tree algorithms and Dijkstra&rsquo;s shortest-path algorithm are given as examples of the greedy approach, where a locally optimal choice is made at each step.</li>
+  <li>In the <strong>dynamic-programming</strong> section, all-pairs shortest paths by Floyd&ndash;Warshall and shortest paths by Dijkstra are listed among the problems solved by remembering and reusing the results of overlapping sub-problems.</li>
+</ul>
+<p>From these remarks the lecture&rsquo;s stance is clear: graph algorithms are a place where the general strategies of greedy choice and dynamic programming pay off, but the algorithms themselves are left to the textbook.</p>
+
+<h2>What the topic covers in the textbook</h2>
+<p>The assigned reading in the <em>Read the textbook</em> link beside these notes develops the material the lecture does not. In outline, the textbook covers:</p>
+<dl class="reader-definitions">
+  <div><dt>Graph representation</dt><dd>How a graph is stored &mdash; as an adjacency matrix or as adjacency lists &mdash; and how that choice affects the cost of the operations on it.</dd></div>
+  <div><dt>Traversal and depth-first search</dt><dd>Walking every vertex and edge from a start vertex, using a depth-first discipline, with the visit marking that prevents revisiting.</dd></div>
+  <div><dt>Connected components</dt><dd>Labelling the components of an undirected graph, and the strong components of a directed graph, as an application of traversal.</dd></div>
+  <div><dt>Topological ordering</dt><dd>Ordering the vertices of a directed acyclic graph so that every edge runs forward &mdash; the order of a dependency graph.</dd></div>
+  <div><dt>Single-source shortest paths</dt><dd>Computing the shortest distance from one source to every other vertex, which is the problem Dijkstra&rsquo;s greedy algorithm solves when all edge weights are non-negative.</dd></div>
+</dl>
+<p>The final sections of the reading are marked <em>optional</em> extensions: network flow and augmenting paths, string searching, and parallel computation. The lecture is silent on these too.</p>
+
+<h2>Minimum spanning trees and shortest paths as strategy examples</h2>
+<p>Because the lecture does introduce these algorithms by name, it is worth being precise about what it says. A <mark>minimum spanning tree</mark> of a connected, weighted, undirected graph is a spanning tree &mdash; a set of edges that connects every vertex without a cycle &mdash; of least total weight. Prim&rsquo;s and Kruskal&rsquo;s algorithms both build one, and both fit the greedy pattern: at each step they take the cheapest edge that keeps the partial result a valid forest (Kruskal) or extends the growing tree (Prim). A <mark>shortest path</mark> problem asks for the least-weight path between vertices; Dijkstra&rsquo;s algorithm solves the single-source version greedily by repeatedly fixing the nearest unfixed vertex.</p>
+<pre class="reader-calculation"><code>Greedy shape of Dijkstra / Prim / Kruskal:
+  repeat
+    pick the locally cheapest choice that respects the constraint
+    add it to the partial solution
+  until the solution is complete</code></pre>
+<p>The greedy example on the algorithm-design page explains why this local discipline is not always globally optimal (the coin-counting counterexample), and the same caution applies here: Prim and Kruskal are correct for minimum spanning trees, but greedy choice is not a universal guarantee.</p>

@@ -1,0 +1,95 @@
+<p>These notes summarise the CSC 315 algorithms deck: the definition of an algorithm, the analysis of its time and space cost, the growth of functions and the formal definition of Big-O, the comparison sorts (bubble, insertion, selection, tree, heap, merge and quicksort), and linear versus binary search. The lecture builds the analysis first, then applies it to each sorting and searching strategy.</p>
+
+<h2>What an algorithm is</h2>
+<p>An <mark>algorithm</mark> is a well-defined computational procedure that takes some value or set of values as input, processes them, and produces some value or set of values as output. It is thus a sequence of computational steps that transform the input into the output. The lecture categorises algorithms by the job they do &mdash; search, sort, insert, update and delete &mdash; and lists the characteristics every algorithm must have:</p>
+<dl class="reader-definitions">
+  <div><dt>Unambiguous</dt><dd>Each step, and the order of the steps, must be clear and definite.</dd></div>
+  <div><dt>Input</dt><dd>Zero or more quantities are externally supplied.</dd></div>
+  <div><dt>Output</dt><dd>At least one quantity is produced.</dd></div>
+  <div><dt>Finiteness</dt><dd>The algorithm terminates after a finite number of steps.</dd></div>
+  <div><dt>Feasibility</dt><dd>It must be possible to carry out every step with the available means.</dd></div>
+  <div><dt>Independent</dt><dd>Each step should be independent of any particular programming language; the algorithm is described in pseudocode, not tied to C or Java.</dd></div>
+</dl>
+<p>The lecture distinguishes an <strong>algorithm</strong> from a <strong>program</strong>: an algorithm is the abstract procedure, a program is one concrete realisation of it in a language. Pseudocode is used precisely so the description stays language-independent.</p>
+
+<h2>Complexity: time and space</h2>
+<p>The <mark>complexity</mark> of an algorithm measures the resources it needs. The lecture splits the analysis into two factors:</p>
+<dl class="reader-definitions">
+  <div><dt>Time factor</dt><dd>How long the algorithm takes to run, counted as the number of key operations (for a sort, the comparisons).</dd></div>
+  <div><dt>Space factor</dt><dd>The maximum amount of memory the algorithm needs while running.</dd></div>
+</dl>
+<p>Space complexity is written</p>
+<pre class="reader-calculation"><code>S(P) = C + SP(I)</code></pre>
+<p>where <code>C</code> is the fixed part (instruction space, simple variables, constants) and <code>SP(I)</code> is the variable part that depends on the particular instance <code>I</code>. The lecture illustrates it with a <code>SUM(A, B)</code> routine that needs only a fixed amount of storage regardless of the size of its inputs.</p>
+<p>The lecture weighs the two factors as a trade-off: some algorithms are fast but use more memory, others are slow but frugal. <strong>Hash tables</strong> are the lecture&rsquo;s example of the first kind &mdash; very good time complexity at the expense of using more memory.</p>
+
+<h2>Growth of functions and Big-O</h2>
+<p>The lecture ranks the common complexity classes from cheapest to most expensive:</p>
+<table class="reader-table">
+  <caption>Common complexity classes, cheapest first</caption>
+  <thead><tr><th>Class</th><th>Name</th></tr></thead>
+  <tbody>
+    <tr><td><code>O(1)</code></td><td>constant</td></tr>
+    <tr><td><code>O(log log n)</code></td><td>double logarithmic</td></tr>
+    <tr><td><code>O(log&#8322; n)</code></td><td>logarithmic</td></tr>
+    <tr><td><code>O(n)</code></td><td>linear</td></tr>
+    <tr><td><code>O(n log&#8322; n)</code></td><td>linearithmic</td></tr>
+    <tr><td><code>O(n&#178;)</code></td><td>quadratic</td></tr>
+    <tr><td><code>O(n&#179;)</code></td><td>cubic</td></tr>
+    <tr><td><code>O(2&#8319;)</code></td><td>exponential</td></tr>
+  </tbody>
+</table>
+<p>The lecture tabulates the number of operations each class performs at problem sizes 4, 16, 256, 1024 and 1,048,576, to show how quickly the expensive classes explode. The formal definition then makes the loose rate precise:</p>
+<div class="reader-callout">
+  <p><strong>Definition (Big-O).</strong> Let <code>f</code> and <code>g</code> be functions. We say <code>g &isin; O(f)</code> if there exist a natural number <code>n&#8320;</code> and a positive constant <code>c</code> such that for every <code>n &ge; n&#8320;</code>,</p>
+  <p><code>g(n) &le; c &middot; f(n)</code>.</p>
+  <p>In words, <code>g</code> grows no faster than a constant multiple of <code>f</code> once <code>n</code> is large enough; Big-O is an upper bound on growth.</p>
+</div>
+
+<h2>The problem of sorting</h2>
+<p><mark>Sorting</mark> is arranging records into a well-defined order. For numerical keys that order is given by <code>&lt;</code>; for text it is lexicographic (dictionary) order. The lecture notes that printed output of arrays, linked lists, binary search trees and heaps can all be sorted, and that sorting matters because many searches &mdash; binary search in particular &mdash; require sorted data. It then asks how many comparisons a comparison sort must take in the worst case, and uses the answer to grade the strategies that follow.</p>
+
+<h2>Bubble sort</h2>
+<p>Bubble sort repeatedly compares adjacent elements and swaps them when they are out of order, so that large elements &ldquo;bubble&rdquo; toward the end. The lecture traces the array <code>4 1 3 2</code> pass by pass, showing the comparisons made from the back on each pass until the array is ordered. Because it repeats comparisons, it is slow. Its worst- and average-case cost is quadratic.</p>
+
+<h2>Insertion sort</h2>
+<p>Insertion sort builds a sorted prefix one element at a time: it takes the next element and shifts the larger elements of the sorted prefix to the right until it finds the correct slot. It is efficient on nearly sorted data and is the algorithm whose measured running times, in the lecture&rsquo;s table, are dramatically better on an already-sorted input than on a reversed one.</p>
+
+<h2>Selection sort</h2>
+<p>Selection sort finds the smallest element of the unsorted part and swaps it into place, then repeats on the remaining part. The lecture counts its comparisons as</p>
+<pre class="reader-calculation"><code>n(n - 1) / 2   comparisons,   so   O(n&#178;)</code></pre>
+<p>and states that in the worst and average cases it is <code>O(n&#178;)</code>. It notes that <strong>bubble sort, insertion sort and selection sort all use two nested loops each of order <code>n</code></strong>, and so are all <code>O(n&#178;)</code>.</p>
+<p>A measured comparison makes the point concrete. The lecture tabulates running times (in some arbitrary units) at sizes 128, 256, 512, 1024, 2048, plus a sorted input (<code>O1024</code>) and a reverse-sorted input (<code>R1024</code>) of size 1024:</p>
+<table class="reader-table">
+  <caption>Counted running times across input sizes</caption>
+  <thead><tr><th>Sort</th><th>128</th><th>256</th><th>512</th><th>1024</th><th>O1024</th><th>R1024</th><th>2048</th></tr></thead>
+  <tbody>
+    <tr><td>Bubble</td><td>54</td><td>221</td><td>881</td><td>3621</td><td>1285</td><td>5627</td><td>14497</td></tr>
+    <tr><td>Insertion</td><td>15</td><td>69</td><td>276</td><td>1137</td><td>6</td><td>2200</td><td>4536</td></tr>
+    <tr><td>Selection</td><td>12</td><td>45</td><td>164</td><td>634</td><td>643</td><td>833</td><td>2497</td></tr>
+  </tbody>
+</table>
+<p>The table shows the quadratic growth as the size doubles, and shows why insertion sort is so cheap on already-sorted data (<code>O1024</code>) but expensive on reversed data (<code>R1024</code>).</p>
+
+<h2>Treesort</h2>
+<p>Treesort inserts every element into a binary search tree and then reads the tree back in order (in-order traversal) into an array, which yields the elements sorted. The lecture gives the pseudocode as two routines, <code>treeSort(array a)</code> to fill the tree and <code>fillArray(tree t, array a, int j)</code> to walk it back into the array. Its average case is <code>O(n log&#8322; n)</code>, but if the input is already sorted the tree becomes a chain and the worst case degrades to <code>O(n&#178;)</code>. The lecture closes with an exercise on how duplicate keys and stability affect the result.</p>
+
+<h2>Heapsort</h2>
+<p>Heapsort uses the array-backed heap described on the lists-and-trees page. The lecture gives the routines <code>heapify</code> and <code>bubbleDown</code>: build a max-heap in the array, then repeatedly exchange the root (the maximum) with the last element of the shrinking heap and restore the heap property. Its cost is <code>O(n log&#8322; n)</code> in all cases, and the lecture notes that heapsort is <strong>not stable</strong>.</p>
+
+<h2>Divide and conquer; mergesort</h2>
+<p>The lecture introduces divide and conquer as a strategy and then uses mergesort as its sorting example. Mergesort splits the array in half, sorts each half recursively, and merges the two sorted halves. The merge is the key step:</p>
+<pre class="reader-calculation"><code>merge(array a, int left, int mid, int right)
+  /* merge a[left..mid] and a[mid+1..right] into a temporary array b,
+     then copy b back into a */</code></pre>
+<p>Because a merge copies equal elements from the left run first, mergesort is <strong>stable</strong> &mdash; the lecture contrasts this with the in-place <code>partition2</code> of quicksort, which can reorder equal elements. The divide-and-conquer strategy itself is developed on the algorithm-design topic page.</p>
+
+<h2>Quicksort</h2>
+<p>Quicksort chooses a pivot, partitions the array so that elements smaller than the pivot come before it and larger ones after, then sorts the partitions recursively. The lecture presents the partitioning step and the recursion, and the running-time table above is the empirical face of the analysis: quicksort is fast on average but has a quadratic worst case when the pivot repeatedly splits the data badly.</p>
+
+<h2>Non-comparison-based sorts</h2>
+<p>The lecture closes the sorting material by noting that some sorts do not compare elements at all &mdash; they exploit the structure of the keys (for example their digits) and can therefore beat the <code>O(n log&#8322; n)</code> comparison bound. These are introduced as a category, to keep the comparison-sort analysis in perspective.</p>
+
+<h2>Searching: linear and binary</h2>
+<p>The lecture treats search as the motivation for sorting. Linear (sequential) search examines elements one by one and stops when it finds the target or runs off the end. The lecture warns about its failure mode: if the search is not careful, <em>a non-existing location is attempted to be accessed</em> &mdash; a segmentation fault in C under Unix, and an error message in Java. Its worst case is <code>n</code> steps and its average case about <code>n/2</code>, which is unacceptable for large collections.</p>
+<p>Binary search is the more efficient algorithm, but it requires the data to be sorted. Comparing against the middle element and discarding the wrong half each time reduces the search to about <code>log&#8322; n</code> steps. The lecture shows why the sort is a precondition with an example array <code>[1, 4, 17, 3, 90, 79, 4, 6, 81]</code>, which must first be put in ascending order as <code>[1, 3, 4, 4, 6, 17, 79, 81, 90]</code> before binary search can be applied.</p>

@@ -1,0 +1,33 @@
+<p>These notes summarise the CPE 301 lecture's <em>Data Transfer, Addressing and Arithmetic</em> material (Weeks 7–8, Chapter 4 of Irvine). The lecture reinforces the instruction forms and the arithmetic operations with the examples in the <em>Von-Neumann Computer Model</em> notes, and it defers the detail of every addressing mode to the textbook.</p>
+
+<h2>Instructions as the basic unit</h2>
+<p><strong>Instructions</strong> are the most basic units of processing, executed under the control of the control unit. An instruction in memory has an <strong>opcode</strong> that identifies the operation and <strong>operands</strong> that give the subjects of the operation — data values, registers or memory addresses. Because opcodes and operand forms vary, instructions occupy different numbers of bytes in memory.</p>
+<p>For example, the arithmetic expression <code>−a + b × c</code> can be computed by three machine instructions:</p>
+<pre class="reader-calculation"><code>neg  ax       ; negate (multiply by −1)
+imul bx, cx   ; multiply and store result in bx
+add  ax, bx   ; add and store result in ax</code></pre>
+<p>Here NEG, IMUL and ADD are arithmetic instructions and AX, BX and CX are their operands.</p>
+
+<h2>Moving data</h2>
+<p>The <strong>MOV</strong> instruction copies a value from a source operand to a destination operand. In Intel syntax the destination is written first, so <code>mov eax, 5</code> places 5 in EAX. Operands can be registers, immediate values written in the instruction, or memory locations. The <strong>XCHG</strong> instruction exchanges the contents of two operands. The lecture’s <code>MOV AL, 40</code> example shows the immediate and register forms.</p>
+
+<h2>Addition, subtraction and flags</h2>
+<p><strong>ADD</strong> adds the source to the destination and stores the result in the destination. <strong>SUB</strong> subtracts, <strong>INC</strong> and <strong>DEC</strong> add or subtract one, and <strong>NEG</strong> negates a value. Each operation records conditions in the processor’s <strong>flags</strong>. The lecture names the flags that later conditional instructions test: <strong>carry</strong>, <strong>overflow</strong>, <strong>parity</strong>, <strong>sign</strong> and <strong>zero</strong>.</p>
+<dl class="reader-definitions">
+  <div><dt>Carry flag (CF)</dt><dd>Set when an unsigned result does not fit and produces a carry out of the most significant bit.</dd></div>
+  <div><dt>Zero flag (ZF)</dt><dd>Set when the result is zero.</dd></div>
+  <div><dt>Sign flag (SF)</dt><dd>Copies the most significant bit of the result.</dd></div>
+  <div><dt>Overflow flag (OF)</dt><dd>Set when a signed result does not fit in the destination.</dd></div>
+</dl>
+<p>Carry concerns <strong>unsigned</strong> arithmetic; overflow concerns <strong>signed</strong> two’s-complement arithmetic. In four-bit <code>0111 + 0001 = 1000</code> there is no carry out, but the signed result +8 exceeds the maximum of +7, so overflow is set.</p>
+
+<h2>Addressing memory</h2>
+<p>A <strong>direct memory operand</strong> names a memory location in the instruction. <strong>Indirect</strong> and <strong>indexed</strong> operands compute an address from a register or an offset, which lets one instruction reach an array element or a pointer target. <strong>Direct-offset</strong> operands add a constant to an address.</p>
+<p>Data-related operators work with addresses and sizes. <strong>OFFSET</strong> returns the address of a variable, <strong>PTR</strong> overrides the assumed size of an operand, <strong>TYPE</strong> gives the size of a single element, and <strong>LENGTHOF</strong> and <strong>SIZEOF</strong> give the number of elements and the total bytes. In the lecture’s memory example, two adjacent blocks starting at <code>0190h</code> and <code>01ACh</code> differ by <strong>1Ch = 28 bytes</strong>.</p>
+
+<h2>Jumping and looping</h2>
+<p><strong>JMP</strong> transfers control unconditionally to a target label. <strong>LOOP</strong> decrements a counter register and jumps to a label while the counter is not zero. These two instructions build simple loops — for example, summing an integer array or copying a string one element at a time.</p>
+
+<div class="reader-callout">
+  <p>The lecture illustrates MOV, the arithmetic instructions and the flags, and it shows that addressing modes exist. The full catalogue of addressing modes and the 64-bit transfer and arithmetic sections are left to Irvine, Chapter 4.</p>
+</div>

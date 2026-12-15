@@ -1,0 +1,60 @@
+<p>These notes summarise the CSC 317 lecture on <em>pushdown automata</em> (Dr. A. R. Iyanda). The lecture defines the PDA as a finite-state machine plus a stack, gives its formal definition and the two ways it can accept a string, introduces the instantaneous description and turnstile notation used to trace a computation, and works several constructions. It closes by pointing to the Turing machine, which is a gap and is marked below.</p>
+
+<h2>What a pushdown automaton is</h2>
+<p>A <mark>pushdown automaton</mark> (PDA) is a finite-state machine with an additional stack. What makes it more powerful than a finite automaton is that its transitions depend not only on the input and the current state but also on the <strong>top of the stack</strong>. A PDA has three parts: an input tape, a control unit, and a stack of unbounded size.</p>
+<p>The stack is the machine's memory. The lecture describes its three operations:</p>
+<dl class="reader-definitions">
+  <div><dt>Push</dt><dd>Add a new symbol at the top of the stack. Push takes an operand &mdash; the symbol to add.</dd></div>
+  <div><dt>Pop</dt><dd>Read and remove the top symbol of the stack. Pop takes no operand.</dd></div>
+  <div><dt>Nop</dt><dd>Leave the stack alone, or replace the top element with a string of stack symbols.</dd></div>
+</dl>
+<p>The governing rule of every transition is that a PDA may or may not read an input symbol, but it must read the top of the stack on every move.</p>
+<div class="reader-callout">
+  <p><strong>Overflow behaviour.</strong> The lecture notes what happens when the stack is full. An attempt to push may either raise a flag that the stack is full, or pop an item and replace it with the new one &mdash; and in that second case no flag warns that an item was lost.</p>
+</div>
+
+<h2>Formal definition</h2>
+<p>A PDA is a seven-tuple <code>P = (Q, &Sigma;, &Gamma;, &delta;, q<sub>0</sub>, &lambda;, F)</code>:</p>
+<dl class="reader-definitions">
+  <div><dt><code>Q</code></dt><dd>A finite, non-empty set of states the PDA can assume.</dd></div>
+  <div><dt><code>&Sigma;</code></dt><dd>The finite, non-empty <strong>input</strong> alphabet.</dd></div>
+  <div><dt><code>&Gamma;</code></dt><dd>The finite <strong>stack</strong> alphabet.</dd></div>
+  <div><dt><code>&delta;</code></dt><dd>The transition function, <code>&delta; : Q &times; (&Sigma; &cup; {&epsilon;}) &times; &Gamma; &rarr; 2<sup>Q &times; &Gamma;*</sup></code>, returning a finite set of moves.</dd></div>
+  <div><dt><code>q<sub>0</sub></code></dt><dd>The initial state, a member of <code>Q</code>.</dd></div>
+  <div><dt><code>&lambda;</code> (or <code>Z<sub>0</sub></code>)</dt><dd>The special symbol that sits in the stack when the stack is otherwise empty.</dd></div>
+  <div><dt><code>F</code></dt><dd>The set of final (accepting) states, a subset of <code>Q</code>.</dd></div>
+</dl>
+<p>The transition function includes the empty string in its input set, <code>&Sigma; &cup; {&epsilon;}</code>, so a PDA can move without consuming input &mdash; that is its nondeterminism. The lecture notes that this definition also covers deterministic pushdown automata: a DPDA is simply a nondeterministic PDA with only one available move at each step.</p>
+
+<h2>Acceptance: final state or empty stack</h2>
+<p>A PDA can accept a string in two equivalent ways. The lecture stresses that a language has a PDA that accepts it one way if and only if it has a PDA that accepts it the other way.</p>
+<dl class="reader-definitions">
+  <div><dt>Acceptance by final state</dt><dd>The PDA accepts when, after reading the whole input, it is in a final state; the stack contents are irrelevant. Formally, <code>L(PDA) = { w | (q<sub>0</sub>, w, &lambda;) &#8866;* (q, &epsilon;, x), q &isin; F }</code> for any stack string <code>x</code>.</dd></div>
+  <div><dt>Acceptance by empty stack</dt><dd>The PDA accepts when, after reading the whole input, it has emptied its stack. Formally, <code>L(PDA) = { w | (q<sub>0</sub>, w, &lambda;) &#8866;* (q, &epsilon;, &epsilon;), q &isin; Q }</code>.</dd></div>
+</dl>
+<p>Put as a summary, the PDA recognises a string when, after the last symbol is read, it ends in a final state <em>and</em> its stack is empty.</p>
+
+<h2>Tracing a computation</h2>
+<p>To follow a PDA move by move the lecture uses two notations:</p>
+<ul>
+  <li>the <strong>instantaneous description</strong> (ID), a triple <code>(q, w, &lambda;)</code> giving the state, the unconsumed input <code>w</code>, and the stack contents;</li>
+  <li>the <strong>turnstile</strong> <code>&#8866;</code>, connecting two IDs that are one move apart, and <code>&#8866;*</code> for zero or more moves.</li>
+</ul>
+<p>A transition from <code>p</code> to <code>q</code> that consumes input symbol <code>a</code> and replaces the stack top <code>T</code> by the string <code>&alpha;</code> is written <code>(p, aw, T&beta;) &#8866; (q, w, &alpha;&beta;)</code>. A full run is a chain of such IDs.</p>
+<div class="reader-calculation"><code>PDA for { a<sup>2n</sup>b<sup>n</sup> }, input aaaabb:
+(0, aaaabb, X) &#8866; (0, aaabb, aX) &#8866; (0, aabb, aaX) &#8866; (0, abb, aaaX)
+&#8866; (0, bb, aaaaX) &#8866; (1, b, aaaX) &#8866; (2, b, aaX) &#8866; (1, &Lambda;, aX)
+&#8866; (2, &Lambda;, X) &#8866; (3, &Lambda;, X)</code></div>
+
+<h2>Constructions the lecture works</h2>
+<p>The lecture builds PDAs for several standard languages, which are the exercises to be able to reproduce:</p>
+<ul>
+  <li><strong>Balanced parentheses.</strong> Push a bottom-of-stack marker <code>$</code> and move to the start state. On <code>(</code>, push it; on <code>)</code>, pop a <code>(</code>; at the end, pop <code>$</code> and move to the final state.</li>
+  <li><strong>Palindrome with a centre</strong> <code>L = { x c x<sup>R</sup> | x &isin; {a, b}* }</code>. Push the first half, cross at the centre <code>c</code>, then match the second half against the stack (drawn for <code>abcba</code>).</li>
+  <li><strong>Counting</strong> <code>{ a<sup>2n</sup>b<sup>n</sup> | n &isin; N }</code>. Push two <code>a</code>s for each, then pop one for each <code>b</code>.</li>
+</ul>
+<p>On a general transition a PDA consumes an input symbol (or none), moves to a new state (or stays), and replaces the top of the stack by any string &mdash; which may mean doing nothing, popping, or pushing a whole string.</p>
+
+<div class="reader-callout">
+  <p><strong>Gap in the lecture.</strong> The lecture deck ends with the instruction "Read on Turing Machine" and does not cover the proof that nondeterministic pushdown automata accept exactly the context-free languages, nor deterministic PDAs and deterministic context-free languages. Those results are in the textbook selection for this topic (Linz, Chapter 7).</p>
+</div>

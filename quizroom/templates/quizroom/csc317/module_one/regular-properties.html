@@ -1,0 +1,15 @@
+<p>This topic covers the <em>properties of regular languages</em> and the <em>pumping lemma</em>, the standard tool for proving that a language is <em>not</em> regular. It is a gap in the CSC 317 lectures: the phrase "pumping lemma" appears once, in the list of terms on the Module 1 Lecture 2 content slide, and is never developed.</p>
+
+<h2>What the lecture says</h2>
+<p>The only mention is in the content outline, which names <strong>Kleene's theorems</strong> and the <strong>pumping lemma</strong> among the "definition and explanation of terms" for the course. The lecture does not define either, give a proof, or work an example. This page therefore records the gap and points to the textbook; it does not invent lecture content.</p>
+
+<div class="reader-callout">
+  <p><strong>Gap in the lecture.</strong> The lecture names the pumping lemma but does not teach it. The textbook selection for this topic (Linz, Chapter 4) covers what the lecture omits: closure properties of regular languages (union, intersection, complement, concatenation, reversal, and so on), the elementary decision questions about regular languages, and the pumping lemma with worked proofs that specific languages such as <code>{ a<sup>n</sup>b<sup>n</sup> }</code> are not regular.</p>
+</div>
+
+<h2>Why this topic matters</h2>
+<p>The pumping lemma answers a question the earlier topics leave open. Building a DFA or writing a regular expression shows that a language <em>is</em> regular; the pumping lemma lets you show that a language is <em>not</em>. It is the standard way to prove that a machine more powerful than a finite automaton, such as a pushdown automaton, is actually needed for a problem.</p>
+<p>The idea, as the textbook develops it, is that a finite automaton has finitely many states. A long-enough string must therefore revisit a state, and the loop of input between the two visits can be repeated ("pumped") any number of times without leaving the language. If a language has a string whose loop cannot be pumped, that language cannot be regular.</p>
+
+<h2>How to use this page</h2>
+<p>Because the lecture is silent here, study this page together with the textbook selection. Learn the closure properties and the decision questions first, then learn to apply the pumping lemma to a concrete non-regular language from start to finish. Then move on to context-free grammars, which describe the classes of language that finite automata cannot.</p>

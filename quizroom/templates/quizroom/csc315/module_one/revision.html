@@ -1,0 +1,81 @@
+<p>These revision questions are drawn from the CSC 315 lecture materials. Try each one, then open it to check your answer.</p>
+
+<details>
+  <summary>Define a data structure and distinguish its interface from its implementation.</summary>
+  <p>A data structure is a systematic way of organising data so that it can be used efficiently &mdash; more precisely, the structural representation of the logical relationship between data elements. The <strong>interface</strong> is the set of operations the structure supports: the list of operations, the types of their parameters and their return types. The <strong>implementation</strong> is the internal representation together with the algorithms used in those operations. The interface says what can be done; the implementation says how.</p>
+</details>
+
+<details>
+  <summary>What three characteristics must a data structure exhibit, and what is an abstract data type?</summary>
+  <p>Correctness (the implementation must implement its interface correctly), time complexity (running time as small as possible) and space complexity (memory use as little as possible). An abstract data type separates the <strong>specification</strong> (what data/operations exist) from the <strong>implementation</strong> (how they are realised), hiding implementation details behind encapsulation.</p>
+</details>
+
+<details>
+  <summary>Why are data structures needed? Name the three problems the lecture cites.</summary>
+  <p>Because applications grow both in complexity and in data richness: (i) data search &mdash; searching one item among a million slows as the data grows; (ii) processor speed &mdash; a fast processor is limited once records reach the billions; (iii) multiple requests &mdash; thousands of simultaneous users can bring even a fast web server down. Data structures let data be organised so that not every item must be examined each time.</p>
+</details>
+
+<details>
+  <summary>Classify data structures by storage, with examples.</summary>
+  <p><strong>Contiguous</strong> structures store data in adjoining sectors of memory &mdash; arrays, heaps, matrices, hash tables. <strong>Linked</strong> structures bind distinct sectors of memory together with pointers &mdash; lists, trees, graphs. Non-primitive structures are further divided into linear (array, list, stack, queue) and non-linear (tree, graph).</p>
+</details>
+
+<details>
+  <summary>Name the six fundamental operations on data and say what determines the choice of structure.</summary>
+  <p>Traversing, searching, inserting, deleting, sorting and merging. The choice of a particular structure depends largely on the <strong>frequency</strong> of the operations to be performed on it.</p>
+</details>
+
+<details>
+  <summary>Describe insertion and deletion in a contiguous array, and give their costs.</summary>
+  <p>Insertion at position K shifts every element from K onward one place right (<code>LA[J+1] = LA[J]</code> for J from N down to K), increments N, then writes the item at K. Deletion shifts elements from K onward one place left (<code>LA[J-1] = LA[J]</code>), then decrements N. Both move up to N elements, so both are linear in the worst case, and neither needs extra pointer storage.</p>
+</details>
+
+<details>
+  <summary>How does a linked list store its elements, and why is insertion cheaper than in an array?</summary>
+  <p>Each node holds a data value, a key and a pointer to the next node; the last node&rsquo;s pointer is null and a <code>head</code> pointer marks the first. Insertion allocates a node and re-points two links, with no shifting of existing elements, so it costs constant time given the position, whereas an array insertion shifts the tail.</p>
+</details>
+
+<details>
+  <summary>State the laws of the stack ADT.</summary>
+  <p>With constructors <code>EmptyStack</code> and <code>push(x,s)</code>, selectors <code>top(s)</code> and <code>pop(s)</code>, and condition <code>isEmpty(s)</code>: <code>isEmpty(EmptyStack) = true</code>, <code>not isEmpty(push(x,s)) = true</code>, <code>top(push(x,s)) = x</code>, and <code>pop(push(x,s)) = s</code>. A stack is last-in, first-out.</p>
+</details>
+
+<details>
+  <summary>Define algorithm complexity and distinguish its time and space factors. Write the space-complexity formula.</summary>
+  <p>Complexity measures the resources an algorithm needs. The <strong>time factor</strong> is how long it runs, counted as key operations; the <strong>space factor</strong> is the maximum memory needed. Space complexity is <code>S(P) = C + SP(I)</code>, where C is the fixed part and SP(I) the instance-dependent part. Time and space trade off &mdash; hash tables use more memory for better time.</p>
+</details>
+
+<details>
+  <summary>Give the formal definition of Big-O.</summary>
+  <p><code>g &isin; O(f)</code> if there exist a natural number n&#8320; and a positive constant c such that for every <code>n &ge; n&#8320;</code>, <code>g(n) &le; c &middot; f(n)</code>. It is an upper bound on asymptotic growth.</p>
+</details>
+
+<details>
+  <summary>Give the worst-case complexity of bubble, insertion and selection sort, and explain why they share it.</summary>
+  <p>All three are <code>O(n&#178;)</code>, because each uses two nested loops each of order n. Selection sort makes exactly <code>n(n-1)/2</code> comparisons.</p>
+</details>
+
+<details>
+  <summary>Compare treesort and heapsort on complexity and stability.</summary>
+  <p>Treesort inserts into a binary search tree and reads it back in order: average <code>O(n log&#8322; n)</code>, but <code>O(n&#178;)</code> on already-sorted input because the tree degenerates into a chain. Heapsort builds a heap, repeatedly moves the root to the end and sifts down: <code>O(n log&#8322; n)</code> in all cases, but not stable.</p>
+</details>
+
+<details>
+  <summary>What are the three steps of divide and conquer, and how does dynamic programming differ from it?</summary>
+  <p>Divide (break into sub-problems), conquer (solve each), merge (combine the solutions). Dynamic programming also breaks the problem down, but the sub-problems <strong>overlap</strong>, so their results are remembered (memoized) and reused rather than solved independently. It targets overall optimisation, whereas greedy methods target local optimisation.</p>
+</details>
+
+<details>
+  <summary>Give the lecture&rsquo;s coin-counting example showing that greedy can fail.</summary>
+  <p>With coins &euro;1, &euro;2, &euro;5 and &euro;10, the greedy choice makes &euro;18 with four coins (10+5+2+1). But with coins 1, 7 and 10, the greedy choice makes 15 with six coins (10+1+1+1+1+1), whereas 7+7+1 uses only three. Greedy picks an immediate optimum but may fail globally.</p>
+</details>
+
+<details>
+  <summary>Compare linear and binary search, including the precondition and the failure mode.</summary>
+  <p>Linear search examines elements one by one: worst case n steps, average about n/2, unacceptable for large collections, and it can attempt to access a non-existing location (a segmentation fault in C). Binary search compares with the middle and discards half each time &mdash; about <code>log&#8322; n</code> steps &mdash; but requires the data to be sorted first.</p>
+</details>
+
+<details>
+  <summary>Which topic areas does the current lecture not develop, and where should you read them?</summary>
+  <p>Graph traversal, connected components, topological ordering and single-source shortest paths (Topic 6) are only named &mdash; through the greedy and dynamic-programming examples such as Prim, Kruskal, Dijkstra and Floyd&ndash;Warshall &mdash; and not taught. Hash-table internals beyond a passing mention and string algorithms are likewise lecture-silent, and amortized analysis is only touched through the vector-backed stack. Read these in the prescribed textbook, Baase and Van Gelder, <em>Computer Algorithms: Introduction to Design and Analysis</em>.</p>
+</details>

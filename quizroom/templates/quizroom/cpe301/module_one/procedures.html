@@ -1,0 +1,26 @@
+<p>These notes summarise the CPE 301 lecture's <em>Procedures</em> material (Week 9, Chapter 5 of Irvine). The lecture covers the runtime stack, the CALL/RET mechanism and the value of breaking a program into procedures and modules. It uses S. Aina’s slides on modular programming and linking.</p>
+
+<h2>The runtime stack</h2>
+<p>The <mark>stack</mark> is a region of memory used last-in, first-out. The processor keeps a <strong>stack pointer</strong> (ESP in 32-bit mode) that marks the top of the stack. <strong>PUSH</strong> places a value on top of the stack and moves the pointer; <strong>POP</strong> removes the top value into a register or memory and moves the pointer back. The stack is where return addresses, saved registers and local data are kept while a procedure runs.</p>
+
+<h2>Defining and calling procedures</h2>
+<p>A <strong>procedure</strong> is a named block of code that can be called from elsewhere. Irvine’s <strong>PROC</strong> and <strong>ENDP</strong> directives bracket the body and give it a name. <strong>CALL</strong> pushes the address of the next instruction (the return address) onto the stack and transfers control to the procedure. <strong>RET</strong> pops that address and returns control to the caller.</p>
+<pre class="reader-calculation"><code>sum PROC
+    add eax, ebx
+    ret
+sum ENDP</code></pre>
+<p>Because each CALL pushes a return address and each RET pops one, procedures can <strong>nest</strong>: one procedure can call another. A naive recursive procedure that calls itself without bound would keep pushing frames until the stack is exhausted.</p>
+
+<h2>Passing arguments and saving registers</h2>
+<p>The simplest way to pass arguments is through <strong>registers</strong>: the caller places values in agreed registers before the CALL, and the procedure reads them. A procedure that changes registers the caller still needs must <strong>save and restore</strong> them — typically by pushing them on entry and popping them before RET. The lecture’s worked example sums an integer array passed in registers.</p>
+
+<h2>Modular programming</h2>
+<p>The lecture stresses <strong>modular programming</strong>: breaking a program into separate modules with clear interfaces, keeping dependencies between modules to a minimum. Modules can be developed independently by different teams, and a change to one module touches only the affected subroutines. Version numbers let developers maintain modules over time; errors are easier to find because they are localised to a subroutine or function.</p>
+<p>A modular application has a <strong>main module</strong> compiled as an executable and many <strong>auxiliary modules</strong> that load when the main program runs. Each module has a unique name given in the PROGRAM statement, and functions shared between modules must be exported.</p>
+
+<h2>Linking to libraries</h2>
+<p>Procedures often live in an external library. The <strong>linker</strong> (see Chapter 3) connects the calls in your program to the procedures in the library, producing a single executable. The course uses the <strong>Irvine32 library</strong>, which provides ready-made procedures for console output, input and other common tasks so that examples can focus on the instruction set rather than on operating-system details.</p>
+
+<div class="reader-callout">
+  <p>The lecture explains the stack, CALL/RET, argument passing by register and the case for modular programming. The detailed Irvine32 procedure reference and the 64-bit calling convention are in Irvine, Chapter 5.</p>
+</div>

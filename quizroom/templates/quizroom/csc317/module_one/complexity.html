@@ -1,0 +1,15 @@
+<p>This topic covers <em>computational complexity</em>: the division of problems into tractable ones, which a computer can solve in reasonable time, and intractable ones, which it cannot. It is a gap in the CSC 317 lectures, where it appears only in the course outline as "Module 3 Lecture 2: Computational complexity: P problems, NP hard problems, NP complete problems" and "Lecture 4: Tractable and intractable problems", but is never developed.</p>
+
+<h2>What the lecture says</h2>
+<p>The lecture lists the topic in the course contents &mdash; <strong>tractable and intractable problems</strong>, and the classes <strong>P</strong>, <strong>NP-hard</strong> and <strong>NP-complete</strong> &mdash; but stops there. No deck develops complexity classes, reductions or the P-versus-NP question. This page records the gap and points to the textbook.</p>
+
+<div class="reader-callout">
+  <p><strong>Gap in the lecture.</strong> The lecture names the topic but does not teach it. The textbook selection for this topic (Linz, Chapter 14) covers the efficiency of computation, Turing-machine models of complexity, the language families and complexity classes, the classes <strong>P</strong> and <strong>NP</strong>, the standard NP problems, polynomial-time reduction, and NP-completeness with the open question of whether <code>P = NP</code>.</p>
+</div>
+
+<h2>The ideas behind the topic</h2>
+<p>The foundations topic noted that a problem can need exponential resources in the size of its input. Complexity theory makes that precise. A problem is <mark>tractable</mark> if it can be solved by an algorithm whose running time grows polynomially with the input size, and <mark>intractable</mark> if the only known algorithms grow exponentially or worse. The class <strong>P</strong> collects the tractable decision problems; <strong>NP</strong> collects those whose proposed solutions can be <em>checked</em> in polynomial time; and the <strong>NP-complete</strong> problems are the hardest problems in NP, so that a polynomial solution to any one of them would solve them all.</p>
+<p>The reason this matters is practical: many important problems &mdash; scheduling, routing, packing &mdash; are NP-complete, so no efficient algorithm is known and none is expected unless <code>P = NP</code>.</p>
+
+<h2>How to use this page</h2>
+<p>Because the lecture is silent here, study this page with the textbook selection. Learn the definitions of P, NP, NP-hard and NP-complete first, then how a polynomial-time reduction proves a problem NP-complete, then the list of standard NP-complete problems. This topic is the answer to the "decidability and intractability" learning objective stated at the start of the course.</p>

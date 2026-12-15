@@ -1,48 +1,83 @@
-<p>Ideally, a database language lets you create database and table structures, perform basic data management (add, delete, and modify), and run complex queries that turn raw data into useful information. It must be easy to learn, require minimal effort, and be portable across RDBMSs. <mark>SQL</mark> (Structured Query Language) meets those requirements, and it functions fit into two broad categories.</p>
+<p>These notes summarise the CSC 305 lecture's treatment of <em>database languages and SQL</em> (2024, T. O. Omodunbi, plus the worked SQL handout). The lecture defines the DBMS and the three families of database language (DDL, DML, DCL), introduces schemas and instances, then works through SQL data definition, operators and query formulation with many worked examples.</p>
+
+<h2>The DBMS and database languages</h2>
+<p>A <mark>database</mark> is a collection of data managed by a <mark>database management system (DBMS)</mark> &mdash; a software system able to manage collections of data that are <strong>large, shared and persistent</strong>, and to ensure their <strong>reliability</strong> and <strong>privacy</strong>. A DBMS must be efficient and effective.</p>
+<p>Database languages are used to read, update and store data in a database. The principal one is <strong>SQL</strong> (Structured Query Language).</p>
+
+<h2>Schemas and instances</h2>
 <dl class="reader-definitions">
-  <div><dt>Data definition language (DDL)</dt><dd>Commands that create database objects such as tables, indexes, and views, and commands that define access rights to those objects.</dd></div>
-  <div><dt>Data manipulation language (DML)</dt><dd>Commands that insert, update, delete, and retrieve the data within the database tables.</dd></div>
-  <div><dt>Data control language (DCL)</dt><dd>Commands that control access to the data, chiefly <code>GRANT</code> and <code>REVOKE</code>, which give or remove user privileges.</dd></div>
+  <div><dt>Schema</dt><dd>The <strong>design</strong> of a database, at the physical or logical level &mdash; made up of the characteristics of the data.</dd></div>
+  <div><dt>Instance</dt><dd>The data actually stored in the database at a particular moment in time &mdash; made up of the actual values.</dd></div>
 </dl>
 
-<h2>Creating the database and tables</h2>
-<p>Before a new RDBMS can be used you create the database structure and then the tables that hold the end-user data. Creating the database creates the physical files that will hold it, and the RDBMS automatically creates the data dictionary tables to store the metadata and a default database administrator.</p>
-<p>The <code>CREATE TABLE</code> statement defines each column, its data type, and its constraints:</p>
-<pre class="reader-calculation"><code>CREATE TABLE tablename (
-  column1  data type  [constraint] [,
-  column2  data type  [constraint] ] [,
-  PRIMARY KEY (column1 [, column2]) ] [,
-  FOREIGN KEY (column1 [, column2]) REFERENCES tablename] [,
-  CONSTRAINT constraint ] );</code></pre>
-<p>When you define a column's <mark>data type</mark>, consider how the data will be used for sorting and retrieval. Numbers that will never be added or multiplied can be stored as characters, but if the column is later sorted, character values compare differently from numeric ones — '10' sorts before '2'. The table that holds a foreign key must be created after the table it references: in a 1:M relationship the table on the "1" side is created first.</p>
-
-<h2>Constraints and integrity</h2>
+<h2>Users and designers</h2>
 <dl class="reader-definitions">
-  <div><dt>PRIMARY KEY</dt><dd>Uniquely identifies each row. For a composite primary key, all key attributes appear in parentheses, and their order matters because indexing starts with the first attribute.</dd></div>
-  <div><dt>FOREIGN KEY</dt><dd>Links a row to a related table and enforces referential integrity — every foreign-key value must match a primary key in the referenced table.</dd></div>
-  <div><dt>ON DELETE / ON UPDATE</dt><dd>Define what happens to dependent rows when the referenced key is deleted or changed, for example <code>ON DELETE CASCADE</code> or <code>ON UPDATE CASCADE</code>. Support varies by product.</dd></div>
-  <div><dt>NOT NULL and UNIQUE</dt><dd>A <code>UNIQUE</code> index, often composite, prevents data duplication even where the primary key alone would not catch a duplicate entry.</dd></div>
+  <div><dt>Database administrator (DBA)</dt><dd>Responsible for the design, control and administration of the database.</dd></div>
+  <div><dt>Application designers and programmers</dt><dd>Define and create the programs that access the database.</dd></div>
+  <div><dt>Users</dt><dd>Employ the database for their own activities &mdash; <strong>end users</strong>, who use programs that carry out frequent, predefined activities, and <strong>casual users</strong>, who use the interactive languages to formulate queries or updates of various types.</dd></div>
 </dl>
 
-<h2>Inserting, updating and deleting rows</h2>
-<p>The data-manipulation commands change the contents of tables:</p>
+<h2>From conceptual model to physical model</h2>
+<p>Changing from analysis (the conceptual model) to implementation (the physical model) is a one-to-one transformation of concepts:</p>
 <ul>
-  <li><strong>INSERT INTO</strong> adds new rows. It can also insert rows produced by a <code>SELECT</code> subquery.</li>
-  <li><strong>UPDATE</strong> changes existing values, normally with a <code>WHERE</code> clause that chooses which rows to change.</li>
-  <li><strong>DELETE</strong> removes rows that match a condition.</li>
+  <li>an <strong>entity</strong> becomes a <strong>table</strong>;</li>
+  <li>an <strong>instance</strong> becomes a <strong>row</strong>;</li>
+  <li>an <strong>attribute</strong> becomes a <strong>column</strong>;</li>
+  <li>a <strong>primary unique identifier</strong> becomes a <strong>primary key</strong>, and a secondary identifier becomes a unique key;</li>
+  <li>a <strong>relationship</strong> becomes a foreign-key column and a foreign-key constraint.</li>
 </ul>
-<p>Rows may be added inside a transaction and made permanent with <code>COMMIT</code>, or undone with <code>ROLLBACK</code>.</p>
 
-<h2>Querying with SELECT</h2>
-<p>The <mark>SELECT</mark> statement returns a <strong>result set</strong> of rows. Its basic structure has three clauses: <code>SELECT</code> lists the attributes wanted (the projection), <code>FROM</code> names the tables, and <code>WHERE</code> restricts which rows are returned.</p>
-<pre class="reader-calculation"><code>SELECT P_CODE, P_DESCRIPT, P_PRICE
-FROM   PRODUCT
-WHERE  P_PRICE &lt; 50;</code></pre>
-<p>Conditions are built with comparison operators (=, &lt;, &gt;, &lt;=, &gt;=, &lt;&gt;), arithmetic operators (+, −, ×, ÷) which follow the rule of precedence, and the logical operators <code>AND</code>, <code>OR</code>, and <code>NOT</code>. Several special operators refine a search:</p>
+<h2>Types of database languages</h2>
+<p>The major database languages are the <strong>data definition language (DDL)</strong>, the <strong>data manipulation language (DML)</strong> and the <strong>data control language (DCL)</strong>.</p>
 <dl class="reader-definitions">
-  <div><dt>IS NULL</dt><dd>Tests for a missing value. NULL is not equal to zero or blank; it is the absence of any value, so <code>V_CODE = NULL</code> does not work — you use <code>V_CODE IS NULL</code>.</dd></div>
-  <div><dt>LIKE</dt><dd>Matches a pattern; the percent sign (%) stands for any sequence of characters and the underscore (_) for a single character.</dd></div>
-  <div><dt>BETWEEN and IN</dt><dd><code>BETWEEN</code> checks a range of values; <code>IN</code> checks membership in a list.</dd></div>
-  <div><dt>Aggregate functions</dt><dd><code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, and <code>MAX</code> summarise rows, often combined with <code>GROUP BY</code> to group data and <code>ORDER BY</code> to sort the result.</dd></div>
+  <div><dt>DDL</dt><dd>Used to specify the database schema &mdash; to define the logical, external and physical schemas and access authorisations; to create, rename and drop database instances; to alter the structure of the database; and to delete tables. All these commands specify or update the schema, which is why they are DDL.</dd></div>
+  <div><dt>DML</dt><dd>Used to access and manipulate the data: to read and insert records, update data, and delete records.</dd></div>
+  <div><dt>DCL</dt><dd>Used to grant and revoke user access to the database.</dd></div>
 </dl>
-<p>Joins combine rows from several tables by matching a common attribute. A <code>SELECT</code> can join tables on a shared column, use a table alias to shorten the statement, or even join a table to itself in a <strong>recursive join</strong>. Advanced SQL also provides set operators such as <code>UNION</code> and <code>UNION ALL</code> to combine the results of two queries.</p>
+<p>In practice DDL, DML and DCL are not separate languages but parts of a single language such as SQL.</p>
+
+<h2>SQL</h2>
+<p><mark>SQL</mark> is a standardised programming language for managing and communicating with relational databases. It is used by database administrators, developers and data analysts. Commands such as <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>, <code>CREATE</code> and <code>DROP</code> can do almost everything needed with a database.</p>
+<h3>Syntax symbols used in the lecture</h3>
+<ul>
+  <li>angle brackets <code>&lt; &gt;</code> enclose a term;</li>
+  <li>square brackets <code>[ ]</code> mark an optional term;</li>
+  <li>curly brackets <code>{ }</code> mark a term that may not appear, or may be repeated;</li>
+  <li>vertical bars <code>|</code> separate alternatives, one of which must appear;</li>
+  <li>curved brackets <code>( )</code> are SQL keywords, not grammar.</li>
+</ul>
+<h3>Elementary domains</h3>
+<p>SQL data types are grouped into <strong>character</strong> (single characters or strings), <strong>bit</strong> (0 or 1), <strong>exact numeric</strong> (numeric, decimal, integer, smallint), <strong>approximate numeric</strong> (float, double precision, real), <strong>date and time</strong> (date, time, timestamp), and <strong>temporal intervals</strong>.</p>
+<h3>SQL statements</h3>
+<p>The statement set covered in the lecture is <code>CREATE TABLE</code>, <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>, <code>CREATE VIEW</code>, <code>CREATE TRIGGER</code>, <code>GRANT</code>, <code>REVOKE</code>, <code>COMMIT</code>, <code>ROLLBACK</code> and <code>CREATE TYPE</code>.</p>
+
+<h2>SQL operators</h2>
+<p>The lecture groups the operators a query can use:</p>
+<dl class="reader-definitions">
+  <div><dt>Comparison</dt><dd><code>=</code>, <code>!=</code>, <code>&lt;&gt;</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>, <code>!&lt;</code>, <code>!&gt;</code>.</dd></div>
+  <div><dt>Arithmetic</dt><dd><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code> (modulus returns the remainder).</dd></div>
+  <div><dt>Logical</dt><dd><code>ALL</code>, <code>AND</code>, <code>ANY</code>, <code>BETWEEN</code>, <code>EXISTS</code>, <code>IN</code>, <code>LIKE</code>, <code>NOT</code>, <code>OR</code>, <code>IS NULL</code>, <code>UNIQUE</code>.</dd></div>
+</dl>
+
+<h2>Query formulation</h2>
+<p><mark>Query formulation</mark> is the process of converting a request for data into a statement of a database language such as SQL. The basic structure of an SQL expression has three clauses &mdash; <code>select</code>, <code>from</code> and <code>where</code> &mdash; which correspond to the relational-algebra operations: <code>select</code> to projection (the attributes wanted), <code>from</code> to the Cartesian product (the relations to scan), and <code>where</code> to the selection predicate.</p>
+<h3>Defining and changing tables</h3>
+<p>The lecture gives the basic syntax of the main statements:</p>
+<p><code>CREATE TABLE table_name (column1 datatype, column2 datatype, &hellip;, PRIMARY KEY(one or more columns));</code></p>
+<p><code>DROP TABLE table_name;</code></p>
+<p><code>INSERT INTO table_name [(column1, &hellip;)] VALUES (value1, &hellip;);</code></p>
+<p><code>DELETE FROM table_name WHERE [condition];</code></p>
+<p><code>UPDATE table_name SET column1 = value1, &hellip; WHERE [condition];</code></p>
+<h3>Worked query examples</h3>
+<p>The lecture closes with a long set of worked examples, which are the heart of this topic. They demonstrate, in turn:</p>
+<ul>
+  <li><strong>projection and renaming</strong> &mdash; selecting columns, building a full name with <code>||</code>, and computing a new column such as <code>SALARY + 5000 AS NEW_SALARY</code>;</li>
+  <li><strong>selection with conditions</strong> &mdash; combining predicates with <code>AND</code>/<code>OR</code>, using <code>BETWEEN</code>, and filtering on <code>department_id</code>;</li>
+  <li><strong>pattern matching</strong> &mdash; <code>LIKE</code> with <code>%</code> and <code>_</code>, and <code>IN</code>/<code>NOT IN</code>;</li>
+  <li><strong>null handling</strong> &mdash; <code>IS NULL</code>, <code>IS NOT NULL</code>, and <code>NVL</code>/<code>coalesce</code> to replace nulls;</li>
+  <li><strong>aggregates and grouping</strong> &mdash; <code>MIN</code>, <code>MAX</code>, <code>SUM</code>, <code>AVG</code>, <code>COUNT</code>, and subqueries such as <code>WHERE salary = (SELECT MIN(salary) &hellip;)</code>;</li>
+  <li><strong>string functions</strong> &mdash; <code>concat</code>, <code>substr</code>, <code>instr</code>, <code>lpad</code>, <code>trim</code>, <code>replace</code>, <code>lower</code>, <code>upper</code>, <code>initcap</code>;</li>
+  <li><strong>numeric and date functions</strong> &mdash; <code>round</code>, <code>mod</code>, <code>sysdate</code>, <code>months_between</code>, <code>add_months</code>, <code>next_day</code>, <code>last_day</code>, <code>to_date</code>, <code>to_char</code>;</li>
+  <li><strong>conditional logic</strong> &mdash; a <code>CASE WHEN &hellip; THEN &hellip; END</code> expression that grades salaries.</li>
+</ul>
+<p>A separate worked SQL exercise (the <code>ddl-sql</code> handout) reinforces these: it creates a <code>Patient_Record</code> table, then uses <code>ALTER TABLE</code> and a series of <code>UPDATE &hellip; WHERE</code> statements to populate a derived age-range column.</p>

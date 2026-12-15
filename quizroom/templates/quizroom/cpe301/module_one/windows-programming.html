@@ -1,0 +1,26 @@
+<p>These notes summarise the CPE 301 lecture's <em>Microsoft Windows Programming</em> material (Week 12, Chapter 11 of Irvine). The lecture covers input/output, interrupts, relocatable code, linking/loading and device-driver writing, drawing on S. Aina’s Part 1 and Part 2 slides.</p>
+
+<h2>Input and output</h2>
+<p>A typical computer uses three basic forms of I/O: <strong>I/O-mapped I/O</strong>, which uses special instructions to transfer data between the computer and the outside world; <strong>memory-mapped I/O</strong>, which uses special memory locations in the normal address space to communicate with devices; and <strong>direct memory access (DMA)</strong>, a type of memory-mapped I/O in which a peripheral reads and writes memory without passing through the CPU. The trend in modern computers is to map I/O devices in memory, so any instruction that operates on memory can reach them.</p>
+<p>The <strong>IN</strong> and <strong>OUT</strong> instructions access I/O <strong>ports</strong> directly and are used when fast I/O is needed. Most programs instead call service routines — <strong>BIOS</strong> or <strong>DOS</strong> routines — invoked by the <strong>INT</strong> (interrupt) instruction.</p>
+
+<h2>Interrupts</h2>
+<p>An <mark>interrupt</mark> is an external hardware event, such as a key press, that lets the processor overlap computation and I/O. Interrupts are preferred over <strong>polling</strong> because polling ties up the CPU in one activity and wastes cycles; code cannot run faster than the tightest polling loop. An interrupt is effectively an asynchronous subroutine call that saves both the return address and the system status.</p>
+<ol class="reader-steps">
+  <li>Finish the current instruction.</li>
+  <li>Save minimal state information on the stack.</li>
+  <li>Transfer control to the <strong>interrupt handler</strong>, also called the <strong>interrupt service routine (ISR)</strong>.</li>
+</ol>
+<p>Devices signal interrupts through <strong>IRQs</strong> to an interrupt controller, so the processor can tell which device interrupted and can prioritise competing requests. Interrupts are normally handled by the operating system; in embedded and real-time systems they are part of ordinary programming work.</p>
+
+<h2>Relocatable code, linking and loading</h2>
+<p><strong>Relocatable code</strong> can be loaded anywhere in memory. It is divided into <strong>control sections</strong>, and addresses are expressed relative to the start of a section. The assembler produces a table of such references, and the <strong>loader</strong> converts them to absolute addresses when loading.</p>
+<p>Programming involves creating <strong>source files</strong>; assembling or compiling produces <strong>object files</strong>; linking combines them into an <strong>executable file</strong>. The operating system defines the formats, with the suffixes and file signatures described in Chapter 3. Separately compiled files create <strong>relocation</strong> and <strong>external reference</strong> problems, which the linker and loader resolve.</p>
+
+<h2>Windows programming and device drivers</h2>
+<p>On Windows, a program can use the <strong>Win32 console</strong> for simple text input and output, or message boxes and a graphical window for a full application. Irvine’s Chapter 11 covers console input/output, reading and writing files, and the console window’s cursor and text attributes. <strong>Dynamic memory allocation</strong> lets a program request memory at run time, and x86 memory management translates virtual addresses to physical pages.</p>
+<p>A <strong>device driver</strong> maps general operating-system requests to the specific operations a device understands. Writing one ties together the low-level I/O instructions, interrupts and memory-mapped access covered earlier, and is the advanced use the course objectives point toward (device drivers and a memory manager via the C and assembly interface).</p>
+
+<div class="reader-callout">
+  <p>The lecture covers I/O forms, interrupts, relocatable code, linking/loading and the idea of a driver. The concrete Win32 API calls, the console functions and the paging detail are in Irvine, Chapter 11, and in the Windows API documentation.</p>
+</div>

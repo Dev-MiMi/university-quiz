@@ -1,23 +1,65 @@
-<p>Data are physically stored in the database as records and blocks, and the speed with which a query is answered depends heavily on how those records are organised and how they are reached. This topic covers the ways the textbook explains fast access to records: the role of <mark>indexes</mark>, the data structures used to build them, and how the DBMS uses them to speed up searches.</p>
+<p>These notes summarise the CSC 305 lecture's treatment of <em>record storage, file organisation and index structures</em> (2024, T. O. Omodunbi). The lecture follows the data from how a record is stored, to how records are grouped into files and blocks, to the file organisations and indexes that make retrieval fast. It ends on the index types the DBMS builds on top of the files.</p>
 
-<h2>Records, blocks and I/O</h2>
-<p>An <mark>input/output (I/O) request</mark> is a low-level read or write operation to and from a computer device such as memory or a hard disk. To move data from permanent storage (the data files) to RAM (the data cache), the DBMS issues I/O requests and waits for the replies. An I/O disk read retrieves an <strong>entire physical disk block</strong> — generally containing multiple rows — even if only one attribute of one row is used. The physical block size depends on the operating system and can be 4K, 8K, 16K, 32K, 64K, or larger. Because the DBMS always tries to minimise I/O operations, the cost of I/O is the primary factor in deciding how to access the data.</p>
+<h2>Record storage</h2>
+<p>The lecture recalls the distinction between <strong>primary storage</strong> (main memory) and <strong>secondary storage</strong> (disk). Data are usually stored in the form of <mark>records</mark>, and records usually describe entities and their attributes.</p>
+<p>A <strong>record type</strong> is a collection of field names together with their corresponding data types. The <strong>data type</strong> associated with each field specifies the kinds of values the field can take &mdash; usually one of the standard programming data types. Records may be of either <strong>fixed</strong> or <strong>variable</strong> length.</p>
 
-<h2>What an index is</h2>
-<p>An <mark>index</mark> is an ordered set of values that contains an <strong>index key</strong> and <strong>pointers</strong>; the pointers are the row IDs of the actual table rows. Conceptually it is like a book index: you look up the word (the key) and it gives you the page number (the pointer) that directs you to the right page. An <strong>index scan</strong> is more efficient than a full table scan because the index data are preordered and usually much smaller than the table.</p>
-<p>Indexes play an important role in implementing primary keys. When you declare a table's primary key, the DBMS automatically creates a <mark>unique index</mark> on the primary-key column(s): a unique index is one in which the index key can have only one associated pointer value (row). An index key can also be composed of one or more attributes, letting a query retrieve rows ordered by one attribute and, within it, by another.</p>
+<h2>File organisation</h2>
+<p>A <mark>file</mark> is a sequence of records. <strong>File organisation</strong> is the organisation of the data of a file into records, blocks and access structures &mdash; the way records and blocks are placed on the storage medium and interlinked (for example, a sorted file).</p>
+<p>If every record in the file has exactly the same size, the file is made up of <strong>fixed-length records</strong>; if records differ in size, it is made up of <strong>variable-length records</strong>. A file may have variable-length records for several reasons:</p>
+<ul>
+  <li>the records are of the same type but one or more fields vary in size (variable-length fields);</li>
+  <li>one or more fields may have multiple values for an individual record &mdash; a <strong>repeating field</strong>, whose group of values is a <strong>repeating group</strong>;</li>
+  <li>one or more fields are optional;</li>
+  <li>the file contains records of different record types and hence of varying size (a <strong>mixed file</strong>).</li>
+</ul>
+<p>Fixed-length records are easy to locate: because every field has a fixed length, the system can compute the starting byte position of each field from the start of the record, which facilitates access by programs.</p>
 
-<h2>Types of index</h2>
-<p>Most DBMSs implement indexes using one of the following data structures.</p>
+<h2>Records, blocks and the blocking factor</h2>
+<p>Records must be allocated to disk <strong>blocks</strong>, because a block is the unit of data transfer between disk and memory. When the block size is larger than the record size, each block contains several records. If the block size is <em>B</em> bytes and records are a fixed <em>R</em> bytes, the number of records that fit in a block is the <mark>blocking factor</mark>:</p>
+<p><code>bfr = ⌊B / R⌋</code></p>
+<p>where ⌊x⌋ rounds down to an integer.</p>
+<p>To use the unused space that remains when records do not divide the block evenly, part of a record can be stored on one block and the rest on another. A pointer at the end of the first block points to the block holding the remainder. This organisation is called <strong>spanned</strong>, because records can span more than one block. If records are not allowed to cross block boundaries, the organisation is <strong>unspanned</strong>.</p>
+
+<h2>Accessing files and allocating blocks</h2>
+<p>Accessing a file uses a group of operations that can be applied to it (open, find, modify, and so on). Several access methods can be applied to one file organisation, but some access methods work only with certain organisations &mdash; an indexed access method cannot be used on a file that has no index.</p>
+<p>Files can be stored on disk in several ways:</p>
 <dl class="reader-definitions">
-  <div><dt>Hash index</dt><dd>A hash algorithm creates a hash value from a key column; that value points to an entry in a hash table, which in turn points to the data row. Good for simple, fast lookups.</dd></div>
-  <div><dt>B-tree index</dt><dd>The default and most common index. It is used mainly for tables in which column values repeat a relatively small number of times, and keeps the data sorted so range searches and ordering are efficient.</dd></div>
-  <div><dt>Bitmap index</dt><dd>Uses a bitmap for each distinct value of a column, which is efficient when a column has few distinct values (low sparsity).</dd></div>
+  <div><dt>Contiguous allocation</dt><dd>The file blocks are allocated to consecutive disk blocks. Reading the whole file is very fast (using double buffering), but expanding the file is difficult.</dd></div>
+  <div><dt>Linked allocation</dt><dd>Each file block contains a pointer to the next file block. It is easy to expand, but slow to read the whole file.</dd></div>
+  <div><dt>Combination</dt><dd>Allocates clusters of consecutive disk blocks and links the clusters.</dd></div>
+  <div><dt>Indexed allocation</dt><dd>One or more index blocks contain pointers to the actual file blocks &mdash; easy to expand and fast to read in full.</dd></div>
 </dl>
-<p>Whether an index is worth creating depends on the <mark>data sparsity</mark> of the column — the number of different values it can have. A STU_SEX column with only M and F values has <strong>low sparsity</strong>; a date-of-birth column has <strong>high sparsity</strong>. Searching a low-sparsity column reads a high percentage of rows anyway, so an index may be unnecessary work. <mark>Index selectivity</mark> is the measure used to decide when an index is recommended.</p>
 
-<h2>Using indexes to optimise access</h2>
-<p>Indexes speed up searching, sorting, aggregate functions, and even join operations. Given the right conditions, a query can be answered from the index alone: for example, <code>SELECT MIN(P_QOH) FROM PRODUCT</code> can read only the first entry of an ascending index on P_QOH without touching the table's data blocks.</p>
-<div class="reader-callout">
-  <p>The lecture describes this topic using the classic file-organisation vocabulary — <em>record storage</em>, <em>primary file organisation</em> (heap, sorted and hash files), and <em>dense and sparse indexes</em>. This textbook edition does not use that taxonomy; it explains fast record access through the index concepts above, which is what this page covers.</p>
-</div>
+<h2>File operations</h2>
+<p>Operations on files fall into two groups &mdash; <strong>retrieval</strong> (a read) and <strong>update</strong> (read, write and modify). The lecture lists the common operations:</p>
+<ul>
+  <li><strong>Open</strong> prepares the file for reading or writing, allocates buffers to hold file blocks, retrieves the file header and sets the file pointer to the beginning; <strong>Reset</strong> returns the file pointer to the start of an open file.</li>
+  <li><strong>Find (Locate)</strong> searches for the first record satisfying a condition and transfers its block into a buffer; <strong>Read (Get)</strong> copies the current record from the buffer into a program variable; <strong>FindNext</strong> finds the next matching record; <strong>FindAll</strong> locates all matching records; <strong>FindOrdered</strong> retrieves all records in a specified order.</li>
+  <li><strong>Delete</strong>, <strong>Modify</strong> and <strong>Insert</strong> change records and update the file on disk to reflect the change.</li>
+  <li><strong>Close</strong> releases the buffers and performs cleanup; <strong>Reorganize</strong> starts a reorganisation of the file.</li>
+</ul>
+
+<h2>File structures</h2>
+<p>The lecture names the main file structures &mdash; heap (pile) files, relative or direct files, hash (direct) files, ordered (sorted) files, and B-trees &mdash; and describes each:</p>
+<dl class="reader-definitions">
+  <div><dt>Heap (pile) file</dt><dd>The simplest organisation. Records are placed in the order in which they are inserted, and new records go at the end. Searching on any condition involves a linear search, which is expensive.</dd></div>
+  <div><dt>Relative (direct) file</dt><dd>Unordered fixed-length records using unspanned blocks and contiguous allocation, so any record can be accessed by its position in the file (the <em>i</em>-th record is in block <em>⌊i/bfr⌋</em>). Good for locating a record by position, but not by a search condition.</dd></div>
+  <div><dt>Sorted file</dt><dd>Records are physically ordered on disk by the value of one field, the <strong>ordering field</strong>; if that field is also the key, it is the <strong>ordering key</strong>. Reading in ordering-key order is very efficient and binary search speeds up searches on the ordering key, but ordering gives no advantage for access on other fields.</dd></div>
+  <div><dt>Hashing</dt><dd>Provides very fast access when the search condition is an equality condition on a <strong>hash field</strong>. A hash function <em>h</em> applied to the hash-field value gives the address of the disk block holding the record.</dd></div>
+  <div><dt>B-tree / B+-tree</dt><dd>A B-tree allows an indexing value to appear only once at some level in the tree, with a data pointer at each node. A B+-tree stores data pointers only at the leaf nodes, keeps an entry at the leaf for every indexing value, links the leaves for ordered access, and keeps all leaves at the same depth &mdash; so any record is retrieved in the same time. (In Oracle, the B+-tree is called a B*-tree.)</dd></div>
+</dl>
+
+<h2>Index structures for files</h2>
+<p><mark>Indexes</mark> are auxiliary access structures that speed up the retrieval of records for certain search conditions. Any field can be indexed, and multiple indexes on different fields can be built for the same file. The index is separate from the main file and can be created or destroyed without affecting the main file, but it must be updated when records are inserted or deleted.</p>
+<h3>Single-level ordered indexes</h3>
+<dl class="reader-definitions">
+  <div><dt>Primary index</dt><dd>Physical records are kept ordered on the primary key. The index is ordered with only one entry per block (non-dense), each entry holding the primary-key value of the first (or last) record in the block and a pointer to that block. This reduces the index size and makes binary search over the index fast.</dd></div>
+  <div><dt>Clustering index</dt><dd>Records are physically ordered by a non-key field, the <strong>clustering field</strong>. There is one index entry per distinct value of the clustering field, pointing to the first block that holds a record with that value &mdash; so many records may share one entry (non-dense).</dd></div>
+  <div><dt>Secondary index</dt><dd>An ordered file with two fields: a non-ordering (indexing) field and a block or record pointer. There can be several secondary indexes on a file but only one primary index. For a dense secondary index on a non-key field, either several index entries share a value (one per record), or a single entry per value uses an extra level of indirection.</dd></div>
+</dl>
+<h3>Multilevel indexes</h3>
+<dl class="reader-definitions">
+  <div><dt>Static multilevel index</dt><dd>The first-level index is treated as an ordered file; a primary index to it forms the second level. With <em>r</em><sub>1</sub> first-level entries, roughly <em>t = ⌈log<sub>f<sub>o</sub></sub> r<sub>1</sub>⌉</em> levels are needed, where the fanout <em>f<sub>o</sub></em> is the number of records per index block. An <strong>indexed sequential file</strong> is an ordered data file with a multilevel primary index on its ordering key. Updates to the data file require the index to be updated, which may force reorganisation.</dd></div>
+  <div><dt>Dynamic multilevel index</dt><dd>Keeps the benefits of multilevel indexing while reducing insertion and deletion problems: it reorganises itself with small, local changes and leaves space in each block for new entries. It is implemented as a B-tree, often a B+-tree. A <strong>hash index</strong> is another option, organising indexing fields and their pointers into a hash file.</dd></div>
+</dl>

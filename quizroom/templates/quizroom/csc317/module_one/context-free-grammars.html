@@ -1,0 +1,24 @@
+<p>This topic introduces <em>context-free grammars</em> (CFGs) and their properties. In the CSC 317 lectures the CFG appears as Type 2 of the Chomsky hierarchy, matched to the nondeterministic pushdown automaton. The lecture gives the grammar's position and its power but does not develop derivations, parse trees or ambiguity, which are left to the textbook and marked below.</p>
+
+<h2>The grammar in the hierarchy</h2>
+<p>A <mark>context-free grammar</mark> is a grammar in which every production rewrites a single non-terminal, whatever the surrounding symbols are. That is what "context-free" means: the rule for rewriting a symbol does not depend on its neighbours. In the Chomsky hierarchy the CFG is <strong>Type 2</strong>.</p>
+<dl class="reader-definitions">
+  <div><dt>Type</dt><dd>Type 2 of the Chomsky hierarchy.</dd></div>
+  <div><dt>Language</dt><dd>Context-free language (CFL).</dd></div>
+  <div><dt>Machine</dt><dd>Nondeterministic pushdown automaton (PDA).</dd></div>
+  <div><dt>Example</dt><dd><code>a<sup>n</sup>b<sup>n</sup></code> &mdash; some number of <code>a</code>s followed by the same number of <code>b</code>s.</dd></div>
+</dl>
+<p>The running example, <code>a<sup>n</sup>b<sup>n</sup></code>, is exactly the kind of language a finite automaton <em>cannot</em> recognise, because counting the <code>a</code>s needs unbounded memory. A CFG and its pushdown automaton can do it, because the stack supplies that memory. This is the concrete sense in which Type 2 is more powerful than Type 3.</p>
+
+<h2>Where context-free grammars are used</h2>
+<p>The lecture's reason for studying CFGs is their role in computing. The syntax of programming languages is described by context-free grammars: the rules that generate well-formed programs. The same idea underlies parsing a program, deciding whether a source file is syntactically correct, which is precisely the "language membership" problem from the foundations topic applied to a language of valid programs.</p>
+
+<h2>Grammars in general</h2>
+<p>A <mark>grammar</mark> is a set of rules, called productions, for building the strings of a language from a start symbol. Each production rewrites one string of symbols into another, and a string is in the language if it can be derived from the start symbol by applying the rules repeatedly. The Chomsky hierarchy classifies grammars by how tightly the productions are restricted, and each class has a matching machine. The four classes run from Type 3, the regular grammars, up to Type 0, the unrestricted grammars, each strictly more powerful than the last.</p>
+
+<div class="reader-callout">
+  <p><strong>Gap in the lecture.</strong> The lecture places the CFG in the hierarchy but does not teach the mechanics: derivations (leftmost and rightmost), parse trees, ambiguity, or the simplification and normal forms of a grammar. Nor does it give the pumping lemma for context-free languages or the closure and decision properties. These are in the textbook selection for this topic (Linz, Chapters 5, 6 and 8) and are examinable.</p>
+</div>
+
+<h2>What comes next</h2>
+<p>The machine that exactly matches this grammar is the pushdown automaton, the subject of the next topic. The lecture's rule of thumb is worth keeping: a language needs a pushdown automaton when it requires counting or nesting that a finite automaton cannot track.</p>

@@ -1,0 +1,121 @@
+<p>These notes summarise the CSC 315 practical side of the course: the C programs in the array and linked-list handouts, the doubly-linked-list representation, and the C++ practical that implements a stack, a queue and an associative map with the standard library. The topic is about turning the abstract structures into working code &mdash; how an array operation is expressed in C, how a node is declared and linked, and how the C++ standard library supplies the containers the lectures describe.</p>
+
+<h2>Arrays in C</h2>
+<p>The array handout implements each of the four basic operations in C, using a linear array <code>LA</code> with <code>n</code> elements and a position <code>k</code>.</p>
+<h3>Insertion</h3>
+<p>Insertion shifts every element from position <code>k</code> onward one place to the right, then writes the new item:</p>
+<pre class="reader-calculation"><code>int LA[] = {1,3,5,7,8};
+int item = 10, k = 3, n = 5;
+int i, j;
+j = n;
+while (j &gt;= k) {
+    LA[j+1] = LA[j];
+    j = j - 1;
+}
+n = n + 1;
+LA[k-1] = item;</code></pre>
+<p>The output is <code>1 3 5 10 7 8</code>. The same loop is the basis of the beginning, given-index, after and before variants.</p>
+<h3>Deletion</h3>
+<pre class="reader-calculation"><code>j = k;
+while (j &lt; n) {
+    LA[j-1] = LA[j];
+    j = j + 1;
+}
+n = n - 1;</code></pre>
+<p>Deleting position 3 from <code>{1,3,5,7,8}</code> gives <code>1 3 7 8</code>.</p>
+<h3>Search and update</h3>
+<pre class="reader-calculation"><code>/* sequential search */
+j = 0;
+while (j &lt; n) {
+    if (LA[j] == item) break;
+    j = j + 1;
+}
+printf(&quot;Found element %d at position %d\n&quot;, item, j+1);
+
+/* update */
+LA[k-1] = item;</code></pre>
+<p>Searching for <code>5</code> reports &ldquo;Found element 5 at position 3&rdquo;; updating position 3 with <code>10</code> changes <code>{1,3,5,7,8}</code> to <code>{1,3,10,7,8}</code>. Traversal is the simple <code>for</code> loop that prints each <code>LA[i]</code>.</p>
+
+<h2>A linked list in C</h2>
+<p>The lecture&rsquo;s reference linked-list program uses a node that stores a key, a data value and a pointer to the next node, with <code>head</code> and <code>current</code> pointers at file scope:</p>
+<pre class="reader-calculation"><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;stdbool.h&gt;
+
+struct node {
+    int data;
+    int key;
+    struct node *next;
+};
+struct node *head = NULL;
+struct node *current = NULL;</code></pre>
+<h3>The operations</h3>
+<dl class="reader-definitions">
+  <div><dt><code>printList()</code></dt><dd>Walks from <code>head</code> to <code>NULL</code>, printing each node&rsquo;s <code>(key,data)</code> pair, enclosed in <code>[ ]</code>.</dd></div>
+  <div><dt><code>insertFirst(key, data)</code></dt><dd>Allocates a node with <code>malloc</code>, fills its key and data, points its <code>next</code> at the old head, then makes it the new head.</dd></div>
+  <div><dt><code>deleteFirst()</code></dt><dd>Saves a reference to the head, moves <code>head</code> to <code>head-&gt;next</code>, and returns the removed node.</dd></div>
+  <div><dt><code>isEmpty()</code></dt><dd>Returns whether <code>head == NULL</code>.</dd></div>
+  <div><dt><code>length()</code></dt><dd>Counts the nodes by walking the list with a <code>for</code> loop from <code>head</code> to <code>NULL</code>.</dd></div>
+  <div><dt><code>find(key)</code></dt><dd>Walks the list until the key matches, returning the node, or <code>NULL</code> if the key is absent or the list is empty.</dd></div>
+  <div><dt><code>delete(key)</code></dt><dd>Keeps a <code>previous</code> pointer while it walks to the matching node; if the match is the head it moves <code>head</code> past it, otherwise it sets <code>previous-&gt;next = current-&gt;next</code> to bypass it.</dd></div>
+  <div><dt><code>sort()</code></dt><dd>Bubble-sorts the nodes by swapping the <code>data</code> and <code>key</code> of adjacent nodes in a pair of nested loops; the structure of the list is unchanged, only the payloads move.</dd></div>
+  <div><dt><code>reverse(&amp;head)</code></dt><dd>Reverses the list in place with the <code>prev/current/next</code> pointer walk, then sets <code>head</code> to the old last node.</dd></div>
+</dl>
+<p>The lecture&rsquo;s <code>main()</code> demonstrates the whole set: it inserts the pairs <code>(1,10), (2,20), (3,30), (4,1), (5,40), (6,56)</code>, prints the original list, deletes every item one by one, restores the list, finds and deletes the key <code>4</code>, then sorts and reverses it. The output is a running transcript of each operation &mdash; the original list <code>[(6,56) (5,40) (4,1) (3,30) (2,20) (1,10)]</code>, the deleted values, the restored list, &ldquo;Element found: (4,1)&rdquo;, &ldquo;Element not found.&rdquo; after the delete, and the sorted and reversed lists.</p>
+
+<h2>Doubly linked lists</h2>
+<p>The handout then describes the <strong>doubly linked list</strong>, a variation in which navigation is possible in both directions. Each node carries two links:</p>
+<dl class="reader-definitions">
+  <div><dt>Next</dt><dd>A link to the next node, as in a singly linked list.</dd></div>
+  <div><dt>Prev</dt><dd>A link to the previous node, which the singly linked list does not have.</dd></div>
+  <div><dt>First and Last</dt><dd>A doubly linked list keeps a link to the first node and to the last node, so it can be traversed from either end.</dd></div>
+</dl>
+<p>The extra <code>prev</code> link costs memory but makes backward traversal and deletion-from-a-given-node cheaper, because a node can step to its predecessor without walking from the head.</p>
+
+<h2>Stacks, queues and maps in C++</h2>
+<p>The C++ practical implements an abstract stack over a <code>std::vector</code> and checks it with assertions:</p>
+<pre class="reader-calculation"><code>class Stack {
+    std::vector&lt;int&gt; items;
+public:
+    void push(int x) { items.push_back(x); }
+    int pop() {
+        if (items.empty())
+            throw std::underflow_error(&quot;empty stack&quot;);
+        int x = items.back();
+        items.pop_back();
+        return x;
+    }
+};</code></pre>
+<p>The vector owns the storage and its last element is the top. <code>push</code> is <code>push_back</code>; <code>pop</code> checks for underflow, reads <code>back()</code>, removes it, and returns the value &mdash; the lecture notes that the vector&rsquo;s <code>push_back</code> is amortized constant time and that popping the last element is constant time. The <code>main()</code> function then exercises three standard containers:</p>
+<pre class="reader-calculation"><code>int main() {
+    Stack s;
+    s.push(4);
+    s.push(9);
+    int top = s.pop();     // 9
+    int next = s.pop();    // 4
+    assert(top == 9 &amp;&amp; next == 4);
+
+    std::queue&lt;std::string&gt; q;
+    q.push(&quot;Ayo&quot;);
+    q.push(&quot;Ada&quot;);
+    std::cout &lt;&lt; q.front() &lt;&lt; '\n';  // Ayo
+    q.pop();
+    assert(q.front() == &quot;Ada&quot;);
+
+    std::unordered_map&lt;std::string, int&gt; marks;
+    marks[&quot;Ayo&quot;] = 74;
+    marks[&quot;Ayo&quot;] += 3;
+    assert(marks.find(&quot;Ada&quot;) == marks.end());
+    std::cout &lt;&lt; marks.at(&quot;Ayo&quot;) &lt;&lt; '\n';  // 77
+}
+</code></pre>
+<dl class="reader-definitions">
+  <div><dt><code>Stack</code></dt><dd>Last-in, first-out: the two pops return <code>9</code> then <code>4</code>, the reverse of the pushes.</dd></div>
+  <div><dt><code>std::queue</code></dt><dd>First-in, first-out: after pushing <code>Ayo</code> then <code>Ada</code>, <code>front()</code> is <code>Ayo</code>; after popping, <code>front()</code> is <code>Ada</code>.</dd></div>
+  <div><dt><code>std::unordered_map</code></dt><dd>A hash table from string to int: <code>marks[&quot;Ayo&quot;]</code> starts at 74 and is incremented to 77, and a lookup of the never-inserted key <code>Ada</code> correctly reports <code>end()</code>.</dd></div>
+</dl>
+<p>Build with <code>c++ -std=c++17 lab.cpp -o lab</code> and run <code>./lab</code>; the expected output is <code>9 4</code>, then <code>Ayo</code>, then <code>77</code>. The exercise is to swap the two pushes and predict which assertion fails first.</p>
+<div class="reader-callout">
+  <p><strong>The programming side in one line.</strong> Each lecture structure has a working code counterpart: the array operations are indexed loops, the linked list is a chain of <code>malloc</code>-allocated nodes, the stack and queue are the C++ standard containers with a disciplined interface, and the map is the hash table in action. The abstract data type is what stays fixed while the representation behind it changes.</p>
+</div>

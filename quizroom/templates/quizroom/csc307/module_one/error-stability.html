@@ -1,0 +1,73 @@
+<p>These notes summarise the CSC 307 lecture on errors and error propagation (Chapter 3 of the 2024/2025 lecture and lab manual, O. O. Odejobi). The lecture defines what an error is, sorts errors into abstraction, inherent and arithmetic kinds, introduces machine epsilon and machine gamma, and ends with a strategy for controlling error. It states the goal of the chapter up front: numerical computation seeks an <strong>accurate and efficient</strong> solution to a well-defined, numerically rendered problem, and a result is accurate only to the extent the computing machine permits.</p>
+
+<h2>What an error is</h2>
+<p>The lecture defines <mark>error</mark> as the discrepancy from the expected value, and <mark>approximation</mark> as the proximity to the expected value; the two are related through <strong>accuracy</strong>. A data item is accurate to the extent that the error in its representation is small. In numerical computing error is reckoned in <strong>absolute</strong> terms, because what matters is the proximity of the computed logical content to the exact logic, not the direction (polarity) of the discrepancy.</p>
+
+<h2>Abstraction error</h2>
+<p><strong>Abstraction errors</strong> arise from defects in the mental abstraction &mdash; the formulation and prescription of the problem and its solution &mdash; and show up as inconsistency or contradictory explanations. The lecture gives four types:</p>
+<dl class="reader-definitions">
+  <div><dt>Theory</dt><dd>A defect in the theoretical treatment, or an inadequate perspective on the problem-solving process.</dd></div>
+  <div><dt>Assumption</dt><dd>Poorly constructed or wrongly stated assumptions about the process or its application environment.</dd></div>
+  <div><dt>Formulation</dt><dd>Inadequate formulation of the relation between variables and their scaling factors.</dd></div>
+  <div><dt>Blunder (mistake)</dt><dd>An inadmissible step carried out inadvertently, or wrong data entered.</dd></div>
+</dl>
+<p>These errors are hard to detect because they are usually embedded in the standard, conventional treatment of a process; when a method is applied beyond its ambit, the fault is often blamed on the data instead. The lecture recommends grounding the explanation in a <strong>metaphor</strong> as an effective way to expose abstraction errors.</p>
+
+<h2>Inherent error</h2>
+<p><strong>Inherent errors</strong> arise from the limitations of the language used to formulate and express the problem. There are two kinds: <strong>language</strong> inherent error (a limitation of the language of discrete mathematics used to formulate the process) and <strong>machine</strong> inherent error (a limitation of the computing machine used to implement it). The lecture stresses that some problems give a correct result when solved analytically but an erroneous one when implemented computationally.</p>
+
+<h2>Errors in the mathematical expression of scientific data</h2>
+<p>Numbers for reckoning measurement are written in scientific notation <code>R = &plusmn;M &times; B<sup>&plusmn;E</sup></code>, where the mantissa <code>M</code> fixes precision and the exponent <code>E</code> fixes magnitude. In binary form <code>R = &plusmn;M &times; 2<sup>&plusmn;E</sup></code>. Because a decimal number may lack an exact binary counterpart, the lecture derives the number of correct decimal digits for an <code>M</code>-bit mantissa (<code>K = INTEGER(M / 3.32)</code>) &mdash; the same result used in the data-representation topic.</p>
+
+<h3>Measuring the error</h3>
+<p>If <code>x</code> is approximated as <code>x&#772;</code> correct to <code>d</code> decimal significant figures, the <strong>absolute error</strong> is bounded by:</p>
+<pre class="reader-calculation"><code>|x &minus; x&#772;| = 0.5 &times; 10&#8315;&#7496;   (rounding)
+|x &minus; x&#772;| = 1.0 &times; 10&#8315;&#7496;   (chopping)</code></pre>
+<p>and in binary the same bounds use powers of two (<code>0.1 &times; 2&#8315;&#7496;</code> for rounding, <code>1.0 &times; 2&#8315;&#7496;</code> for chopping). Two further measures are used: the <strong>relative error</strong> <code>e&#7523;&#7497;&#8343; = e&#8336;&#8342;&#8342;/x</code> and the <strong>percentage error</strong> <code>e% = e&#7523;&#7497;&#8343; &times; 100</code>. The lecture notes that relative and percentage errors are the more useful in discussing inaccuracy.</p>
+<p>A worked observation from the lecture: <code>1/10 = 0.1&#8321;&#8320;</code> is a finite fraction in base ten, but in binary it is <code>0.0001100110011&hellip;&#8322;</code>, an infinite fraction. Since computers have finite registers, data bus and memory, an irrational or infinite fractional rendering <strong>cannot</strong> be stored exactly &mdash; so storage error is inherent.</p>
+
+<h2>Errors inherent in the computing machine</h2>
+<p>The lecture argues that a computer does not store the logical content of numbers but the material (electrical/magnetic) rendering of their binary equivalents, to the extent that technology permits. Before using a machine for numerical work one must know its <strong>Absolute Numerical Data Range (ANDR)</strong>:</p>
+<dl class="reader-definitions">
+  <div><dt>Machine epsilon (&epsilon;)</dt><dd>The smallest fraction that can be stored in the register. Anything smaller is stored as <strong>zero</strong> and an <strong>underflow</strong> flag is raised. The lecture likens epsilon to the opening of a sieve: only particles larger than the opening are retained.</dd></div>
+  <div><dt>Machine gamma (&Gamma;)</dt><dd>The largest value the register can hold. Anything larger is stored as <strong>NaN</strong> (not-a-number) and an <strong>overflow</strong> flag is raised.</dd></div>
+</dl>
+<p>Epsilon and gamma are linked by</p>
+<pre class="reader-calculation"><code>&epsilon; = (&Gamma; &minus; 1) / 2.0</code></pre>
+<p>To find epsilon, start with a small fraction and repeatedly halve it until <code>1.0 &minus; &epsilon; &lt; 1.0</code> becomes false; the last value before that point is the machine epsilon. The lecture gives the subtraction and addition variants of the algorithm and notes that in Octave the built-in <code>eps</code> returns its own optimised estimate.</p>
+
+<h2>Arithmetic error</h2>
+<p>The lecture observes that only the <strong>adder</strong> is implemented in a standard CPU; subtraction, multiplication and division are all reduced to addition (subtraction by addition-and-complement, multiplication by repeated addition, division by repeated subtraction). Because arithmetic cannot fully account for the logic of algebra, arithmetic error appears when computers implement algebra numerically. Five types are described:</p>
+<dl class="reader-definitions">
+  <div><dt>Subtractive cancellation (catastrophic)</dt><dd>Subtracting two almost equal numbers so the result is smaller than epsilon. For example with 4 significant digits, <code>25.634 &minus; 25.632</code> rounds to <code>25.63 &minus; 25.63 = 0.0000</code>; zero is stored and underflow is raised.</dd></div>
+  <div><dt>Negligible subtraction</dt><dd>Subtracting a very small number from a much larger one has no effect: <code>A &minus; b = A</code> when <code>b &lt;&lt; A</code>. No flag is raised for the subtraction itself.</dd></div>
+  <div><dt>Negligible addition</dt><dd>Adding a very small number to a much larger one leaves the larger unchanged: <code>A + b = A</code> when <code>A &gt;&gt; b</code>.</dd></div>
+  <div><dt>Magnification</dt><dd>Dividing by a very small number (or multiplying by one near gamma) can exceed gamma, storing NaN and raising overflow. E.g. <code>25.63 / 0.0000 = NaN</code>.</dd></div>
+  <div><dt>Counter-logic</dt><dd>The result contradicts conventional arithmetic logic. On subtracting two positive numbers the result cannot exceed the first; if it does, a counter-logic error has occurred, and no flag is raised. E.g. with 4 digits, <code>25.667 &minus; 0.000326</code> gives <code>25.67 &minus; 0.0000 = 25.67</code>, which is larger than 25.667.</dd></div>
+</dl>
+
+<h2>Error propagation</h2>
+<p>When an error <code>e&#8347;</code> occurs at the current step it influences the next (<code>e&#8345;</code>) and subsequent (<code>e&#8348;</code>) steps; the transmission of error from previous, through current, to next and subsequent steps is <mark>error propagation</mark>. The aim is to ensure their accumulation does not compromise the final output. Fewer operations mean less propagated error.</p>
+<p>For <code>x</code> represented as <code>x&#772;</code> with error <code>e&#8339;</code> and <code>y</code> as <code>y&#772;</code> with error <code>e&#8344;</code>, one step propagates error as follows:</p>
+<ul>
+  <li><strong>Addition / subtraction:</strong> <code>(x&#772; &plusmn; y&#772;) + (e&#8339; + e&#8344;)</code> &mdash; error is always additive, never subtractive.</li>
+  <li><strong>Multiplication:</strong> <code>(x&#772;&times;y&#772;) + (e&#8339;&times;y&#772; + e&#8344;&times;y&#772; + e&#8339;&times;e&#8344;)</code>, and the small product <code>e&#8339;&times;e&#8344;</code> is neglected.</li>
+  <li><strong>Division:</strong> expands as <code>x&#772;/y&#772; (1 + e&#8339;/x&#772; &minus; e&#8344;/y&#772;)</code> using the binomial expansion of <code>1/(1+z)</code>.</li>
+</ul>
+<p>The lecture illustrates this with a computation-process tree for twice the area of a circle, <code>2.0&pi;r&sup2;</code>, where each arithmetic step adds another layer of storage and manipulation error.</p>
+
+<h2>A strategy for addressing error</h2>
+<p>The lecture&rsquo;s guiding line is that the cheapest place to control error is at the simplest step &mdash; the data-manipulation operation. Its recommendations, in summary:</p>
+<ol class="reader-steps">
+  <li>Explore the abstraction and theory behind the process, to keep the narrative consistent.</li>
+  <li>Use an appropriate mathematical formulation and computing method.</li>
+  <li>Use measuring instruments and record data to consistent, adequate significant digits.</li>
+  <li>Store measurement data in a floating-point format that does not compromise precision.</li>
+  <li>Put operations in their simplest form &mdash; approximating (floating) data individually before manipulating them is more accurate than floating the combined result.</li>
+  <li>Build program logic to avoid anticipated loss of accuracy (for example <code>(1 &minus; cos x)/x&sup2;</code>).</li>
+  <li>Avoid built-in functions whose accuracy is in doubt; e.g. <code>x&#8319;</code> computed as <code>e<sup>y ln x</sup></code> accumulates more error than repeated multiplication.</li>
+  <li>Add small numbers together before adding them to large ones, and rewrite formulas to reduce computational load. The lecture ranks cost as addition (lowest) &lt; multiplication &lt; subtraction &lt; division (highest).</li>
+</ol>
+<div class="reader-callout">
+  <p><strong>Stability and convergence.</strong> The lecture defines a root as a point of stability or equilibrium of the modelled system and discusses how errors accumulate, but it does not work through the formal tests for whether an iterative method converges or diverges (fixed-point iteration, or the stability and step size of Euler&rsquo;s method). Those are assigned reading in the textbook (Chapra, <em>Applied Numerical Methods with MATLAB</em>, the convergence and Euler-stability sections) rather than lectured in the current notes.</p>
+</div>

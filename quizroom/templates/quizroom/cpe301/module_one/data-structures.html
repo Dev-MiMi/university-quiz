@@ -1,0 +1,20 @@
+<p>These notes summarise the CPE 301 lecture's <em>Data Structures</em> material (Week 11, Chapters 9–10 of Irvine). The lecture covers strings and string instructions, arrays, structures, searching and sorting, and macros. It draws on S. Aina’s Part 1 slides on file structures and on the array and string examples from the lecture.</p>
+
+<h2>Strings and string instructions</h2>
+<p>A <strong>string</strong> is a sequence of bytes, characters or words in memory, usually terminated by a null byte (<code>00h</code>) in C-style strings. The x86 provides string instructions that operate on a block of memory at once, using source and destination pointer registers and a direction flag. Irvine presents the family — moving, comparing and scanning strings — and the <strong>string procedures</strong> that wrap them.</p>
+
+<h2>Arrays</h2>
+<p>An <strong>array</strong> is a block of elements of the same size stored consecutively. A one-dimensional array is reached by index; a <strong>two-dimensional array</strong> is laid out as rows and columns, and the address of an element is computed from its row and column offsets. Loops with an index register walk the array one element at a time, and the arithmetic from Chapter 4 computes each element’s address.</p>
+
+<h2>Searching and sorting</h2>
+<p>The lecture covers searching and sorting an integer array. A <strong>linear search</strong> compares each element in turn until it finds the target; a <strong>binary search</strong> works only on a sorted array, halving the range each step. Sorting examples such as a <strong>bubble sort</strong> repeatedly compare neighbouring elements and swap them, which the lecture uses to compare the size and speed of assembly against a high-level language.</p>
+
+<h2>Structures and macros</h2>
+<p>A <strong>structure</strong> groups fields of possibly different sizes under one name, so related data travel together. Irvine’s <code>STRUCT</code>/<code>ENDS</code> directives define the layout, and the assembler computes each field’s offset. A <strong>macro</strong> is a named block of source that the assembler expands in place wherever it is used — one macro line can result in several lines of target code. <strong>Conditional assembly</strong> lets the assembler include or exclude code based on symbols, and <strong>repeat blocks</strong> generate repeated definitions.</p>
+
+<h2>File structures and storage</h2>
+<p>The Part 1 slides also connect data structures to file organisation. A database is stored as a collection of files; each file is a sequence of <strong>records</strong>, and each record is a sequence of <strong>fields</strong>. Records can be fixed-length or variable-length, and files can be organised as a <strong>heap file</strong> (unsorted), a <strong>sequential file</strong> (ordered by a search key) or a <strong>clustered index</strong>. Deleted records are reclaimed either by compaction or by a <strong>free list</strong> that links free records together.</p>
+
+<div class="reader-callout">
+  <p>The lecture introduces strings, arrays, searching/sorting, structures, macros and file organisation. The complete set of string procedures, the search/sort algorithms and the conditional-assembly directives are developed in Irvine, Chapters 9–10.</p>
+</div>
