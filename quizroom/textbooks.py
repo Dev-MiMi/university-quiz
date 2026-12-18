@@ -474,8 +474,12 @@ for _course in ("csc307", "csc317"):
         )
 
 
+def reading_offset(course, reading):
+    return reading.get("pdf_offset", COURSES[course].get("pdf_offset", 0))
+
+
 def reading_pages(course, reading):
-    offset = reading.get("pdf_offset", COURSES[course].get("pdf_offset", 0))
+    offset = reading_offset(course, reading)
     clips = reading.get("clips", {})
     return [
         {"number": n, "source": n + offset, "section": title, "clip": clips.get(n, (0, 1))}

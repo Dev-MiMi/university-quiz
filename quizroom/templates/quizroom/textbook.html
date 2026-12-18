@@ -27,7 +27,7 @@
       <a href="#book-contents" id="show-book-contents">Contents</a>
     </div>
   </div>
-  <main class="reader-width reader-main" id="book-reader" data-course="{{ course }}" data-module="{{ module }}" data-edition="{{ book.edition_key|default:'' }}" data-previous-source="{{ book.previous_source|default:'' }}" data-page-label="{% if printed_pages %}Printed p.{% else %}Page{% endif %}" data-library="{% static 'quizroom/vendor/pdfjs-4.10.38/pdf.min.mjs' %}" data-worker="{% static 'quizroom/vendor/pdfjs-4.10.38/pdf.worker.min.mjs' %}"{% if book.device_pdf %} data-device-library="{% static 'quizroom/device-textbook.mjs' %}"{% endif %}>
+  <main class="reader-width reader-main" id="book-reader" data-course="{{ course }}" data-module="{{ module }}" data-edition="{{ edition }}" data-previous-source="{{ previous_source }}" data-page-label="{% if printed_pages %}Printed p.{% else %}Page{% endif %}" data-library="{% static 'quizroom/vendor/pdfjs-4.10.38/pdf.min.mjs' %}" data-worker="{% static 'quizroom/vendor/pdfjs-4.10.38/pdf.worker.min.mjs' %}"{% if book.device_pdf %} data-device-library="{% static 'quizroom/device-textbook.mjs' %}"{% endif %}>
     <div class="reader-toolbar">
       <p class="reader-course"><a href="{% url 'home' %}#course/{{ course }}"><i class="icon icon-back" aria-hidden="true"></i>{{ book.code }}</a><span aria-hidden="true">·</span>{{ label }}</p>
       {% if notes_url %}<a class="button button-secondary" href="{{ notes_url }}"><i class="icon icon-book" aria-hidden="true"></i> Study notes</a>{% endif %}

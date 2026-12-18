@@ -13,7 +13,7 @@ from django.views.decorators.http import require_safe
 from .numerical_readings import LEGACY_PASSAGE_COUNTS
 from .pdf_selections import SourceUnavailable, cached_selection, source_url
 from .study_guides import STUDY_GUIDES
-from .textbooks import COURSES, READINGS, reading_pages, selection_name, selection_title
+from .textbooks import COURSES, READINGS, reading_offset, reading_pages, selection_name, selection_title
 
 
 BANK_DIRECTORY = Path(__file__).with_name("question_banks")
@@ -129,6 +129,7 @@ def textbook(request, course, module=1):
     reading = _reading(course, module)
     book = COURSES[course]
     pages = reading_pages(course, reading)
+    printed_pages = bool(reading_offset(course, reading))
     try:
         number = int(request.GET.get("page", pages[0]["number"]))
     except ValueError:
@@ -157,7 +158,9 @@ def textbook(request, course, module=1):
         "previous_reading": READINGS[course].get(module - 1),
         "next_reading": READINGS[course].get(module + 1),
         "previous_module": module - 1, "next_module": module + 1,
-        "book": book, "printed_pages": bool(book.get("pdf_offset")),
+        "book": book, "printed_pages": printed_pages,
+        "edition": reading.get("edition", book.get("edition_key", "")),
+        "previous_source": reading.get("previous_source", book.get("previous_source", "")),
         "notes_url": reverse(f"{course}_notes") if course in STUDY_GUIDES else None,
         "source_title": reading.get("source_title", book["title"]),
         "source_credit": reading.get("credit", book["credit"]),
@@ -170,7 +173,7 @@ def textbook(request, course, module=1):
         "open_url": f"{selection}#page={index + 1}" if selection else "#choose-label",
         "reader_data": {
             "course": course, "module": module, "pages": pages, "index": index,
-            "fullLength": book.get("full_length"), "printedPages": bool(book.get("pdf_offset")),
+            "fullLength": book.get("full_length"), "printedPages": printed_pages,
             "selection": selection, "original": original, "download": download,
             "fingerprint": book.get("fingerprint"), "selectionTitle": selection_title(course, module),
             "devicePdf": device_pdf,
